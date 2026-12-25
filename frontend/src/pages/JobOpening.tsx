@@ -181,7 +181,7 @@ export const JobOpening = () => {
           </div>
           <p className="text-[0.9375rem] text-muted-foreground">
             Questions about this role? Write to{" "}
-            <a href="mailto:code@radcrew.org" className="text-foreground underline-offset-4 hover:underline">
+            <a href="mailto:code@radcrew.org" className="text-foreground underline underline-offset-4">
               code@radcrew.org
             </a>
             .

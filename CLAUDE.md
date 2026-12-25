@@ -194,6 +194,10 @@ The newest answer's first hint is *armed* on the input: it becomes the placehold
 
 Query the input by its `aria-label` ("Ask radcrew a question"), not by placeholder text, which is now variable. Only backend hints arm it; the three starter `SUGGESTIONS` deliberately do not, so a freshly opened panel keeps the default placeholder.
 
+### Loading on demand
+
+Only the home page ships in the main bundle. `App.tsx` lazy-loads every other page, and `PageTransitionLayout` wraps the outlet in `Suspense` and keeps retrying a `#section` scroll for a few seconds, because a lazy page's sections do not exist on the first frame. The chat widget lazy-loads `chat-widget/AnswerMarkdown.tsx`, the Markdown renderer, and starts fetching it when the panel opens; until it arrives an answer renders as plain text. The careers globe's three.js chunk is loaded the same way (see the globe note under Frontend content). Importing any of these modules statically from home pulls them back into the main bundle.
+
 ### Frontend component files
 
 Pull a presentational piece out of a feature's `index.tsx` once it is self-contained: no props threaded from local state, no reads of the parent's closures. `chat-widget/TypingDots.tsx` is the shape to copy. `SuggestionChips` in `chat-widget/index.tsx` is the counter-example still inline, since both callers sit in that file.

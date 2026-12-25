@@ -55,7 +55,7 @@ export const Technology = () => (
     >
       <Marquee duration={48}>
         {tickerItems.map((item) => (
-          <span key={item} className="whitespace-nowrap pr-14 text-[1.875rem] font-medium tracking-[-0.02em] text-white/25">
+          <span key={item} className="whitespace-nowrap pr-14 text-[1.875rem] font-medium tracking-[-0.02em] text-white/40">
             {item}
           </span>
         ))}

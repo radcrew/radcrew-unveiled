@@ -1,12 +1,14 @@
-import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Fragment, Suspense, lazy, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Sparkles, Loader2 } from "lucide-react";
-import ReactMarkdown, { type Components } from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { streamChatMessage } from "@/lib/chatbot-api";
 import { announceOverlayOpened, useChatRequests, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
 import { TypingDots } from "./TypingDots";
 import { WELCOME_MESSAGE, type ChatMessage } from "./types";
+
+/** Loaded on demand, and fetched as soon as the panel opens (see the effect below). */
+const loadAnswerMarkdown = () => import("./AnswerMarkdown");
+const AnswerMarkdown = lazy(() => loadAnswerMarkdown().then((module) => ({ default: module.AnswerMarkdown })));
 
 const SUGGESTIONS = [
   "What does radcrew specialize in?",
@@ -26,20 +28,6 @@ const SUGGESTIONS = [
  * noise is not worth it when hit-testing does not need a ref at all.
  */
 const OWN_SURFACE_ATTR = "data-chat-surface";
-
-/** Renders the assistant's Markdown (summary + bullet lists) as real HTML. */
-const MARKDOWN_COMPONENTS: Components = {
-  p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
-  ul: ({ children }) => <ul className="my-1.5 list-disc space-y-1 pl-4 last:mb-0">{children}</ul>,
-  ol: ({ children }) => <ol className="my-1.5 list-decimal space-y-1 pl-4 last:mb-0">{children}</ol>,
-  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
-  strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
-  // Backend strips links/URLs; render any stray anchor text without a navigable link.
-  a: ({ children }) => <span className="underline">{children}</span>,
-  h1: ({ children }) => <p className="mb-1 font-semibold">{children}</p>,
-  h2: ({ children }) => <p className="mb-1 font-semibold">{children}</p>,
-  h3: ({ children }) => <p className="mb-1 font-semibold">{children}</p>,
-};
 
 /**
  * Width cap shared by answer bubbles and the hint chips under them. Both are
@@ -93,6 +81,11 @@ export const ChatWidget = () => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useCloseOnOtherOverlayOpen("chat", () => setOpen(false));
+
+  // Fetch the Markdown renderer as the panel opens, so it is ready before the first answer.
+  useEffect(() => {
+    if (open) void loadAnswerMarkdown();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -333,9 +326,10 @@ export const ChatWidget = () => {
                         {msg.role === "assistant" ? (
                           msg.content ? (
                             <div className="break-words">
-                              <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
-                                {msg.content}
-                              </ReactMarkdown>
+                              {/* Until the renderer arrives, the answer shows as plain text, so no words go missing. */}
+                              <Suspense fallback={<p className="whitespace-pre-wrap">{msg.content}</p>}>
+                                <AnswerMarkdown>{msg.content}</AnswerMarkdown>
+                              </Suspense>
                             </div>
                           ) : pending && !streamStarted ? (
                             <TypingDots />

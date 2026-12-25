@@ -97,7 +97,7 @@ export const ContactSection = () => {
           </p>
           <p className="text-white/60">
             Or write to{" "}
-            <a href="mailto:code@radcrew.org" className="text-white underline-offset-4 hover:underline">
+            <a href="mailto:code@radcrew.org" className="text-white underline underline-offset-4">
               code@radcrew.org
             </a>
           </p>

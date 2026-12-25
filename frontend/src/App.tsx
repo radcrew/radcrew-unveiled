@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { PageTransitionLayout } from "@components/PageTransitionLayout";
@@ -8,11 +9,14 @@ import { ChatWidget } from "@components/chat-widget";
 import { BackToTop } from "@components/BackToTop";
 import { ScrollProgress } from "@components/motion/ScrollProgress";
 import { Index } from "./pages/Index.tsx";
-import { JournalIndex } from "./pages/JournalIndex.tsx";
-import { JournalPost } from "./pages/JournalPost.tsx";
-import { Careers } from "./pages/Careers.tsx";
-import { JobOpening } from "./pages/JobOpening.tsx";
-import { NotFound } from "./pages/NotFound.tsx";
+
+// Every page but home loads on its first visit, so a visitor who only reads the
+// home page downloads none of them. `PageTransitionLayout` holds the Suspense.
+const JournalIndex = lazy(() => import("./pages/JournalIndex.tsx").then((m) => ({ default: m.JournalIndex })));
+const JournalPost = lazy(() => import("./pages/JournalPost.tsx").then((m) => ({ default: m.JournalPost })));
+const Careers = lazy(() => import("./pages/Careers.tsx").then((m) => ({ default: m.Careers })));
+const JobOpening = lazy(() => import("./pages/JobOpening.tsx").then((m) => ({ default: m.JobOpening })));
+const NotFound = lazy(() => import("./pages/NotFound.tsx").then((m) => ({ default: m.NotFound })));
 
 const queryClient = new QueryClient();
 

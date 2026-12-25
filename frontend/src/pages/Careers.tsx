@@ -175,7 +175,7 @@ export const Careers = () => {
           <OpenRoles roles={placeholderRoles} />
           <p className="text-muted-foreground">
             Don&apos;t see the right role?{" "}
-            <a href="#open-application" className="font-medium text-foreground underline-offset-4 hover:underline">
+            <a href="#open-application" className="font-medium text-foreground underline underline-offset-4">
               Send an open application
             </a>
             .
