@@ -172,3 +172,13 @@
     @apply flex min-h-screen min-h-dvh flex-col items-center justify-center bg-muted px-5 pb-10 pt-24;
   }
 }
+
+/* The testimonial timer: fills while a quote is showing, then the next one takes over. */
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

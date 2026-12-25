@@ -183,6 +183,11 @@ export const SiteFooter = () => {
           </a>
         </div>
       </div>
+      <div aria-hidden="true" className="container-site overflow-hidden">
+        <p className="select-none whitespace-nowrap bg-gradient-to-b from-white/[0.16] to-white/0 bg-clip-text text-center text-[clamp(5rem,19vw,20rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-transparent">
+          RadCrew
+        </p>
+      </div>
     </footer>
   );
 };

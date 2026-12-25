@@ -4,7 +4,6 @@ import { ArrowRight, Share2 } from "lucide-react";
 import { JobApplicationForm } from "@components/careers/JobApplicationForm";
 import { placeholderRoles } from "@components/home/placeholder-content";
 import { fadeIn } from "@components/home/motion";
-import deepWork from "@/assets/site/deep-work.webp";
 import { useToast } from "@/hooks/use-toast";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { NotFound } from "./NotFound";
@@ -42,14 +41,10 @@ export const JobOpening = () => {
   return (
     <main>
       <section aria-labelledby="role-title" className="relative overflow-hidden bg-[#0A0B0D] text-white">
-        <img src={deepWork} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+        <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, rgb(10 11 13 / 0.9) 0%, rgb(10 11 13 / 0.62) 55%, rgb(10 11 13 / 0.42) 100%)",
-          }}
+          className="absolute inset-0 bg-[radial-gradient(55%_80%_at_85%_0%,rgb(46_91_255/0.28),transparent_70%)]"
         />
         <div className="container-site relative flex flex-col gap-7 pb-[72px] pt-[calc(var(--site-header-height)+3rem)]">
           <nav aria-label="Breadcrumb" className="text-sm text-white/75">

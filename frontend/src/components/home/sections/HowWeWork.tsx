@@ -55,7 +55,7 @@ export const HowWeWork = () => (
         {engagementModels.map((model) => (
           <div
             key={model.title}
-            className="glass flex flex-col gap-3.5 rounded-2xl p-8 transition-transform duration-500 hover:-translate-y-1 md:p-9"
+            className="glass spotlight flex flex-col gap-3.5 rounded-2xl p-8 transition-transform duration-500 hover:-translate-y-1 md:p-9"
           >
             <h3 className="text-2xl font-medium tracking-[-0.02em]">{model.title}</h3>
             <p className="text-[#B4B8C0]">{model.description}</p>

@@ -80,11 +80,17 @@ Two backend suites are excluded from that default run, both because they need so
 | `backend` | FastAPI, Uvicorn, LangGraph, NeMo Guardrails, huggingface_hub | `POST /chat` (SSE) and `/health` |
 | `training` | Python, QLoRA/TRL | Offline `message` to `is_feedback` classifier, not imported at runtime |
 
-Frontend content is all hardcoded, across two shared files plus per-section constants. `frontend/src/components/home/static-data.ts` holds real copy shared between sections (`featuredProjects`, `faqs`); `frontend/src/components/home/placeholder-content.ts` holds invented placeholder copy (journal posts, the open roles on `/careers`, and the benefits list) and is the file to replace when real content arrives.
+Frontend content is all hardcoded, across two shared files plus per-section constants. `frontend/src/components/home/static-data.ts` holds real copy shared between sections (`featuredProjects`, `faqs`); `frontend/src/components/home/placeholder-content.ts` holds invented placeholder copy (client testimonials, journal posts, the open roles on `/careers`, and the benefits list) and is the file to replace when real content arrives. The testimonials name people and companies that do not exist, so they must be replaced with real, permitted quotes before launch, together with the `testimonial` document in `site_content.py` that mirrors them.
 
 Content used by exactly one section stays in that section instead: `services` in `Services.tsx`, `engagementModels` and `phases` in `HowWeWork.tsx`, `stats` in `Hero.tsx`, `industries` in `Company.tsx`, `stack` in `Technology.tsx`, `navLinks` in `components/SiteNav.tsx`, `footerColumns` in `components/SiteFooter.tsx`, and the careers page copy (`facts`, `reasons`, `hiringSteps`) in `pages/Careers.tsx`. Grep for the copy you want to change rather than assuming the two shared files hold all of it. The contact, newsletter and job application forms all submit through Web3Forms. Applications ask for a CV link rather than an upload, because Web3Forms attachments need a paid plan.
 
-`SiteNav` and `SiteFooter` are shared by every route: `Landing.tsx` renders them for `/`, and `PageTransitionLayout.tsx` for every other page. The nav switches to its dark tone only while it sits over the home hero.
+`SiteNav` and `SiteFooter` are shared by every route: `Landing.tsx` renders them for `/`, and `PageTransitionLayout.tsx` for every other page.
+
+The site has one dark theme, set by the colour tokens at the top of `src/index.css`; there is no light mode to keep in sync. The chat widget sets its own colours inline, so a palette change has to touch `chat-widget/index.tsx` too.
+
+The site shows no photos of people. Scenes of the work are built in markup (`components/scenes/ProductScenes.tsx`, `home/HeroComposition.tsx`, `home/EmbeddedTeamDiagram.tsx`, `components/globe/`), and the few remaining images under `assets/site/` are abstract or hardware shots. Real team photos can replace a scene later; generated people should not.
+
+The careers globe (`components/globe/`) is three.js, loaded on demand: `Globe.tsx` imports `globe-scene.ts` only when a globe nears the viewport, so three.js stays out of the main bundle. Do not import `three` anywhere else, or it lands in every page load. Its textures under `assets/globe/` are public-domain NASA Earth Observatory imagery (Blue Marble Next Generation, July 2004, and Black Marble 2016). The routes and their stage labels are illustrative, not office or client locations.
 
 Contentful was removed when the team section was dropped: it backed team member profiles only, and the section that rendered them is gone. There is no CMS in this project now.
 

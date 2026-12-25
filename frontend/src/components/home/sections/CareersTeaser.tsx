@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Reveal } from "@components/motion/Reveal";
-import { Globe } from "@components/Globe";
+import { Globe } from "@components/globe/Globe";
 import { placeholderRoles } from "../placeholder-content";
 
 export const CareersTeaser = () => (

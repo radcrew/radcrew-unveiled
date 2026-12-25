@@ -42,10 +42,13 @@ export const Services = () => (
       </h2>
     </div>
     <ul className="border-b border-border">
-      {services.map((service) => (
+      {services.map((service, index) => (
         <li key={service.title} className="border-t border-border">
-          <Reveal className="flex flex-wrap items-start gap-x-8 gap-y-3 py-8">
-            <h3 className="flex-[1_1_340px] text-[1.75rem] font-medium leading-tight tracking-[-0.025em]">
+          <Reveal className="spotlight -mx-4 flex flex-wrap items-start gap-x-8 gap-y-3 rounded-2xl px-4 py-8">
+            <h3 className="flex flex-[1_1_340px] items-baseline gap-4 text-[1.75rem] font-medium leading-tight tracking-[-0.025em]">
+              <span className="font-mono text-[13px] font-normal tracking-normal text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               {service.title}
             </h3>
             <p className="flex-[1.3_1_420px] text-muted-foreground">{service.description}</p>

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { CountUp } from "@components/motion/CountUp";
 import heroCircuit from "@/assets/site/hero-circuit.webp";
 import realEstateShot from "@/assets/portfolio/real-estate-consultant/Screenshot_1.webp";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
@@ -97,7 +98,9 @@ export const Hero = () => {
                 className={`flex flex-col-reverse gap-0.5 px-6 py-5 ${index > 0 ? "sm:border-l sm:border-white/[0.12]" : ""}`}
               >
                 <dt className="text-sm text-white/75">{stat.label}</dt>
-                <dd className="m-0 text-4xl font-medium tracking-[-0.03em] tabular-nums">{stat.value}</dd>
+                <dd className="m-0 text-4xl font-medium tracking-[-0.03em] tabular-nums">
+                  <CountUp value={stat.value} />
+                </dd>
               </div>
             ))}
           </dl>

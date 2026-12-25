@@ -277,7 +277,7 @@ export const ArchitectureScene = () => (
   <Scene tint="#1E2740" wide>
     <div className={panel}>
       <WindowBar>
-        <span className="ml-1.5">design-review / retrieval-service</span>
+        <span className="ml-1.5">design-review</span>
         <span className="ml-auto font-sans">2 comments</span>
       </WindowBar>
       <svg viewBox="0 0 604 208" className="block w-full px-3 py-4">

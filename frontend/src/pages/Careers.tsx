@@ -4,9 +4,8 @@ import { Reveal } from "@components/motion/Reveal";
 import { OpenRoles } from "@components/careers/OpenRoles";
 import { placeholderBenefits, placeholderRoles } from "@components/home/placeholder-content";
 import { fadeIn, staggerContainer } from "@components/home/motion";
-import { Globe } from "@components/Globe";
+import { Globe } from "@components/globe/Globe";
 import { FocusWeekScene, PairingScene, ReviewScene } from "@components/scenes/ProductScenes";
-import engineeringOffice from "@/assets/site/engineering-office.webp";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 
 const facts = [
@@ -210,14 +209,10 @@ export const Careers = () => {
       </section>
 
       <section aria-labelledby="benefits-title" className="relative overflow-hidden bg-graphite text-white">
-        <img src={engineeringOffice} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+        <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, rgb(17 19 23 / 0.94) 0%, rgb(17 19 23 / 0.8) 45%, rgb(17 19 23 / 0.62) 100%)",
-          }}
+          className="absolute inset-0 bg-[radial-gradient(50%_70%_at_15%_100%,rgb(46_91_255/0.2),transparent_70%)]"
         />
         <div className="container-site relative flex flex-wrap gap-x-[72px] gap-y-12 py-28 md:py-32">
           <div className="flex flex-[1_1_340px] flex-col gap-3.5">
