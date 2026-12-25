@@ -13,10 +13,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["Cormorant Garamond", "ui-serif", "Georgia", "serif"],
+        sans: ["Geist", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ["Geist Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
+        graphite: "hsl(var(--graphite))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -77,10 +78,42 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        // Hero composition. Each one is applied through `motion-safe:`, so a
+        // reduced-motion visitor sees the finished, still state.
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        caret: {
+          "0%, 49%": { opacity: "1" },
+          "50%, 100%": { opacity: "0" },
+        },
+        type: {
+          from: { clipPath: "inset(0 100% 0 0)" },
+          to: { clipPath: "inset(0 0 0 0)" },
+        },
+        bar: {
+          "0%": { transform: "scaleX(0.06)" },
+          "70%, 100%": { transform: "scaleX(1)" },
+        },
+        dash: {
+          to: { strokeDashoffset: "-16" },
+        },
+        "pulse-soft": {
+          "0%, 100%": { opacity: "0.35" },
+          "50%": { opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        float: "float 7s ease-in-out infinite",
+        "float-slow": "float 9s ease-in-out -4s infinite",
+        caret: "caret 1s steps(1) infinite",
+        type: "type 2.4s steps(40) 1.4s both",
+        bar: "bar 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite",
+        dash: "dash 1.1s linear infinite",
+        "pulse-soft": "pulse-soft 2s ease-in-out infinite",
       },
     },
   },

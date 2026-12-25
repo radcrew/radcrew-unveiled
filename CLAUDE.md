@@ -80,9 +80,11 @@ Two backend suites are excluded from that default run, both because they need so
 | `backend` | FastAPI, Uvicorn, LangGraph, NeMo Guardrails, huggingface_hub | `POST /chat` (SSE) and `/health` |
 | `training` | Python, QLoRA/TRL | Offline `message` to `is_feedback` classifier, not imported at runtime |
 
-Frontend content is all hardcoded, across two shared files plus per-section constants. `frontend/src/components/home/static-data.ts` holds real copy shared between sections (`featuredProjects`, `faqs`); `frontend/src/components/home/placeholder-content.ts` holds invented placeholder copy (clients, testimonials, case-study metrics, journal posts) and is the file to replace when real content arrives.
+Frontend content is all hardcoded, across two shared files plus per-section constants. `frontend/src/components/home/static-data.ts` holds real copy shared between sections (`featuredProjects`, `faqs`); `frontend/src/components/home/placeholder-content.ts` holds invented placeholder copy (journal posts, the open roles on `/careers`, and the benefits list) and is the file to replace when real content arrives.
 
-Content used by exactly one section stays in that section instead: `capabilityCards` in `Capabilities.tsx`, `phases` in `Process.tsx`, `trackRecord` in `Hero.tsx`, `navLinks` in `Nav.tsx`, `footerLinks` in `Footer.tsx`, `techIcons` in `TechStack.tsx`. Grep for the copy you want to change rather than assuming the two shared files hold all of it. Contact and newsletter forms submit through Web3Forms.
+Content used by exactly one section stays in that section instead: `services` in `Services.tsx`, `engagementModels` and `phases` in `HowWeWork.tsx`, `stats` in `Hero.tsx`, `industries` in `Company.tsx`, `stack` in `Technology.tsx`, `navLinks` in `components/SiteNav.tsx`, `footerColumns` in `components/SiteFooter.tsx`, and the careers page copy (`facts`, `reasons`, `hiringSteps`) in `pages/Careers.tsx`. Grep for the copy you want to change rather than assuming the two shared files hold all of it. The contact, newsletter and job application forms all submit through Web3Forms. Applications ask for a CV link rather than an upload, because Web3Forms attachments need a paid plan.
+
+`SiteNav` and `SiteFooter` are shared by every route: `Landing.tsx` renders them for `/`, and `PageTransitionLayout.tsx` for every other page. The nav switches to its dark tone only while it sits over the home hero.
 
 Contentful was removed when the team section was dropped: it backed team member profiles only, and the section that rendered them is gone. There is no CMS in this project now.
 
@@ -194,7 +196,7 @@ Naming follows what the file exports, not the folder:
 
 | Kind | Case | Examples |
 |---|---|---|
-| A React component | PascalCase, named after the component | `home/AnimatedCounter.tsx`, `home/Landing.tsx`, `chat-widget/TypingDots.tsx` |
+| A React component | PascalCase, named after the component | `home/HeroComposition.tsx`, `home/Landing.tsx`, `chat-widget/TypingDots.tsx` |
 | Anything else (types, data, hooks, helpers) | lowercase kebab | `chat-widget/types.ts`, `home/static-data.ts`, `home/motion.ts`, `lib/overlay-events.ts` |
 
 `components/ui/` is vendored shadcn and stays kebab-case; do not rename it to match. A component file exports its component by name (`export const TypingDots`), not a default, so imports read the same everywhere and `react-refresh/only-export-components` stays quiet.

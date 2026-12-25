@@ -17,7 +17,7 @@ export const JournalPost = () => {
         <Reveal>
           <Link
             to="/journal"
-            className="mb-16 inline-flex items-center gap-2 text-sm font-light uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
+            className="mb-16 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             All posts
@@ -25,19 +25,19 @@ export const JournalPost = () => {
         </Reveal>
 
         <header className="mb-16">
-          <div className="mb-6 flex flex-wrap items-center gap-4 text-xs font-light uppercase tracking-widest">
+          <div className="mb-6 flex flex-wrap items-center gap-4 text-sm">
             <span className="text-primary">{post.tag}</span>
             <time dateTime={post.date} className="text-muted-foreground">
               {formatPostDate(post.date)}
             </time>
             <span className="text-muted-foreground">{post.readingTime}</span>
           </div>
-          <h1 className="font-serif text-4xl leading-tight text-foreground md:text-6xl">{post.title}</h1>
+          <h1 className="text-4xl font-medium leading-tight tracking-[-0.04em] text-foreground md:text-6xl">{post.title}</h1>
         </header>
 
         <div className="space-y-8">
           {post.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)} className="text-lg font-light leading-relaxed text-muted-foreground">
+            <p key={paragraph.slice(0, 48)} className="text-lg leading-relaxed text-[#33363C]">
               {paragraph}
             </p>
           ))}

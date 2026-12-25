@@ -1,13 +1,15 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { Navbar } from "@components/Navbar";
+import { SiteNav } from "@components/SiteNav";
+import { SiteFooter } from "@components/SiteFooter";
 import { scrollBehaviorForViewport, scrollSectionIntoView } from "@/lib/scroll-to-section";
 
 export function PageTransitionLayout() {
   const { pathname, hash } = useLocation();
 
+  // A hash on any route (`/#work`, `/careers#roles`) scrolls to that section once
+  // the page has rendered; without one, a route change starts at the top.
   useLayoutEffect(() => {
-    if (pathname !== "/") return;
     const id = hash.replace(/^#/, "");
     if (!id) return;
     const run = () => scrollSectionIntoView(id);
@@ -17,18 +19,14 @@ export function PageTransitionLayout() {
   }, [pathname, hash]);
 
   useEffect(() => {
-    const behavior = scrollBehaviorForViewport();
-    const id = hash.replace(/^#/, "");
-
-    if (pathname === "/" && id) return;
-
-    window.scrollTo({ top: 0, left: 0, behavior });
+    if (hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: scrollBehaviorForViewport() });
   }, [pathname, hash]);
 
   return (
     <>
-      {/* Index uses its own fixed nav (`Landing`); keep this bar for inner routes only. */}
-      {pathname !== "/" ? <Navbar /> : null}
+      {/* Index renders its own nav and footer (`Landing`), since its bar changes tone over the hero. */}
+      {pathname !== "/" ? <SiteNav tone="light" /> : null}
       {/*
         No `fill-mode-both`. It holds the enter keyframe's final state on the
         element forever, and that keyframe always sets a transform, even for a
@@ -45,6 +43,7 @@ export function PageTransitionLayout() {
       >
         <Outlet />
       </div>
+      {pathname !== "/" ? <SiteFooter /> : null}
     </>
   );
 }

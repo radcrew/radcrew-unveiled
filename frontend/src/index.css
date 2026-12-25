@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -7,50 +7,44 @@
 @layer base {
   :root {
     /*
-     * One warm family. Previously the ground was warm cream but the ink and the
-     * secondary text were pure neutral grey (0% saturation), which is what made
-     * the light sections read flat: cold type on warm paper never resolves.
-     * Every neutral below now carries a little of the same warmth as the paper.
+     * White paper, graphite ink and one cobalt accent. Contrast on white:
+     * foreground 19.6:1, muted-foreground 6.3:1, primary 5.2:1. Cobalt fails on
+     * the graphite sections (3.6:1), so those use `--primary-on-dark` instead.
      */
-    --background: 40 30% 95.5%;   /* warm paper, not near-white */
-    --foreground: 26 14% 9%;      /* warm ink, not neutral black */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 4.5%;
 
-    /* Lighter than the ground on purpose, so raised surfaces actually lift.
-       Cards previously used --background and were invisible against it. */
-    --card: 44 50% 99%;
-    --card-foreground: 26 14% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 4.5%;
 
-    --popover: 44 50% 99%;
-    --popover-foreground: 26 14% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 4.5%;
 
-    /*
-     * Two golds, because no single lightness clears WCAG AA on both grounds:
-     * at 36% it measures 4.95:1 on the cream background but only 3.66:1 on the
-     * dark sections; at 55% those numbers are 2.32:1 and 7.80:1. The light
-     * ground carries most of the site, so it gets the default.
-     */
-    --primary: 36 62% 36%;
+    --primary: 227 100% 59%;
     --primary-foreground: 0 0% 100%;
-    /* For gold sitting on `--foreground` (Hero, Spotlight, Testimonial, Footer). */
-    --primary-on-dark: 38 62% 58%;
+    /* Cobalt for text and marks on graphite (Hero, Work, How we work, Footer). */
+    --primary-on-dark: 226 100% 77%;
 
-    --secondary: 38 22% 90%;
-    --secondary-foreground: 26 14% 9%;
+    --secondary: 220 13% 95.5%;
+    --secondary-foreground: 220 13% 4.5%;
 
-    --muted: 38 24% 91%;        /* recessed surface, a real step below the paper */
-    --muted-foreground: 28 12% 34%;
+    --muted: 220 13% 95.5%;
+    --muted-foreground: 220 6% 38%;
 
-    --accent: 34 55% 42%;
+    --accent: 227 100% 59%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 34 20% 78%;       /* defined enough to draw a real hairline */
-    --input: 34 20% 78%;
-    --ring: 36 62% 36%;
+    --border: 220 12% 90%;
+    --input: 220 10% 83%;
+    --ring: 227 100% 59%;
 
-    --radius: 0.625rem;
+    /* The ground of the dark sections, one step above the ink. */
+    --graphite: 220 15% 8%;
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -62,12 +56,11 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /*
-     * The floating nav's occupied height plus breathing room, not just its
-     * height. `scroll-padding-top` reads this, so at exactly the bar's own
-     * 5rem every anchored section landed with its top border flush under a
-     * translucent pill. The extra 1.5rem is what puts a visible gap there.
+     * The floating nav's occupied height plus breathing room. `scroll-padding-top`
+     * reads this, so an anchored section lands with a visible gap under the bar
+     * instead of flush beneath it.
      */
-    --site-header-height: 6.5rem;
+    --site-header-height: 6rem;
   }
 }
 
@@ -76,317 +69,75 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background font-sans text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
-  }
-
   html {
     scroll-padding-top: var(--site-header-height);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply tracking-tight;
     text-wrap: balance;
   }
 
   p {
     text-wrap: pretty;
   }
-
 }
 
 @layer components {
-
-  /* —— Layout —— */
-  .screen-fill {
-    @apply flex min-h-screen min-h-dvh flex-col justify-center;
+  /* The page measure every section shares: 1312px of content inside the gutter. */
+  .container-site {
+    @apply mx-auto w-full max-w-[82rem] px-5 md:px-10 xl:px-16;
   }
 
-  .section-pad-y {
-    @apply py-10 sm:py-12 md:py-14 lg:py-16;
+  .section-label {
+    @apply text-[0.9375rem] font-medium text-muted-foreground;
   }
 
-  .content-stack {
-    @apply content-max flex flex-col gap-10 md:gap-12 lg:gap-14;
+  .section-title {
+    @apply text-4xl font-medium leading-[1.04] tracking-[-0.035em] md:text-5xl lg:text-[3.5rem];
   }
 
-  .content-stack-wide {
-    @apply content-max flex flex-col gap-10 md:gap-12 lg:gap-14 xl:gap-16;
+  /*
+   * Frosted glass. It only reads with a photo or a dark ground behind it, so it
+   * is used on the dark sections and over imagery, never on the white ones.
+   * The inset highlight fakes the lit top edge that separates glass from a plain
+   * translucent panel.
+   */
+  .glass {
+    background: rgb(255 255 255 / 0.07);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 24px 60px -28px rgb(0 0 0 / 0.6);
   }
 
-  /* —— Typography —— */
-  .section-block {
-    @apply shrink-0 space-y-3 md:space-y-4;
+  /* Darker glass for captions over bright photos, where white text needs help. */
+  .glass-dark {
+    background: rgb(12 14 18 / 0.42);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    color: #fff;
   }
 
-  .kicker {
-    @apply text-sm font-semibold uppercase tracking-widest text-accent;
-  }
-
-  .section-heading {
-    @apply text-2xl font-bold sm:text-3xl md:text-3xl lg:text-4xl;
-  }
-
-  .section-prose {
-    @apply max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl lg:max-w-3xl;
-  }
-
-  .section-prose-tight {
-    @apply max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl;
-  }
-
-  .muted-p {
-    @apply text-base leading-relaxed text-muted-foreground;
-  }
-
-  .muted-label {
-    @apply text-sm font-semibold uppercase tracking-widest text-muted-foreground;
-  }
-
-  .back-link {
-    @apply mb-12 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground;
-  }
-
-  .profile-external-link {
-    @apply inline-flex items-center gap-2 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline;
-  }
-
-  .team-member-root {
-    @apply flex min-h-screen min-h-dvh flex-col justify-center pb-10 pt-24 sm:pb-12 sm:pt-28 md:pb-14 md:pt-28 lg:pb-16 lg:pt-28;
-  }
-
-  .team-member-not-found {
-    @apply content-max section-padding flex min-h-screen min-h-dvh flex-col items-center justify-center gap-4 pt-24;
+  /* The nav once it has scrolled off the dark hero and over white sections. */
+  .glass-light {
+    background: rgb(255 255 255 / 0.8);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 10px 36px -18px rgb(10 11 13 / 0.25);
   }
 
   .not-found-root {
-    @apply flex min-h-screen min-h-dvh flex-col items-center justify-center bg-muted section-padding pb-10 pt-24;
-  }
-
-  .workspace-shell {
-    @apply py-24 md:py-32;
-  }
-
-  .workspace-slide {
-    @apply min-w-0 flex-[0_0_85%] px-3 md:flex-[0_0_70%];
-  }
-
-  /* —— Sections (specific shells) —— */
-  .hero-root {
-    @apply relative flex min-h-screen min-h-dvh flex-col justify-center overflow-hidden;
-  }
-
-  .hero-bg {
-    @apply pointer-events-none absolute inset-0 -z-10 min-h-screen min-h-dvh;
-  }
-
-  .hero-bg-img {
-    @apply h-full min-h-screen min-h-dvh w-full object-cover object-center opacity-[0.52];
-    transform-origin: center center;
-    backface-visibility: hidden;
-  }
-
-  /* Hero gradients use responsive stops — keep on the element (see HeroSection) */
-
-  .hero-inner {
-    @apply content-max section-padding relative z-10 flex flex-col justify-center pb-16 pt-24;
-  }
-
-  .hero-title {
-    @apply max-w-5xl text-4xl font-bold leading-[1.02] sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl xl:max-w-6xl 2xl:max-w-7xl;
-  }
-
-  .hero-blurb {
-    @apply mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-muted-foreground md:text-xl lg:text-xl xl:max-w-4xl 2xl:max-w-5xl;
-  }
-
-  .services-shell {
-    @apply screen-fill border-y border-border bg-muted/40 section-padding section-pad-y;
-  }
-
-  .how-shell {
-    @apply screen-fill section-padding section-pad-y bg-background isolate;
-  }
-
-  .team-shell {
-    @apply screen-fill section-padding section-pad-y bg-background isolate;
-  }
-
-
-  .portfolio-shell {
-    @apply box-border flex h-dvh h-screen min-h-0 flex-col justify-center overflow-y-auto border-y border-border bg-muted/40 py-8 sm:py-10 md:py-12;
-  }
-
-  .portfolio-inner {
-    @apply content-max section-padding flex min-h-0 flex-1 flex-col justify-center gap-6 md:gap-8 lg:gap-10;
-  }
-
-  .contact-footer-stack {
-    @apply flex min-h-screen min-h-dvh flex-col;
-  }
-
-  .contact-shell {
-    @apply flex min-h-0 flex-1 flex-col justify-center border-t border-border bg-gradient-to-b from-accent/[0.06] to-background section-padding py-8 sm:py-10 md:py-12;
-  }
-
-  .footer-shell {
-    @apply shrink-0 border-t border-border section-padding py-4 md:py-5;
-  }
-
-  .footer-row {
-    @apply content-max flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-8;
-  }
-
-  /* —— UI bits —— */
-  .nav-link {
-    @apply text-muted-foreground transition-colors hover:text-foreground;
-  }
-
-  .nav-shell {
-    @apply fixed inset-x-0 top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md;
-  }
-
-  .nav-inner {
-    @apply content-max section-padding flex h-16 items-center justify-between;
-  }
-
-  .service-icon-wrap {
-    @apply mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-accent;
-  }
-
-  .team-grid {
-    @apply grid shrink-0 gap-6 md:grid-cols-3 md:gap-8;
-  }
-
-  .team-avatar {
-    @apply mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-lg font-bold text-accent;
-  }
-
-  .tag-pill {
-    @apply rounded-full border border-border bg-background px-3 py-0.5 text-xs font-medium text-muted-foreground;
-  }
-
-  .how-step-grid {
-    @apply grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4 lg:gap-6 lg:gap-y-8 xl:gap-8;
-  }
-
-  .step-num {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-bold text-accent;
-  }
-
-  .step-icon {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-accent;
-  }
-
-  .portfolio-slide {
-    @apply min-w-0 flex-[0_0_70%] px-1.5 sm:flex-[0_0_58%] sm:px-2 md:flex-[0_0_40%] md:px-2.5 lg:flex-[0_0_32%] xl:flex-[0_0_26%];
-  }
-
-  .portfolio-img {
-    @apply relative h-36 w-full shrink-0 overflow-hidden bg-muted sm:h-40;
-  }
-
-  .portfolio-body {
-    @apply flex min-h-0 flex-1 flex-col border-t border-border p-4 md:p-5;
-  }
-
-  .portfolio-title {
-    @apply mb-2 line-clamp-2 shrink-0 text-xl font-bold leading-snug md:text-2xl;
-  }
-
-  .portfolio-desc {
-    @apply min-h-0 flex-1 overflow-y-auto text-base leading-relaxed text-muted-foreground md:text-lg;
-  }
-}
-
-@layer utilities {
-
-  /** Aligns with HeroSection: same max width at every breakpoint */
-  .content-max {
-    @apply mx-auto w-full max-w-7xl xl:max-w-[90rem] 2xl:max-w-[100rem];
-  }
-
-  .section-padding {
-    @apply px-6 md:px-12 lg:px-24;
-  }
-
-  .reveal {
-    animation: revealUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .reveal-delay-1 {
-    animation-delay: 80ms;
-  }
-
-  .reveal-delay-2 {
-    animation-delay: 160ms;
-  }
-
-  .reveal-delay-3 {
-    animation-delay: 240ms;
-  }
-
-  /* Scroll-linked block reveal (ScrollDriven); fallback uses [data-revealed] */
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-driven-fallback:not([data-revealed="true"]) {
-      opacity: 0;
-      transform: translateY(1.75rem);
-      filter: blur(4px);
-    }
-
-    .scroll-driven-fallback[data-revealed="true"] {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-      transition:
-        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-  }
-}
-
-@keyframes scrollAlongReveal {
-  from {
-    opacity: 0;
-    transform: translateY(2rem);
-    filter: blur(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@supports (animation-timeline: view(block)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-driven-native {
-      animation-name: scrollAlongReveal;
-      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-      animation-fill-mode: both;
-      animation-timeline: view(block);
-      animation-range: entry 0% cover 42%;
-      animation-duration: 1ms;
-    }
-  }
-}
-
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+    @apply flex min-h-screen min-h-dvh flex-col items-center justify-center bg-muted px-5 pb-10 pt-24;
   }
 }
