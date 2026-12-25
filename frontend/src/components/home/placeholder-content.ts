@@ -1,11 +1,11 @@
 /**
- * PLACEHOLDER CONTENT: every client, testimonial, role, benefit, post and date
- * in this file is invented.
+ * PLACEHOLDER CONTENT: every testimonial, role, benefit, post and date in this
+ * file is invented.
  *
- * Nothing here is a commitment RadCrew has made. The client strip and the
- * testimonials name companies and people who do not exist; publishing them as
- * real would be a fake endorsement, so swap in real clients and quotes, with
- * each client's permission, before launch. The
+ * Nothing here is a commitment RadCrew has made. The testimonials name
+ * companies and people who do not exist; publishing them as real would be a
+ * fake endorsement, so swap in real quotes, with each client's permission,
+ * before launch. The
  * open roles, their pay and requirements, and the benefits are sample copy for
  * the careers pages, and the journal posts are drafts written to show the
  * layout. Replace wholesale before making any claim on this content publicly.
@@ -20,25 +20,6 @@
 import insightRetrieval from "@/assets/site/insight-retrieval.webp";
 import insightSecurity from "@/assets/site/insight-security.webp";
 import insightPlatform from "@/assets/site/insight-platform.webp";
-
-export type Client = {
-  name: string;
-  sector: string;
-  /** A real logo file, once the client has agreed to be shown. Without one the name is set as a wordmark. */
-  logo?: string;
-};
-
-/** Rendered as wordmarks, not images, so there are no fabricated logo files. */
-export const placeholderClients: Client[] = [
-  { name: "Northwind Capital", sector: "Fintech" },
-  { name: "Vireo Labs", sector: "Biotech" },
-  { name: "Halcyon", sector: "Infrastructure" },
-  { name: "Meridian Freight", sector: "Logistics" },
-  { name: "Torchlight", sector: "Developer tools" },
-  { name: "Kestrel Systems", sector: "Robotics" },
-  { name: "Cobalt Exchange", sector: "Digital assets" },
-  { name: "Anvil Analytics", sector: "Data" },
-];
 
 export type Testimonial = {
   quote: string;

@@ -128,7 +128,10 @@ describe("ChatWidget", () => {
     const panel = await screen.findByRole("dialog", { name: /radcrew chat/i });
     await waitFor(() => expect(streamChatMessage).toHaveBeenCalledOnce());
     expect(streamChatMessage.mock.calls[0][0]).toBe("How quickly can you start?");
-    expect(await within(panel).findByText("answer to How quickly can you start?")).toBeInTheDocument();
+    // Query afresh on each check: the plain-text answer is swapped for the
+    // Markdown-rendered one once that renderer loads, so a node found once can
+    // already be detached by the time it is asserted on.
+    await waitFor(() => expect(within(panel).getByText("answer to How quickly can you start?")).toBeInTheDocument());
   });
 
   it("opens without asking anything when no question is given", async () => {
