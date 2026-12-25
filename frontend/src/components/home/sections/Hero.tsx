@@ -7,6 +7,7 @@ import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { HeroComposition } from "../HeroComposition";
 import { ReviewBadge } from "../ReviewBadge";
 import { fadeIn, staggerContainer } from "../motion";
+import { EASE_OUT } from "@/lib/easing";
 
 /** Track record, on a glass band under the headline. */
 const stats = [
@@ -18,7 +19,7 @@ const stats = [
 
 const bandIn: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, delay: 1, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, delay: 1, ease: EASE_OUT } },
 };
 
 const focusRing =

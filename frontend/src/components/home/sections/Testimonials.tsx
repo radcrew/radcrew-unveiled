@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { placeholderTestimonials } from "../placeholder-content";
+import { EASE_OUT } from "@/lib/easing";
 
 const ROTATE_MS = 8000;
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 const initials = (name: string) =>
   name
     .split(" ")
@@ -103,7 +102,7 @@ export const Testimonials = () => {
               initial={reduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.5, ease: EASE }}
+              transition={{ duration: 0.5, ease: EASE_OUT }}
               className="m-0 flex flex-col gap-9 pt-16"
             >
               <blockquote className="max-w-[60rem] text-[clamp(1.625rem,3vw,2.75rem)] font-medium leading-[1.22] tracking-[-0.025em]">

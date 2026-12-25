@@ -41,7 +41,8 @@ vi.mock("framer-motion", async () => {
                 for (const [k, v] of Object.entries(props)) {
                   if (!FRAMER_PROPS.includes(k)) rest[k] = v;
                 }
-                const Tag = tag as keyof JSX.IntrinsicElements;
+                // ElementType, not the union of every intrinsic tag, which TypeScript cannot resolve props for.
+                const Tag = tag as React.ElementType;
                 return (
                   <Tag ref={ref} {...rest}>
                     {children as React.ReactNode}

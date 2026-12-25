@@ -59,7 +59,7 @@ pip install -r requirements.txt
 | `backend` | *(none)* | `cd backend && python -m pytest` | `python -m compileall -q app` (syntax check only) | `python -m pytest app/tests/test_retrieval.py -k "name"` |
 | `training` | *(none)* | *(no suite)* | n/a | n/a |
 
-Current baseline: frontend 33 Vitest tests, 6 Playwright tests, backend 281 pytest tests (plus 1 skipped without `DATABASE_URL` and 16 deselected `quality` cases), ESLint 0 errors with 9 pre-existing `react-refresh/only-export-components` warnings in `components/ui/`. `yarn lint` has no `--max-warnings 0`, so those warnings do not fail CI.
+Current baseline: frontend 44 Vitest tests, 10 Playwright tests, backend 281 pytest tests (plus 1 skipped without `DATABASE_URL` and 16 deselected `quality` cases), ESLint 0 errors with 2 `react-refresh/only-export-components` warnings in vendored shadcn files (`button` exports `buttonVariants` and `form` exports `useFormField` beside their components). `yarn lint` has no `--max-warnings 0`, so those warnings do not fail CI.
 
 Do not run a hoisted binary straight from the root (`yarn vitest run <path>`). It resolves, because Yarn 1 hoists everything into the root `node_modules/.bin`, but it runs with the root as CWD and never loads `frontend/vitest.config.ts`, so there is no jsdom environment and no setup file. Pure-function tests still pass, which is what makes it dangerous. Always go through `yarn workspace frontend ...`.
 
@@ -76,7 +76,7 @@ Two backend suites are excluded from that default run, both because they need so
 
 | Component | Stack | Role |
 |---|---|---|
-| `frontend` | React 18, Vite 5, Tailwind, shadcn/ui, framer-motion, TanStack Query | Marketing site plus the chat widget |
+| `frontend` | React 18, Vite 5, Tailwind, shadcn/ui, framer-motion, three.js (careers globe, loaded on demand) | Marketing site plus the chat widget |
 | `backend` | FastAPI, Uvicorn, LangGraph, NeMo Guardrails, huggingface_hub | `POST /chat` (SSE) and `/health` |
 | `training` | Python, QLoRA/TRL | Offline `message` to `is_feedback` classifier, not imported at runtime |
 

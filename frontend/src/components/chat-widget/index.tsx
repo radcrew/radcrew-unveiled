@@ -5,6 +5,7 @@ import { streamChatMessage } from "@/lib/chatbot-api";
 import { announceOverlayOpened, useChatRequests, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
 import { TypingDots } from "./TypingDots";
 import { WELCOME_MESSAGE, type ChatMessage } from "./types";
+import { EASE_OUT } from "@/lib/easing";
 
 /** Loaded on demand, and fetched as soon as the panel opens (see the effect below). */
 const loadAnswerMarkdown = () => import("./AnswerMarkdown");
@@ -261,7 +262,7 @@ export const ChatWidget = () => {
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
             className="pointer-events-auto fixed right-6 z-[55] flex w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl shadow-2xl"
             style={{
               bottom: `${panelBottomPx}px`,

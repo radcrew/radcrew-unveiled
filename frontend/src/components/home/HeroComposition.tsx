@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+import { EASE_OUT } from "@/lib/easing";
 
 /** Each card rises in after the headline, in the order its `custom` delay sets. */
 const cardIn: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: (delay: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, delay, ease: EASE } }),
+  visible: (delay: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, delay, ease: EASE_OUT } }),
 };
 
 const Keyword = ({ children }: { children: ReactNode }) => <span className="text-[#8AA4FF]">{children}</span>;

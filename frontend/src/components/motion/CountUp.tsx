@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
+import { EASE_OUT } from "@/lib/easing";
 
 /**
  * Counts a stat such as "40+" or "100%" up from zero the first time it scrolls
@@ -18,7 +19,7 @@ export const CountUp = ({ value }: { value: string }) => {
     const [, digits, suffix] = match;
     const controls = animate(0, Number(digits), {
       duration: 1.6,
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE_OUT,
       onUpdate: (latest) => {
         node.textContent = `${Math.round(latest)}${suffix}`;
       },

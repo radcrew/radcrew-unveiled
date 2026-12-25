@@ -1,8 +1,7 @@
 import type { Variants } from "framer-motion";
+import { EASE_OUT } from "@/lib/easing";
 
 /** The house easing: quick off the mark, long settle. */
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 /**
  * Page-load entrances for the hero and the careers pages. Sections further down
  * use `Reveal`, which enters on scroll instead of on load.
@@ -16,7 +15,7 @@ export const fadeIn: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: EASE },
+    transition: { duration: 0.8, ease: EASE_OUT },
   },
 };
 

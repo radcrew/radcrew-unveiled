@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { EASE_OUT } from "@/lib/easing";
 
 const offsets = {
   up: { x: 0, y: 30 },
@@ -30,7 +31,7 @@ export const Reveal = ({ children, from = "up", delay = 0, className }: RevealPr
       initial={{ opacity: 0, ...offsets[from] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.8, delay, ease: EASE_OUT }}
       className={className}
     >
       {children}
