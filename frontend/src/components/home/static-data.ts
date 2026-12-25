@@ -117,3 +117,18 @@ export const faqs = [
   },
 ];
 
+/** A public review profile, such as Clutch, G2 or GoodFirms. */
+export type ReviewProfile = {
+  platform: string;
+  /** Average rating out of 5, exactly as the platform shows it. */
+  rating: number;
+  reviewCount: number;
+  url: string;
+};
+
+/**
+ * The review badge under the hero buttons. It only renders when this is set,
+ * and it must be copied from a real profile: an invented rating is worse than
+ * no badge at all.
+ */
+export const reviewProfile: ReviewProfile | null = null;

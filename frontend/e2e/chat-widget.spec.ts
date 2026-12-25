@@ -25,6 +25,14 @@ test.describe("chat widget", () => {
     await expect(panel).toBeHidden();
   });
 
+  test("opens from the lab section's button on the home page", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Ask the assistant" }).click();
+
+    await expect(page.getByRole("dialog", { name: /radcrew chat/i })).toBeVisible();
+  });
+
   test("logs no React ref warning when the panel opens", async ({ page }) => {
     const warnings: string[] = [];
     page.on("console", (message) => {

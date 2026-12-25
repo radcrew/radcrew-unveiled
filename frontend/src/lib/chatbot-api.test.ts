@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { streamChatMessage } from "./chatbot-api";
+import { fetchAssistantHealth, streamChatMessage } from "./chatbot-api";
 
 /** Build a fetch Response whose body streams the given SSE text in arbitrary slices. */
 function sseResponse(sse: string, slices = 1, ok = true): Response {
@@ -151,5 +151,30 @@ describe("streamChatMessage", () => {
     await expect(
       streamChatMessage("hi", { onChunk: () => {} }),
     ).rejects.toThrow("model exploded");
+  });
+});
+
+describe("fetchAssistantHealth", () => {
+  const healthResponse = (body: unknown, status = 200) =>
+    vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
+
+  it("reports online with the document count when a provider is configured", async () => {
+    vi.stubGlobal("fetch", healthResponse({ ok: true, chunks: 14, provider: "openrouter", embeddings: true }));
+
+    await expect(fetchAssistantHealth()).resolves.toEqual({ online: true, documents: 14 });
+  });
+
+  it("is not online when the API is up but has no provider to answer with", async () => {
+    vi.stubGlobal("fetch", healthResponse({ ok: true, chunks: 14, provider: "none", embeddings: false }));
+
+    await expect(fetchAssistantHealth()).resolves.toEqual({ online: false, documents: 14 });
+  });
+
+  it("returns null for an error status or an unreachable API", async () => {
+    vi.stubGlobal("fetch", healthResponse({ error: "down" }, 503));
+    await expect(fetchAssistantHealth()).resolves.toBeNull();
+
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    await expect(fetchAssistantHealth()).resolves.toBeNull();
   });
 });

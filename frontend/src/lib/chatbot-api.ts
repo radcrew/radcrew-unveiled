@@ -109,3 +109,32 @@ export async function streamChatMessage(
     }
   }
 }
+
+/** What the home page shows about the assistant, read from the public health check. */
+export type AssistantHealth = {
+  /** The API is up and has a model to answer with. */
+  online: boolean;
+  /** Documents in its knowledge base. The API reports these as `chunks`. */
+  documents: number;
+};
+
+/**
+ * Reads `GET /health`. Returns null when it cannot be reached or read, so a
+ * caller shows no status rather than a wrong one. `provider: "none"` means the
+ * API is up but has no credential to answer with, which is not online.
+ */
+export async function fetchAssistantHealth(signal?: AbortSignal): Promise<AssistantHealth | null> {
+  try {
+    const response = await fetch(`${baseUrl}/health`, { signal });
+    if (!response.ok) return null;
+    const body: unknown = await response.json();
+    if (typeof body !== "object" || body === null) return null;
+    const { ok, chunks, provider } = body as Record<string, unknown>;
+    return {
+      online: ok === true && typeof provider === "string" && provider !== "none",
+      documents: typeof chunks === "number" && chunks > 0 ? chunks : 0,
+    };
+  } catch {
+    return null;
+  }
+}

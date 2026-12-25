@@ -3,10 +3,12 @@ import { useScroll, useMotionValueEvent } from "framer-motion";
 import { SiteNav } from "@components/SiteNav";
 import { SiteFooter } from "@components/SiteFooter";
 import { Hero } from "./sections/Hero";
+import { ClientLogos } from "./sections/ClientLogos";
 import { About } from "./sections/About";
 import { Services } from "./sections/Services";
 import { Work } from "./sections/Work";
 import { Testimonials } from "./sections/Testimonials";
+import { Lab } from "./sections/Lab";
 import { Inside } from "./sections/Inside";
 import { HowWeWork } from "./sections/HowWeWork";
 import { Company } from "./sections/Company";
@@ -59,10 +61,12 @@ export const Landing = () => {
       <SiteNav isHidden={isNavHidden} activeSection={activeSection} />
       <main>
         <Hero />
+        <ClientLogos />
         <About />
         <Services />
         <Work />
         <Testimonials />
+        <Lab />
         <Inside />
         <HowWeWork />
         <Company />

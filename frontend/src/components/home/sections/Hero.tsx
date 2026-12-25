@@ -5,6 +5,7 @@ import heroCircuit from "@/assets/site/hero-circuit.webp";
 import realEstateShot from "@/assets/portfolio/real-estate-consultant/Screenshot_1.webp";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { HeroComposition } from "../HeroComposition";
+import { ReviewBadge } from "../ReviewBadge";
 import { fadeIn, staggerContainer } from "../motion";
 
 /** Track record, on a glass band under the headline. */
@@ -84,6 +85,9 @@ export const Hero = () => {
               >
                 See our work
               </button>
+            </motion.div>
+            <motion.div variants={fadeIn} className="flex">
+              <ReviewBadge />
             </motion.div>
           </motion.div>
 

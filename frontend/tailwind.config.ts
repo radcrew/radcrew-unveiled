@@ -84,6 +84,10 @@ export default {
         flow: {
           to: { backgroundPosition: "0 10px" },
         },
+        // The lab section's pipeline: the same dashes, travelling right.
+        "flow-x": {
+          to: { backgroundPosition: "8px 0" },
+        },
         float: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
@@ -112,6 +116,7 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         flow: "flow 0.7s linear infinite",
+        "flow-x": "flow-x 0.6s linear infinite",
         float: "float 7s ease-in-out infinite",
         "float-slow": "float 9s ease-in-out -4s infinite",
         caret: "caret 1s steps(1) infinite",

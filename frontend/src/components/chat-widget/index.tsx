@@ -4,7 +4,7 @@ import { X, Send, Sparkles, Loader2 } from "lucide-react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { streamChatMessage } from "@/lib/chatbot-api";
-import { announceOverlayOpened, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
+import { announceOverlayOpened, useChatRequests, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
 import { TypingDots } from "./TypingDots";
 import { WELCOME_MESSAGE, type ChatMessage } from "./types";
 
@@ -183,6 +183,14 @@ export const ChatWidget = () => {
       setStreamStarted(false);
     }
   };
+
+  // Another part of the page (the home page's lab section) asked to open the
+  // chat, maybe with a question to ask straight away.
+  useChatRequests((question) => {
+    setOpen(true);
+    announceOverlayOpened("chat");
+    if (question) void sendMessage(question);
+  });
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();

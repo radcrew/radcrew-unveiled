@@ -109,19 +109,32 @@ export const Testimonials = () => {
               <blockquote className="max-w-[60rem] text-[clamp(1.625rem,3vw,2.75rem)] font-medium leading-[1.22] tracking-[-0.025em]">
                 {quote.quote}
               </blockquote>
-              <figcaption className="flex items-center gap-4">
-                <span
-                  aria-hidden="true"
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8AA4FF] to-[#3B5BDB] text-[0.9375rem] font-semibold text-[#0A0B0D]"
-                >
-                  {initials(quote.clientName)}
-                </span>
-                <span className="flex flex-col">
-                  <span className="font-medium">{quote.clientName}</span>
-                  <span className="text-[0.9375rem] text-muted-foreground">
-                    {quote.clientRole}, {quote.clientCompany}
+              <figcaption className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <span className="flex items-center gap-4">
+                  {quote.photo ? (
+                    <img src={quote.photo} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8AA4FF] to-[#3B5BDB] text-base font-semibold text-[#0A0B0D]"
+                    >
+                      {initials(quote.clientName)}
+                    </span>
+                  )}
+                  <span className="flex flex-col">
+                    <span className="font-medium">{quote.clientName}</span>
+                    <span className="text-[0.9375rem] text-muted-foreground">
+                      {quote.clientRole}, {quote.clientCompany}
+                    </span>
                   </span>
                 </span>
+                {quote.logo && (
+                  <img
+                    src={quote.logo}
+                    alt={quote.clientCompany}
+                    className="h-7 w-auto border-l border-white/15 pl-6 opacity-80 brightness-0 invert"
+                  />
+                )}
               </figcaption>
             </motion.figure>
           </AnimatePresence>
@@ -156,13 +169,23 @@ export const Testimonials = () => {
                     />
                   )}
                 </span>
-                <span
-                  className={`text-[0.9375rem] font-medium transition-colors ${
-                    isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
-                  }`}
-                >
-                  {item.clientCompany}
-                </span>
+                {item.logo ? (
+                  <img
+                    src={item.logo}
+                    alt=""
+                    className={`h-6 w-auto self-start brightness-0 invert transition-opacity ${
+                      isActive ? "opacity-90" : "opacity-45 group-hover:opacity-80"
+                    }`}
+                  />
+                ) : (
+                  <span
+                    className={`text-[0.9375rem] font-medium transition-colors ${
+                      isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
+                    }`}
+                  >
+                    {item.clientCompany}
+                  </span>
+                )}
               </button>
             );
           })}
