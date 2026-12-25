@@ -1933,6 +1933,11 @@ cmdk@^1.1.1:
     "@radix-ui/react-id" "^1.1.0"
     "@radix-ui/react-primitive" "^2.0.2"
 
+cobe@^2.2.1:
+  version "2.2.1"
+  resolved "https://registry.yarnpkg.com/cobe/-/cobe-2.2.1.tgz#ab4bb40b71da1746b845a7d1ecbecdb9d0ada849"
+  integrity sha512-TgNskAOz68oxr13K7DuUsjMIT/Hg8karfTzT+vMoofpWST+C7iXNXilmsor8IlsVnN2tMEoS0eDDkk/iOPdJ4g==
+
 color-convert@^2.0.1:
   version "2.0.1"
   resolved "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz"

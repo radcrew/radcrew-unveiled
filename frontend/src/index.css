@@ -92,7 +92,7 @@
 @layer components {
   /* The page measure every section shares: 1312px of content inside the gutter. */
   .container-site {
-    @apply mx-auto w-full max-w-[82rem] px-5 md:px-10 xl:px-16;
+    @apply mx-auto w-full max-w-[100rem] px-5 md:px-8 xl:px-12;
   }
 
   .section-label {

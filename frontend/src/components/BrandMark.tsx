@@ -1,13 +1,12 @@
-type BrandMarkProps = {
-  className?: string;
-  /** Fill for the accent square; cobalt on white, the lighter cobalt on graphite. */
-  accentClassName?: string;
-};
+import logo from "@/assets/brand/radcrew-logo.png";
 
-/** The RadCrew mark: a rounded square in the current text colour with an accent corner. */
-export const BrandMark = ({ className = "", accentClassName = "fill-primary" }: BrandMarkProps) => (
-  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" className={className}>
-    <rect width="22" height="22" rx="5" className="fill-current" />
-    <rect x="11" y="11" width="11" height="11" rx="2.5" className={accentClassName} />
-  </svg>
+/**
+ * The RadCrew logo on a white round badge. The logo's navy strokes disappear on
+ * the dark nav and footer, so the badge keeps it the same on every background.
+ * Decorative: every use sits next to the "RadCrew" wordmark.
+ */
+export const BrandMark = () => (
+  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_3px_rgb(10_11_13/0.12)] ring-1 ring-black/5">
+    <img src={logo} alt="" width={30} height={30} className="h-[30px] w-[30px]" />
+  </span>
 );

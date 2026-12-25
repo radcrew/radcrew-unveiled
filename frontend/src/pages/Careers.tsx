@@ -4,10 +4,8 @@ import { Reveal } from "@components/motion/Reveal";
 import { OpenRoles } from "@components/careers/OpenRoles";
 import { placeholderBenefits, placeholderRoles } from "@components/home/placeholder-content";
 import { fadeIn, staggerContainer } from "@components/home/motion";
-import teamStandup from "@/assets/site/team-standup.webp";
-import pairProgramming from "@/assets/site/pair-programming.webp";
-import deepWork from "@/assets/site/deep-work.webp";
-import codeReview from "@/assets/site/code-review.webp";
+import { Globe } from "@components/Globe";
+import { FocusWeekScene, PairingScene, ReviewScene } from "@components/careers/LifeScenes";
 import engineeringOffice from "@/assets/site/engineering-office.webp";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 
@@ -29,27 +27,9 @@ const reasons = [
 ];
 
 const life = [
-  {
-    image: pairProgramming,
-    alt: "Two engineers pair programming at a shared desk",
-    title: "Pairing on the hard parts",
-    detail: "Two senior heads on the problems that matter.",
-    position: "object-[35%_center]",
-  },
-  {
-    image: deepWork,
-    alt: "An engineer at a two-monitor desk working through code",
-    title: "Time for deep work",
-    detail: "Most of the week is focused, uninterrupted work.",
-    position: "object-center",
-  },
-  {
-    image: codeReview,
-    alt: "Two engineers reviewing code together on a laptop",
-    title: "Reviews between peers",
-    detail: "Code review is a conversation, not a gate.",
-    position: "object-center",
-  },
+  { Scene: PairingScene, title: "Pairing on the hard parts", detail: "Two senior heads on the problems that matter." },
+  { Scene: FocusWeekScene, title: "Time for deep work", detail: "Most of the week is focused, uninterrupted work." },
+  { Scene: ReviewScene, title: "Reviews between peers", detail: "Code review is a conversation, not a gate." },
 ];
 
 const hiringSteps = [
@@ -105,12 +85,10 @@ export const Careers = () => {
         </motion.div>
 
         <Reveal>
-          <figure className="relative m-0 overflow-hidden rounded-2xl bg-graphite">
-            <img
-              src={teamStandup}
-              alt="Engineers in a relaxed stand-up around a table"
-              className="block aspect-[4/3] w-full object-cover sm:aspect-[21/9]"
-            />
+          <figure className="relative m-0 aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(70%_90%_at_50%_100%,#24305F_0%,#14171D_62%,#0E1014_100%)] sm:aspect-[21/9]">
+            <div className="absolute left-1/2 top-[4%] w-[118%] -translate-x-1/2 sm:w-[64%]">
+              <Globe />
+            </div>
             <figcaption className="glass-dark absolute bottom-4 left-4 right-4 flex flex-wrap items-center gap-x-7 gap-y-4 rounded-2xl p-4 pl-6 sm:bottom-6 sm:left-6 sm:right-auto">
               <span className="flex flex-col gap-0.5">
                 <span className="text-sm text-white/80">Hiring now</span>
@@ -174,12 +152,7 @@ export const Careers = () => {
         <Reveal className="grid gap-4 md:grid-cols-3">
           {life.map((item) => (
             <figure key={item.title} className="group relative m-0 overflow-hidden rounded-[18px] bg-graphite">
-              <img
-                src={item.image}
-                alt={item.alt}
-                loading="lazy"
-                className={`block aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${item.position}`}
-              />
+              <item.Scene />
               <figcaption className="glass-dark absolute inset-x-4 bottom-4 flex flex-col gap-0.5 rounded-[14px] px-4 py-3.5">
                 <span className="font-medium">{item.title}</span>
                 <span className="text-sm text-white/80">{item.detail}</span>

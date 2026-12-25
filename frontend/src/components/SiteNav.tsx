@@ -139,16 +139,16 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
       <div className="container-site">
         <div
           className={cn(
-            "flex items-center justify-between gap-6 rounded-2xl py-2.5 pl-5 pr-2.5 transition-colors duration-500",
+            "flex items-center justify-between gap-6 rounded-full py-2 pl-2 pr-2 transition-colors duration-500",
             dark ? "glass text-white" : "glass-light text-foreground",
           )}
         >
           <Link
             to="/"
-            className={cn("flex min-h-11 items-center gap-2.5 text-[1.3rem] font-semibold tracking-[-0.03em]", focusRing)}
+            className={cn("flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-[1.3rem] font-semibold tracking-[-0.03em]", focusRing)}
             data-testid="nav-logo"
           >
-            <BrandMark accentClassName={dark ? "fill-primary-on-dark" : "fill-primary"} />
+            <BrandMark />
             RadCrew
           </Link>
 
@@ -159,7 +159,7 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
               to="/#contact"
               onClick={onSectionClick("contact")}
               className={cn(
-                "hidden min-h-11 items-center rounded-lg px-5 text-[0.9375rem] font-medium transition-colors sm:inline-flex",
+                "hidden min-h-11 items-center rounded-full px-5 text-[0.9375rem] font-medium transition-colors sm:inline-flex",
                 dark ? "bg-white text-foreground hover:bg-white/90" : "bg-foreground text-background hover:bg-foreground/90",
                 focusRing,
               )}
@@ -172,7 +172,7 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  className={cn("rounded-lg p-2.5 lg:hidden", focusRing)}
+                  className={cn("rounded-full p-2.5 lg:hidden", focusRing)}
                   aria-label="Open menu"
                   data-testid="nav-mobile-trigger"
                 >
@@ -197,7 +197,7 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
                     to="/#contact"
                     onClick={onSectionClick("contact", closeForNavigation)}
                     className={cn(
-                      "mt-4 inline-flex min-h-12 items-center justify-center rounded-lg bg-foreground px-6 font-medium text-background",
+                      "mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-6 font-medium text-background",
                       focusRing,
                     )}
                     data-testid="nav-mobile-contact"

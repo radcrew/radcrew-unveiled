@@ -126,7 +126,7 @@ export const SiteFooter = () => {
       <div className="container-site flex flex-wrap gap-12 pb-10 pt-[72px]">
         <div className="flex min-w-0 flex-[1.4_1_320px] flex-col gap-5">
           <Link to="/" className="flex items-center gap-2.5 self-start text-[1.3rem] font-semibold tracking-[-0.03em]">
-            <BrandMark accentClassName="fill-primary-on-dark" />
+            <BrandMark />
             RadCrew
           </Link>
           <p className="max-w-[34ch] text-[0.9375rem] text-white/60">
