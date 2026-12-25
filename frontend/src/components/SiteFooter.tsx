@@ -152,7 +152,7 @@ export const SiteFooter = () => {
                       </FormControl>
                       <Button
                         type="submit"
-                        className="h-11 rounded-lg bg-white px-4 font-medium text-foreground hover:bg-white/90"
+                        className="h-11 rounded-lg bg-foreground px-4 font-medium text-background hover:bg-foreground/90"
                         disabled={pending}
                         data-testid="newsletter-submit"
                       >

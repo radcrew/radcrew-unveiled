@@ -69,7 +69,7 @@ export const Hero = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("contact")}
-                className={`inline-flex min-h-[52px] items-center gap-2.5 rounded-lg bg-white px-6 font-medium text-foreground transition-colors hover:bg-white/90 ${focusRing}`}
+                className={`inline-flex min-h-[52px] items-center gap-2.5 rounded-lg bg-foreground px-6 font-medium text-background transition-colors hover:bg-foreground/90 ${focusRing}`}
                 data-testid="hero-cta-contact"
               >
                 Start a project

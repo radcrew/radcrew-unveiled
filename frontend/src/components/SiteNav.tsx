@@ -20,8 +20,6 @@ const navLinks: NavLinkSpec[] = [
 ];
 
 type SiteNavProps = {
-  /** `dark` over the hero, `light` everywhere else. */
-  tone: "dark" | "light";
   /** Slides the bar out of view while reading down the page. */
   isHidden?: boolean;
   activeSection?: string;
@@ -46,12 +44,11 @@ const useSectionLink = () => {
   };
 };
 
-export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavProps) => {
+export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigatingRef = useRef(false);
   const { pathname } = useLocation();
   const onSectionClick = useSectionLink();
-  const dark = tone === "dark";
 
   useCloseOnOtherOverlayOpen("nav", () => setMobileOpen(false));
 
@@ -72,13 +69,7 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
     cn(
       "relative py-2.5 transition-colors",
       focusRing,
-      isActive(link)
-        ? dark
-          ? "text-white"
-          : "text-foreground"
-        : dark
-          ? "text-white/75 hover:text-white"
-          : "text-muted-foreground hover:text-foreground",
+      isActive(link) ? "text-white" : "text-white/70 hover:text-white",
     );
 
   const renderLink = (link: NavLinkSpec, mobile = false) => {
@@ -87,19 +78,14 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
       <>
         {link.label}
         {link.to === "/careers" && (
-          <span
-            className={cn(
-              "ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium",
-              dark && !mobile ? "bg-white/15" : "bg-muted text-foreground",
-            )}
-          >
+          <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white/15 px-1.5 text-xs font-medium">
             {placeholderRoles.length}
           </span>
         )}
         {!mobile && isActive(link) && (
           <span
             aria-hidden="true"
-            className={cn("absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full", dark ? "bg-primary-on-dark" : "bg-primary")}
+            className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-primary"
           />
         )}
       </>
@@ -138,10 +124,7 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
     >
       <div className="container-site">
         <div
-          className={cn(
-            "flex items-center justify-between gap-6 rounded-full py-2 pl-2 pr-2 transition-colors duration-500",
-            dark ? "glass text-white" : "glass-light text-foreground",
-          )}
+          className="glass flex items-center justify-between gap-6 rounded-full !bg-[rgb(14_16_20/0.62)] py-2 pl-2 pr-2 text-white"
         >
           <Link
             to="/"
@@ -160,7 +143,7 @@ export const SiteNav = ({ tone, isHidden = false, activeSection = "" }: SiteNavP
               onClick={onSectionClick("contact")}
               className={cn(
                 "hidden min-h-11 items-center rounded-full px-5 text-[0.9375rem] font-medium transition-colors sm:inline-flex",
-                dark ? "bg-white text-foreground hover:bg-white/90" : "bg-foreground text-background hover:bg-foreground/90",
+                "bg-foreground text-background hover:bg-foreground/90",
                 focusRing,
               )}
               data-testid="nav-contact"

@@ -79,7 +79,7 @@ export const HeroComposition = () => {
           <p className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-white/[0.12] px-3 py-2 text-sm">
             How soon can you start?
           </p>
-          <p className="rounded-xl rounded-bl-sm bg-white px-3 py-2.5 text-sm leading-normal text-foreground">
+          <p className="rounded-xl rounded-bl-sm bg-white px-3 py-2.5 text-sm leading-normal text-[#0A0B0D]">
             <span className="block motion-safe:animate-type">
               Typically within two weeks of signing. Want me to draft a project brief?
               <Caret />

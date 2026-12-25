@@ -5,7 +5,7 @@ import { OpenRoles } from "@components/careers/OpenRoles";
 import { placeholderBenefits, placeholderRoles } from "@components/home/placeholder-content";
 import { fadeIn, staggerContainer } from "@components/home/motion";
 import { Globe } from "@components/Globe";
-import { FocusWeekScene, PairingScene, ReviewScene } from "@components/careers/LifeScenes";
+import { FocusWeekScene, PairingScene, ReviewScene } from "@components/scenes/ProductScenes";
 import engineeringOffice from "@/assets/site/engineering-office.webp";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 
@@ -76,7 +76,7 @@ export const Careers = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("hiring")}
-                className="inline-flex min-h-[52px] items-center rounded-lg border border-[#CFD2D8] px-6 font-medium transition-colors hover:bg-muted"
+                className="inline-flex min-h-[52px] items-center rounded-lg border border-white/20 px-6 font-medium transition-colors hover:bg-white/5"
               >
                 How we hire
               </button>
@@ -99,7 +99,7 @@ export const Careers = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("roles")}
-                className="inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-[0.9375rem] font-medium text-foreground"
+                className="inline-flex min-h-11 items-center rounded-lg bg-foreground px-4 text-[0.9375rem] font-medium text-background"
               >
                 See open roles
               </button>
@@ -249,7 +249,7 @@ export const Careers = () => {
           </div>
           <a
             href="mailto:code@radcrew.org?subject=Open%20application"
-            className="inline-flex min-h-14 items-center gap-2.5 rounded-lg bg-white px-7 font-medium text-foreground transition-colors hover:bg-white/90"
+            className="inline-flex min-h-14 items-center gap-2.5 rounded-lg bg-foreground px-7 font-medium text-background transition-colors hover:bg-foreground/90"
           >
             Send an open application
             <ArrowRight aria-hidden="true" className="h-4 w-4" />

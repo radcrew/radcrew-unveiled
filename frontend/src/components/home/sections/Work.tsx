@@ -60,7 +60,7 @@ const NextProjectCard = () => (
       <button
         type="button"
         onClick={() => scrollSectionIntoView("contact")}
-        className="inline-flex min-h-12 items-center self-start rounded-lg bg-white px-5 font-medium text-foreground transition-colors hover:bg-white/90"
+        className="inline-flex min-h-12 items-center self-start rounded-lg bg-foreground px-5 font-medium text-background transition-colors hover:bg-foreground/90"
       >
         Start a project
       </button>

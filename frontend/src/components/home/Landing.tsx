@@ -18,17 +18,12 @@ import { ContactSection } from "./sections/ContactSection";
 const NAV_SECTION_IDS = ["services", "work", "company", "insights"];
 
 export const Landing = () => {
-  const [overHero, setOverHero] = useState(true);
   const [isNavHidden, setIsNavHidden] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const { scrollY } = useScroll();
   const lastScrollY = useRef(0);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    // The bar is dark glass while it sits over the hero and light glass after.
-    const hero = document.getElementById("hero");
-    setOverHero(!hero || latest < hero.offsetHeight - 80);
-
     const previous = lastScrollY.current;
     lastScrollY.current = latest;
 
@@ -60,7 +55,7 @@ export const Landing = () => {
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary/20">
-      <SiteNav tone={overHero ? "dark" : "light"} isHidden={isNavHidden} activeSection={activeSection} />
+      <SiteNav isHidden={isNavHidden} activeSection={activeSection} />
       <main>
         <Hero />
         <About />

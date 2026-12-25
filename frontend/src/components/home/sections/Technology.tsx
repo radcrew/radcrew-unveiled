@@ -51,11 +51,11 @@ export const Technology = () => (
     {/* Decorative: the same names as the columns above, so it is hidden from assistive tech. */}
     <div
       aria-hidden="true"
-      className="mt-[72px] border-t border-[#DADDE2] pb-28 pt-7 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
+      className="mt-[72px] border-t border-border pb-28 pt-7 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
     >
       <Marquee duration={48}>
         {tickerItems.map((item) => (
-          <span key={item} className="whitespace-nowrap pr-14 text-[1.875rem] font-medium tracking-[-0.02em] text-[#8A8F98]">
+          <span key={item} className="whitespace-nowrap pr-14 text-[1.875rem] font-medium tracking-[-0.02em] text-white/25">
             {item}
           </span>
         ))}

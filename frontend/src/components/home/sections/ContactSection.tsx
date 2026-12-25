@@ -196,7 +196,7 @@ export const ContactSection = () => {
                 />
                 <Button
                   type="submit"
-                  className="h-12 rounded-lg bg-white font-medium text-foreground hover:bg-white/90 md:col-span-2"
+                  className="h-12 rounded-lg bg-foreground font-medium text-background hover:bg-foreground/90 md:col-span-2"
                   disabled={pending}
                   data-testid="contact-submit"
                 >

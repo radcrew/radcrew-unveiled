@@ -26,7 +26,7 @@ const applicationSchema = z.object({
 
 type ApplicationValues = z.infer<typeof applicationSchema>;
 
-const fieldClassName = "h-12 rounded-lg border-[#CFD2D8] focus-visible:ring-primary";
+const fieldClassName = "h-12 rounded-lg border-border focus-visible:ring-primary";
 const labelClassName = "text-[0.9375rem] font-medium";
 
 export const JobApplicationForm = ({ roleTitle }: { roleTitle: string }) => {
@@ -155,7 +155,7 @@ export const JobApplicationForm = ({ roleTitle }: { roleTitle: string }) => {
                 Tell us about something you shipped, and what you would change about it today (required)
               </FormLabel>
               <FormControl>
-                <Textarea rows={5} {...field} className="min-h-[140px] resize-y rounded-lg border-[#CFD2D8] focus-visible:ring-primary" />
+                <Textarea rows={5} {...field} className="min-h-[140px] resize-y rounded-lg border-border focus-visible:ring-primary" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -170,7 +170,7 @@ export const JobApplicationForm = ({ roleTitle }: { roleTitle: string }) => {
                 <FormControl>
                   <Checkbox checked={field.value} onCheckedChange={(checked) => field.onChange(checked === true)} className="mt-0.5" />
                 </FormControl>
-                <FormLabel className="text-[0.9375rem] font-normal leading-snug text-[#33363C]">
+                <FormLabel className="text-[0.9375rem] font-normal leading-snug text-foreground/80">
                   I agree that RadCrew may store my application for this hiring process.
                 </FormLabel>
               </div>

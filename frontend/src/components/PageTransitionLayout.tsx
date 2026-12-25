@@ -26,7 +26,7 @@ export function PageTransitionLayout() {
   return (
     <>
       {/* Index renders its own nav and footer (`Landing`), since its bar changes tone over the hero. */}
-      {pathname !== "/" ? <SiteNav tone="light" /> : null}
+      {pathname !== "/" ? <SiteNav /> : null}
       {/*
         No `fill-mode-both`. It holds the enter keyframe's final state on the
         element forever, and that keyframe always sets a transform, even for a

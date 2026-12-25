@@ -80,6 +80,10 @@ export default {
         },
         // Hero composition. Each one is applied through `motion-safe:`, so a
         // reduced-motion visitor sees the finished, still state.
+        // Dashed connectors in the company diagram: the dashes travel downward.
+        flow: {
+          to: { backgroundPosition: "0 10px" },
+        },
         float: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
@@ -107,6 +111,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        flow: "flow 0.7s linear infinite",
         float: "float 7s ease-in-out infinite",
         "float-slow": "float 9s ease-in-out -4s infinite",
         caret: "caret 1s steps(1) infinite",

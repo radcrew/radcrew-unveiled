@@ -1,10 +1,16 @@
 /**
- * PLACEHOLDER CONTENT — every role, benefit, post and date in this file is invented.
+ * PLACEHOLDER CONTENT: every testimonial, role, benefit, post and date in this
+ * file is invented.
  *
- * Nothing here is a commitment RadCrew has made: the open roles, their pay and
- * requirements, and the benefits are sample copy for the careers pages, and the
- * journal posts are drafts written to show the layout. Replace wholesale before
- * making any claim on this content publicly.
+ * Nothing here is a commitment RadCrew has made. The testimonials name clients
+ * and people who do not exist; publishing them as real would be a fake review,
+ * so swap in real quotes, with each client's permission, before launch. The
+ * open roles, their pay and requirements, and the benefits are sample copy for
+ * the careers pages, and the journal posts are drafts written to show the
+ * layout. Replace wholesale before making any claim on this content publicly.
+ *
+ * The chatbot's knowledge base (`backend/app/chatbot/knowledge/site_content.py`)
+ * mirrors the testimonials in its `testimonial` document. Replace both together.
  *
  * Real content belongs in `static-data.ts`. Keeping the two apart is what makes
  * "what still needs replacing?" a one-file answer.
@@ -13,6 +19,58 @@
 import insightRetrieval from "@/assets/site/insight-retrieval.webp";
 import insightSecurity from "@/assets/site/insight-security.webp";
 import insightPlatform from "@/assets/site/insight-platform.webp";
+
+export type Testimonial = {
+  quote: string;
+  clientName: string;
+  clientRole: string;
+  clientCompany: string;
+};
+
+export const placeholderTestimonials: Testimonial[] = [
+  {
+    quote:
+      "They rebuilt our ingestion pipeline in six weeks and it has not paged us since. The handover documentation was better than what we write internally.",
+    clientName: "Dana Whitfield",
+    clientRole: "VP Engineering",
+    clientCompany: "Northwind Capital",
+  },
+  {
+    quote:
+      "We came in expecting a contractor and got a team that pushed back on our architecture. The pushback was right, and it saved us a rewrite.",
+    clientName: "Amos Reyes",
+    clientRole: "CTO",
+    clientCompany: "Vireo Labs",
+  },
+  {
+    quote:
+      "The contract audit caught two issues our previous firm signed off on. That alone paid for the engagement several times over.",
+    clientName: "Priya Raman",
+    clientRole: "Head of Protocol",
+    clientCompany: "Cobalt Exchange",
+  },
+  {
+    quote:
+      "Most agencies disappear after launch. Ours stayed through two scaling events and a migration nobody enjoyed.",
+    clientName: "Tomas Lindqvist",
+    clientRole: "Founder",
+    clientCompany: "Meridian Freight",
+  },
+  {
+    quote:
+      "They shipped a working retrieval prototype in nine days, then spent the next month telling us which parts of it we did not need.",
+    clientName: "Grace Okonjo",
+    clientRole: "Director of Product",
+    clientCompany: "Anvil Analytics",
+  },
+  {
+    quote:
+      "Direct access to the people writing the code, every day. After three agencies, that was the difference.",
+    clientName: "Ben Kovak",
+    clientRole: "COO",
+    clientCompany: "Torchlight",
+  },
+];
 
 export type JournalPost = {
   slug: string;

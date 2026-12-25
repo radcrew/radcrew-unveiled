@@ -14,9 +14,9 @@ export const CareersTeaser = () => (
         <p className="text-muted-foreground">
           We are hiring engineers who want ownership, interesting problems and colleagues they learn from.
         </p>
-        <ul className="border-b border-[#DADDE2]">
+        <ul className="border-b border-border">
           {placeholderRoles.slice(0, 3).map((role) => (
-            <li key={role.slug} className="flex justify-between gap-4 border-t border-[#DADDE2] py-3.5">
+            <li key={role.slug} className="flex justify-between gap-4 border-t border-border py-3.5">
               <Link to={`/careers/${role.slug}`} className="font-medium transition-colors hover:text-primary">
                 {role.title}
               </Link>

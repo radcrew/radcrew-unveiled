@@ -12,7 +12,7 @@ import { NotFound } from "./NotFound";
 const DetailList = ({ title, items }: { title: string; items: string[] }) => (
   <section className="flex flex-col gap-3.5">
     <h2 className="text-[1.625rem] font-medium tracking-[-0.02em]">{title}</h2>
-    <ul className="flex list-disc flex-col gap-2.5 pl-5 text-[#33363C] marker:text-[#9BA0A8]">
+    <ul className="flex list-disc flex-col gap-2.5 pl-5 text-foreground/80 marker:text-[#9BA0A8]">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -89,7 +89,7 @@ export const JobOpening = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("apply")}
-                className="inline-flex min-h-[52px] items-center rounded-lg bg-white px-6 font-medium text-foreground transition-colors hover:bg-white/90"
+                className="inline-flex min-h-[52px] items-center rounded-lg bg-foreground px-6 font-medium text-background transition-colors hover:bg-foreground/90"
               >
                 Apply for this role
               </button>
@@ -110,14 +110,14 @@ export const JobOpening = () => {
         <article className="flex min-w-0 max-w-[760px] flex-[2_1_600px] flex-col gap-12">
           <section className="flex flex-col gap-3.5">
             <h2 className="text-[1.625rem] font-medium tracking-[-0.02em]">About the role</h2>
-            <p className="text-[#33363C]">{role.summary}</p>
+            <p className="text-foreground/80">{role.summary}</p>
           </section>
           <DetailList title="What you will do" items={role.responsibilities} />
           <DetailList title="What we are looking for" items={role.requirements} />
           <DetailList title="Nice to have" items={role.niceToHave} />
           <section className="flex flex-col gap-3.5 rounded-[14px] bg-muted p-7">
             <h2 className="text-[1.375rem] font-medium tracking-[-0.02em]">Compensation</h2>
-            <p className="text-[#33363C]">
+            <p className="text-foreground/80">
               We share the salary range for this role on the first call. It depends on experience and location, and
               full-time roles include the benefits listed on our careers page.
             </p>

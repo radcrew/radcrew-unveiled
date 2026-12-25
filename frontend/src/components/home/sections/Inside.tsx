@@ -1,17 +1,14 @@
 import { Reveal } from "@components/motion/Reveal";
-import deepWork from "@/assets/site/deep-work.webp";
-import architectureReview from "@/assets/site/architecture-review.webp";
-import pairProgramming from "@/assets/site/pair-programming.webp";
-import releaseDashboard from "@/assets/site/release-dashboard.webp";
+import { ArchitectureScene, DemoScene, PairingScene, TerminalScene } from "@components/scenes/ProductScenes";
 
-const Caption = ({ children }: { children: string }) => (
-  <figcaption className="glass-dark absolute bottom-4 left-4 rounded-full px-3.5 py-2 text-sm font-medium">
-    {children}
+const Caption = ({ title, detail }: { title: string; detail: string }) => (
+  <figcaption className="glass-dark absolute inset-x-4 bottom-4 flex flex-col gap-0.5 rounded-[14px] px-4 py-3.5">
+    <span className="font-medium">{title}</span>
+    <span className="text-sm text-white/75">{detail}</span>
   </figcaption>
 );
 
-const figureClassName = "group relative m-0 overflow-hidden rounded-[18px] bg-graphite";
-const imageZoom = "transition-transform duration-700 ease-out group-hover:scale-[1.04]";
+const cell = "group relative m-0 overflow-hidden rounded-[18px] border border-white/10 bg-graphite";
 
 export const Inside = () => (
   <section aria-labelledby="inside-heading" className="container-site flex flex-col gap-10 py-28 md:py-32">
@@ -28,47 +25,23 @@ export const Inside = () => (
       </p>
     </div>
 
-    <Reveal className="flex flex-wrap gap-4">
-      <figure className={`${figureClassName} min-h-[420px] min-w-0 flex-[1_1_520px]`}>
-        <img
-          src={deepWork}
-          alt="An engineer at a two-monitor desk working through code"
-          loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover ${imageZoom}`}
-        />
-        <Caption>Deep work</Caption>
+    <Reveal className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <figure className={`${cell} md:col-span-2`}>
+        <ArchitectureScene />
+        <Caption title="Architecture review" detail="Designs are reviewed before any code is written." />
       </figure>
-      <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
-        <figure className={figureClassName}>
-          <img
-            src={architectureReview}
-            alt="Engineers discussing a system design together"
-            loading="lazy"
-            className={`block aspect-video w-full object-cover ${imageZoom}`}
-          />
-          <Caption>Architecture review</Caption>
-        </figure>
-        <div className="flex flex-wrap gap-4">
-          <figure className={`${figureClassName} min-w-0 flex-[1_1_220px]`}>
-            <img
-              src={pairProgramming}
-              alt="Two engineers pair programming at a shared desk"
-              loading="lazy"
-              className={`block aspect-[4/3] w-full object-cover ${imageZoom}`}
-            />
-            <Caption>Pair programming</Caption>
-          </figure>
-          <figure className={`${figureClassName} min-w-0 flex-[1_1_220px]`}>
-            <img
-              src={releaseDashboard}
-              alt="A laptop showing a release dashboard"
-              loading="lazy"
-              className={`block aspect-[4/3] w-full object-cover ${imageZoom}`}
-            />
-            <Caption>Weekly demo</Caption>
-          </figure>
-        </div>
-      </div>
+      <figure className={cell}>
+        <PairingScene />
+        <Caption title="Pair programming" detail="Two senior engineers on the tricky parts." />
+      </figure>
+      <figure className={cell}>
+        <TerminalScene />
+        <Caption title="Deep work" detail="Long, uninterrupted blocks for hard problems." />
+      </figure>
+      <figure className={`${cell} md:col-span-2`}>
+        <DemoScene />
+        <Caption title="Weekly demo" detail="Working software in front of your team every week." />
+      </figure>
     </Reveal>
   </section>
 );

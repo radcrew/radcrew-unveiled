@@ -7,42 +7,42 @@
 @layer base {
   :root {
     /*
-     * White paper, graphite ink and one cobalt accent. Contrast on white:
-     * foreground 19.6:1, muted-foreground 6.3:1, primary 5.2:1. Cobalt fails on
-     * the graphite sections (3.6:1), so those use `--primary-on-dark` instead.
+     * A dark site: near-black ground, light ink and one cobalt accent, lifted
+     * so it still reads on black. Contrast on the background: foreground about
+     * 17:1, muted-foreground 7.3:1, primary 6.2:1.
      */
-    --background: 0 0% 100%;
-    --foreground: 220 13% 4.5%;
+    --background: 220 13% 4.5%;
+    --foreground: 220 14% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 13% 4.5%;
+    --card: 220 13% 7.5%;
+    --card-foreground: 220 14% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 13% 4.5%;
+    --popover: 220 13% 8.5%;
+    --popover-foreground: 220 14% 95%;
 
-    --primary: 227 100% 59%;
-    --primary-foreground: 0 0% 100%;
-    /* Cobalt for text and marks on graphite (Hero, Work, How we work, Footer). */
+    --primary: 226 100% 70%;
+    --primary-foreground: 220 13% 4.5%;
+    /* The lighter cobalt, for small marks over photos and glass. */
     --primary-on-dark: 226 100% 77%;
 
-    --secondary: 220 13% 95.5%;
-    --secondary-foreground: 220 13% 4.5%;
+    --secondary: 220 12% 11%;
+    --secondary-foreground: 220 14% 95%;
 
-    --muted: 220 13% 95.5%;
-    --muted-foreground: 220 6% 38%;
+    --muted: 220 13% 7%;
+    --muted-foreground: 220 8% 63%;
 
-    --accent: 227 100% 59%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 220 12% 14%;
+    --accent-foreground: 220 14% 95%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 12% 90%;
-    --input: 220 10% 83%;
-    --ring: 227 100% 59%;
+    --border: 220 10% 15%;
+    --input: 220 10% 21%;
+    --ring: 226 100% 70%;
 
-    /* The ground of the dark sections, one step above the ink. */
-    --graphite: 220 15% 8%;
+    /* Raised bands, one step above the background. */
+    --graphite: 220 14% 6.5%;
 
     --radius: 0.75rem;
 
@@ -71,6 +71,8 @@
 
   html {
     scroll-padding-top: var(--site-header-height);
+    /* Native controls, scrollbars and select menus follow the dark theme. */
+    color-scheme: dark;
   }
 
   body {
@@ -90,7 +92,7 @@
 }
 
 @layer components {
-  /* The page measure every section shares: 1312px of content inside the gutter. */
+  /* The page measure every section shares: up to 1600px, gutter included. */
   .container-site {
     @apply mx-auto w-full max-w-[100rem] px-5 md:px-8 xl:px-12;
   }
@@ -104,10 +106,8 @@
   }
 
   /*
-   * Frosted glass. It only reads with a photo or a dark ground behind it, so it
-   * is used on the dark sections and over imagery, never on the white ones.
-   * The inset highlight fakes the lit top edge that separates glass from a plain
-   * translucent panel.
+   * Frosted glass. The inset highlight fakes the lit top edge that separates
+   * glass from a plain translucent panel.
    */
   .glass {
     background: rgb(255 255 255 / 0.07);
@@ -128,13 +128,44 @@
     color: #fff;
   }
 
-  /* The nav once it has scrolled off the dark hero and over white sections. */
-  .glass-light {
-    background: rgb(255 255 255 / 0.8);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid hsl(var(--border));
-    box-shadow: 0 10px 36px -18px rgb(10 11 13 / 0.25);
+  /* A faint engineering grid that fades out toward the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  /*
+   * A soft cobalt light that follows the pointer across a card. `lib/spotlight`
+   * writes --spot-x and --spot-y; touch screens never see it.
+   */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  @media (hover: hover) {
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgb(138 164 255 / 0.13),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .spotlight:hover::before {
+      opacity: 1;
+    }
   }
 
   .not-found-root {

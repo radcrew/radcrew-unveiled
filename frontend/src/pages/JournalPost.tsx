@@ -37,7 +37,7 @@ export const JournalPost = () => {
 
         <div className="space-y-8">
           {post.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)} className="text-lg leading-relaxed text-[#33363C]">
+            <p key={paragraph.slice(0, 48)} className="text-lg leading-relaxed text-foreground/80">
               {paragraph}
             </p>
           ))}
