@@ -3,7 +3,6 @@ import { useScroll, useMotionValueEvent } from "framer-motion";
 import { SiteNav } from "@components/SiteNav";
 import { SiteFooter } from "@components/SiteFooter";
 import { Hero } from "./sections/Hero";
-import { ClientLogos } from "./sections/ClientLogos";
 import { About } from "./sections/About";
 import { Services } from "./sections/Services";
 import { Work } from "./sections/Work";
@@ -61,7 +60,6 @@ export const Landing = () => {
       <SiteNav isHidden={isNavHidden} activeSection={activeSection} />
       <main>
         <Hero />
-        <ClientLogos />
         <About />
         <Services />
         <Work />
