@@ -109,25 +109,25 @@ export const Testimonials = () => {
                 {quote.quote}
               </blockquote>
               <figcaption className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <span className="flex items-center gap-4">
+                <span className="flex items-center gap-5">
                   {quote.photo ? (
                     <img
                       src={quote.photo}
                       alt=""
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 shrink-0 rounded-full bg-white/5 object-cover ring-1 ring-white/15"
+                      width={96}
+                      height={96}
+                      className="h-20 w-20 shrink-0 rounded-full bg-white/5 object-cover ring-1 ring-white/15 md:h-24 md:w-24"
                     />
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8AA4FF] to-[#3B5BDB] text-base font-semibold text-[#0A0B0D]"
+                      className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8AA4FF] to-[#3B5BDB] text-xl font-semibold text-[#0A0B0D] md:h-24 md:w-24"
                     >
                       {initials(quote.clientName)}
                     </span>
                   )}
-                  <span className="flex flex-col">
-                    <span className="font-medium">{quote.clientName}</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-lg font-medium">{quote.clientName}</span>
                     <span className="text-[0.9375rem] text-muted-foreground">
                       {quote.clientRole}, {quote.clientCompany}
                     </span>

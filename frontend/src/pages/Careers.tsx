@@ -43,7 +43,11 @@ export const Careers = () => {
 
   return (
     <main>
-      <section aria-labelledby="careers-title" className="container-site flex flex-col gap-14 pt-[calc(var(--site-header-height)+4rem)]">
+      {/* At least one screen tall: the globe panel takes whatever height the heading leaves. */}
+      <section
+        aria-labelledby="careers-title"
+        className="container-site flex min-h-[100dvh] flex-col gap-10 pb-6 pt-[calc(var(--site-header-height)+3rem)] md:gap-12 md:pb-10"
+      >
         <motion.div
           variants={staggerContainer}
           initial={reduced ? false : "hidden"}
@@ -83,12 +87,24 @@ export const Careers = () => {
           </motion.div>
         </motion.div>
 
-        <Reveal>
-          <figure className="relative m-0 aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(70%_90%_at_50%_100%,#24305F_0%,#14171D_62%,#0E1014_100%)] sm:aspect-[21/9]">
-            <div className="absolute left-1/2 top-[4%] w-[118%] -translate-x-1/2 sm:w-[64%]">
-              <Globe />
+        <Reveal className="flex flex-1 flex-col">
+          <figure className="relative m-0 flex flex-1 flex-col overflow-hidden rounded-2xl bg-[radial-gradient(70%_90%_at_50%_100%,#24305F_0%,#14171D_62%,#0E1014_100%)]">
+            {/*
+              The inner layer is a size container, so the globe can fit the smaller of the panel's
+              width and height. It is pinned to the edges rather than flexed, because Chrome
+              resolves `cqh` to zero on a container whose height comes from flexing. The planet
+              fills the middle 70% of its square, so the square may run 15% taller than the
+              panel: only empty margin is clipped and the whole planet stays in view.
+            */}
+            <div className="relative min-h-[300px] flex-1">
+              <div className="absolute inset-0 [container-type:size]">
+                <div className="absolute left-1/2 top-1/2 w-[min(100cqw,115cqh)] -translate-x-1/2 -translate-y-1/2">
+                  <Globe />
+                </div>
+              </div>
             </div>
-            <figcaption className="glass-dark absolute bottom-4 left-4 right-4 flex flex-wrap items-center gap-x-7 gap-y-4 rounded-2xl p-4 pl-6 sm:bottom-6 sm:left-6 sm:right-auto">
+            {/* Below the globe until the panel is wide enough for it to sit clear of the planet. */}
+            <figcaption className="glass-dark relative z-10 m-4 mt-0 flex flex-wrap items-center gap-x-7 gap-y-4 rounded-2xl p-4 pl-6 sm:m-6 sm:mt-0 sm:self-start xl:absolute xl:bottom-6 xl:left-6 xl:m-0">
               <span className="flex flex-col gap-0.5">
                 <span className="text-sm text-white/80">Hiring now</span>
                 <span className="text-[1.375rem] font-medium tracking-[-0.02em]">
@@ -105,7 +121,9 @@ export const Careers = () => {
             </figcaption>
           </figure>
         </Reveal>
+      </section>
 
+      <div className="container-site">
         <dl className="grid border-y border-border sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((fact, index) => (
             <div
@@ -117,7 +135,7 @@ export const Careers = () => {
             </div>
           ))}
         </dl>
-      </section>
+      </div>
 
       <section aria-labelledby="why-title" className="container-site flex flex-wrap gap-x-[72px] gap-y-10 py-28 md:py-32">
         <div className="flex flex-[1_1_340px] flex-col gap-3.5">
