@@ -1,4 +1,4 @@
-export function prefersScrollReducedMotion(): boolean {
+function prefersScrollReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 

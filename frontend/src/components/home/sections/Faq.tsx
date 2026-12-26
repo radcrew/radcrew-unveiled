@@ -1,44 +1,30 @@
-import { motion } from "framer-motion";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@components/ui/accordion";
+import { Reveal } from "@components/motion/Reveal";
 import { faqs } from "../static-data";
-import { maskWipe, riseIn, staggerContainer } from "../motion";
 
-export const Faq = () => {
-  return (
-    <section className="border-t border-border bg-background px-6 py-20 md:py-32 lg:px-12">
-      <div className="mx-auto max-w-3xl">
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          variants={maskWipe}
-          viewport={{ once: true }}
-          className="mb-16 text-center font-serif text-5xl text-foreground md:text-7xl"
-        >
-          Common Questions
-        </motion.h2>
-
-        <motion.div initial="hidden" whileInView="visible" variants={staggerContainer} viewport={{ once: true }}>
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, i) => (
-              <motion.div key={faq.question} variants={riseIn}>
-                <AccordionItem value={`item-${i}`} className="border-border">
-                  <AccordionTrigger className="py-6 text-left font-serif text-lg font-medium hover:text-primary hover:no-underline md:text-xl">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-6 text-base font-light leading-relaxed text-muted-foreground">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-        </motion.div>
+export const Faq = () => (
+  <section id="faq" aria-labelledby="faq-heading" className="border-t border-border">
+    <div className="container-site flex flex-wrap gap-x-12 gap-y-8 py-28 md:py-32">
+      <div className="flex flex-[1_1_300px] flex-col gap-3.5">
+        <p className="section-label">Questions</p>
+        <h2 id="faq-heading" className="text-[clamp(2.125rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.035em]">
+          What clients ask before they start
+        </h2>
       </div>
-    </section>
-  );
-};
+      <Reveal className="min-w-0 flex-[2_1_640px]">
+        <Accordion type="single" collapsible className="w-full border-b border-border">
+          {faqs.map((faq, index) => (
+            <AccordionItem key={faq.question} value={`item-${index}`} className="border-border">
+              <AccordionTrigger className="py-5 text-left text-lg font-medium hover:text-primary hover:no-underline">
+                {faq.question}
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </Reveal>
+    </div>
+  </section>
+);

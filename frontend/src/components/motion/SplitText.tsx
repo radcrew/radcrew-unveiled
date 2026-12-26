@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { EASE_OUT } from "@/lib/easing";
 
 type SplitTextProps = {
   text: string;
@@ -40,7 +41,7 @@ export const SplitText = ({ text, delay = 0, className }: SplitTextProps) => {
               className="inline-block"
               variants={{
                 hidden: { y: "100%", opacity: 0 },
-                visible: { y: "0%", opacity: 1, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+                visible: { y: "0%", opacity: 1, transition: { duration: 0.7, ease: EASE_OUT } },
               }}
             >
               {word}

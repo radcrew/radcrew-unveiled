@@ -1,27 +1,14 @@
 import { useState } from "react";
-import { motion, type Variants } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@components/ui/form";
 import { Input } from "@components/ui/input";
 import { Textarea } from "@components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@components/ui/select";
+import { Reveal } from "@components/motion/Reveal";
 import { useToast } from "@/hooks/use-toast";
 import { getWeb3FormsAccessKey, submitWeb3Form } from "@/lib/web3forms-submit";
 
@@ -29,7 +16,7 @@ const contactSchema = z.object({
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email address"),
   company: z.string().optional(),
-  projectType: z.enum(["fullstack", "web3", "ai", "other"], {
+  projectType: z.enum(["ai", "web3", "product", "security", "team"], {
     required_error: "Please select a project type",
   }),
   message: z.string().min(10, "Please provide more details about your project"),
@@ -37,26 +24,26 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-const shakeVariants: Variants = {
-  idle: { x: 0 },
-  shake: { x: [0, -8, 8, -6, 6, -3, 3, 0], transition: { duration: 0.4 } },
-};
+const projectTypes = [
+  { value: "ai", label: "AI product engineering" },
+  { value: "web3", label: "Web3 and smart contracts" },
+  { value: "product", label: "Product development" },
+  { value: "security", label: "Security review" },
+  { value: "team", label: "Dedicated team" },
+] as const;
+
+const fieldClassName =
+  "h-12 rounded-lg border-white/15 bg-white/[0.06] text-white placeholder:text-white/40 focus-visible:ring-primary-on-dark focus-visible:ring-offset-0";
+const labelClassName = "text-sm font-medium text-white/80";
 
 export const ContactSection = () => {
   const { toast } = useToast();
-  const [contactPending, setContactPending] = useState(false);
+  const [pending, setPending] = useState(false);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      company: "",
-      projectType: undefined,
-      message: "",
-    },
+    defaultValues: { name: "", email: "", company: "", projectType: undefined, message: "" },
   });
-  const submitCount = form.formState.submitCount;
 
   async function onSubmit(data: ContactFormValues) {
     if (!getWeb3FormsAccessKey()) {
@@ -67,13 +54,14 @@ export const ContactSection = () => {
       });
       return;
     }
-    setContactPending(true);
+    setPending(true);
     try {
+      const projectLabel = projectTypes.find((type) => type.value === data.projectType)?.label ?? data.projectType;
       const lines = [
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         data.company ? `Company: ${data.company}` : "",
-        `Project type: ${data.projectType}`,
+        `Project type: ${projectLabel}`,
         "",
         data.message,
       ].filter(Boolean);
@@ -83,10 +71,7 @@ export const ContactSection = () => {
         email: data.email,
         message: lines.join("\n"),
       });
-      toast({
-        title: "Inquiry received.",
-        description: "We'll be in touch shortly to schedule a discovery call.",
-      });
+      toast({ title: "Inquiry received.", description: "The engineer who would lead it will reply shortly." });
       form.reset();
     } catch {
       toast({
@@ -95,61 +80,42 @@ export const ContactSection = () => {
         variant: "destructive",
       });
     } finally {
-      setContactPending(false);
+      setPending(false);
     }
   }
 
   return (
-    <section id="contact" className="relative border-t border-border bg-background px-6 py-20 md:py-32 lg:px-12">
-      <div className="mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-6 font-serif text-5xl leading-tight text-foreground md:text-7xl">
-            Tell us what you&apos;re <span className="italic text-primary">building.</span>
+    <section id="contact" aria-labelledby="contact-heading" className="bg-[#0A0B0D] text-white">
+      <div className="container-site flex flex-wrap items-start gap-x-16 gap-y-12 py-28 md:py-32">
+        <Reveal className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+          <h2 id="contact-heading" className="text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.042em]">
+            Have a product to build?
           </h2>
-          <p className="mx-auto max-w-2xl text-xl font-light text-muted-foreground">
-            A private invitation to collaborate. Fill out the form and we&apos;ll arrange a technical discovery session.
+          <p className="max-w-[46ch] text-lg text-[#B4B8C0] md:text-[1.1875rem]">
+            Tell us what you are working on. You will talk to the engineer who would lead it, and we can typically start
+            within two weeks of signing.
           </p>
-        </motion.div>
+          <p className="text-white/60">
+            Or write to{" "}
+            <a href="mailto:code@radcrew.org" className="text-white underline underline-offset-4">
+              code@radcrew.org
+            </a>
+          </p>
+        </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="border border-border bg-card p-8 shadow-sm md:p-12"
-        >
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid gap-8 md:grid-cols-2">
+        <Reveal delay={0.1} className="min-w-0 flex-[1.2_1_480px]">
+          <div className="glass rounded-2xl p-6 md:p-8">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-5 md:grid-cols-2">
                 <FormField
                   control={form.control}
                   name="name"
-                  render={({ field, fieldState }) => (
+                  render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-light uppercase tracking-widest text-muted-foreground">
-                        Full Name
-                      </FormLabel>
-                      <motion.div
-                        key={submitCount}
-                        initial="idle"
-                        animate={fieldState.error ? "shake" : "idle"}
-                        variants={shakeVariants}
-                      >
-                        <FormControl>
-                          <Input
-                            placeholder="Jane Doe"
-                            {...field}
-                            className="h-14 rounded-none border-border bg-background font-light focus-visible:ring-primary"
-                            data-testid="contact-name"
-                          />
-                        </FormControl>
-                      </motion.div>
+                      <FormLabel className={labelClassName}>Full name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Jane Doe" {...field} className={fieldClassName} data-testid="contact-name" />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -157,48 +123,30 @@ export const ContactSection = () => {
                 <FormField
                   control={form.control}
                   name="email"
-                  render={({ field, fieldState }) => (
+                  render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-light uppercase tracking-widest text-muted-foreground">
-                        Email Address
-                      </FormLabel>
-                      <motion.div
-                        key={submitCount}
-                        initial="idle"
-                        animate={fieldState.error ? "shake" : "idle"}
-                        variants={shakeVariants}
-                      >
-                        <FormControl>
-                          <Input
-                            placeholder="jane@company.com"
-                            {...field}
-                            className="h-14 rounded-none border-border bg-background font-light focus-visible:ring-primary"
-                            data-testid="contact-email"
-                          />
-                        </FormControl>
-                      </motion.div>
+                      <FormLabel className={labelClassName}>Work email</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="jane@company.com"
+                          {...field}
+                          className={fieldClassName}
+                          data-testid="contact-email"
+                        />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-              </div>
-
-              <div className="grid gap-8 md:grid-cols-2">
                 <FormField
                   control={form.control}
                   name="company"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-light uppercase tracking-widest text-muted-foreground">
-                        Company (Optional)
-                      </FormLabel>
+                      <FormLabel className={labelClassName}>Company (optional)</FormLabel>
                       <FormControl>
-                        <Input
-                          placeholder="Company Inc."
-                          {...field}
-                          className="h-14 rounded-none border-border bg-background font-light focus-visible:ring-primary"
-                          data-testid="contact-company"
-                        />
+                        <Input placeholder="Company Inc." {...field} className={fieldClassName} data-testid="contact-company" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -207,94 +155,64 @@ export const ContactSection = () => {
                 <FormField
                   control={form.control}
                   name="projectType"
-                  render={({ field, fieldState }) => (
+                  render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-light uppercase tracking-widest text-muted-foreground">
-                        Project Type
-                      </FormLabel>
+                      <FormLabel className={labelClassName}>What do you need?</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value ?? ""}>
-                        <motion.div
-                          key={submitCount}
-                          initial="idle"
-                          animate={fieldState.error ? "shake" : "idle"}
-                          variants={shakeVariants}
-                        >
-                          <FormControl>
-                            <SelectTrigger
-                              className="h-14 rounded-none border-border bg-background font-light data-[state=open]:text-foreground focus:ring-primary text-muted-foreground"
-                              data-testid="contact-project-type"
-                            >
-                              <SelectValue placeholder="Select type" />
-                            </SelectTrigger>
-                          </FormControl>
-                        </motion.div>
-                        <SelectContent className="rounded-none border-border">
-                          <SelectItem value="fullstack" className="cursor-pointer font-light">
-                            Full Stack Engineering
-                          </SelectItem>
-                          <SelectItem value="web3" className="cursor-pointer font-light">
-                            Web3 / Blockchain
-                          </SelectItem>
-                          <SelectItem value="ai" className="cursor-pointer font-light">
-                            AI / Machine Learning
-                          </SelectItem>
-                          <SelectItem value="other" className="cursor-pointer font-light">
-                            Other
-                          </SelectItem>
+                        <FormControl>
+                          <SelectTrigger className={fieldClassName} data-testid="contact-project-type">
+                            <SelectValue placeholder="Select a service" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {projectTypes.map((type) => (
+                            <SelectItem key={type.value} value={type.value} className="cursor-pointer">
+                              {type.label}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-              </div>
-
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field, fieldState }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm font-light uppercase tracking-widest text-muted-foreground">
-                      Project Details
-                    </FormLabel>
-                    <motion.div
-                      key={submitCount}
-                      initial="idle"
-                      animate={fieldState.error ? "shake" : "idle"}
-                      variants={shakeVariants}
-                    >
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-2">
+                      <FormLabel className={labelClassName}>Project details</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Tell us about the vision, timeline, and budget..."
-                          className="min-h-[150px] resize-y rounded-none border-border bg-background font-light focus-visible:ring-primary"
+                          placeholder="What you are building, your timeline, and anything we should know."
+                          className={`min-h-[140px] resize-y ${fieldClassName} h-auto py-3`}
                           {...field}
                           data-testid="contact-message"
                         />
                       </FormControl>
-                    </motion.div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Button
-                type="submit"
-                className="h-16 w-full rounded-none bg-primary text-sm font-light uppercase tracking-widest text-primary-foreground transition-all hover:bg-primary/90"
-                disabled={contactPending}
-                data-testid="contact-submit"
-              >
-                {contactPending ? (
-                  <span className="inline-flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Submitting...
-                  </span>
-                ) : (
-                  "Submit Inquiry"
-                )}
-              </Button>
-            </form>
-          </Form>
-        </motion.div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  type="submit"
+                  className="h-12 rounded-lg bg-foreground font-medium text-background hover:bg-foreground/90 md:col-span-2"
+                  disabled={pending}
+                  data-testid="contact-submit"
+                >
+                  {pending ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Sending
+                    </span>
+                  ) : (
+                    "Send inquiry"
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

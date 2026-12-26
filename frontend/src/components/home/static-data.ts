@@ -26,6 +26,10 @@ import forImg8 from "@/assets/portfolio/forgeng/Screenshot_8.webp";
 
 export type FeaturedProject = {
   title: string;
+  /** Industry and kind of product, shown above the headline on the Work cards. */
+  category: string;
+  /** One-line outcome the Work card leads with; `title` is the product's name. */
+  headline: string;
   description: string;
   tags: string[];
   image?: string;
@@ -35,6 +39,8 @@ export type FeaturedProject = {
 export const featuredProjects: FeaturedProject[] = [
   {
     title: "Real Estate Consultant",
+    category: "Real estate · AI product",
+    headline: "An AI advisor for commercial property search",
     description:
       "Client-facing discovery and advisory experience: property search, market context, and guided consultation flows with a polished, trustworthy UI.",
     images: [reImg1, reImg2, reImg3, reImg4, reImg5, reImg6, reImg7],
@@ -42,6 +48,8 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: "CryptoPets",
+    category: "Gaming · Web3",
+    headline: "A collectible pet game on Solana and Ethereum",
     description:
       "Collectible pet experience on-chain: minting, trading, and profile flows with a bright, approachable UI built for mainstream Web3 onboarding.",
     images: [
@@ -60,6 +68,8 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: "Forgeng",
+    category: "Developer tools · Platform",
+    headline: "A platform for training and shipping engineers",
     description:
       "Internal platform for developer productivity: CI/CD orchestration, service templates, and observability tooling to accelerate delivery.",
     images: [forImg1, forImg2, forImg3, forImg4, forImg5, forImg6, forImg7, forImg8],
@@ -107,3 +117,18 @@ export const faqs = [
   },
 ];
 
+/** A public review profile, such as Clutch, G2 or GoodFirms. */
+export type ReviewProfile = {
+  platform: string;
+  /** Average rating out of 5, exactly as the platform shows it. */
+  rating: number;
+  reviewCount: number;
+  url: string;
+};
+
+/**
+ * The review badge under the hero buttons. It only renders when this is set,
+ * and it must be copied from a real profile: an invented rating is worse than
+ * no badge at all.
+ */
+export const reviewProfile: ReviewProfile | null = null;

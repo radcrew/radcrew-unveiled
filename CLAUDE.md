@@ -59,7 +59,7 @@ pip install -r requirements.txt
 | `backend` | *(none)* | `cd backend && python -m pytest` | `python -m compileall -q app` (syntax check only) | `python -m pytest app/tests/test_retrieval.py -k "name"` |
 | `training` | *(none)* | *(no suite)* | n/a | n/a |
 
-Current baseline: frontend 33 Vitest tests, 6 Playwright tests, backend 281 pytest tests (plus 1 skipped without `DATABASE_URL` and 16 deselected `quality` cases), ESLint 0 errors with 9 pre-existing `react-refresh/only-export-components` warnings in `components/ui/`. `yarn lint` has no `--max-warnings 0`, so those warnings do not fail CI.
+Current baseline: frontend 44 Vitest tests, 10 Playwright tests, backend 281 pytest tests (plus 1 skipped without `DATABASE_URL` and 16 deselected `quality` cases), ESLint 0 errors with 2 `react-refresh/only-export-components` warnings in vendored shadcn files (`button` exports `buttonVariants` and `form` exports `useFormField` beside their components). `yarn lint` has no `--max-warnings 0`, so those warnings do not fail CI.
 
 Do not run a hoisted binary straight from the root (`yarn vitest run <path>`). It resolves, because Yarn 1 hoists everything into the root `node_modules/.bin`, but it runs with the root as CWD and never loads `frontend/vitest.config.ts`, so there is no jsdom environment and no setup file. Pure-function tests still pass, which is what makes it dangerous. Always go through `yarn workspace frontend ...`.
 
@@ -76,13 +76,21 @@ Two backend suites are excluded from that default run, both because they need so
 
 | Component | Stack | Role |
 |---|---|---|
-| `frontend` | React 18, Vite 5, Tailwind, shadcn/ui, framer-motion, TanStack Query | Marketing site plus the chat widget |
+| `frontend` | React 18, Vite 5, Tailwind, shadcn/ui, framer-motion, three.js (careers globe, loaded on demand) | Marketing site plus the chat widget |
 | `backend` | FastAPI, Uvicorn, LangGraph, NeMo Guardrails, huggingface_hub | `POST /chat` (SSE) and `/health` |
 | `training` | Python, QLoRA/TRL | Offline `message` to `is_feedback` classifier, not imported at runtime |
 
-Frontend content is all hardcoded, across two shared files plus per-section constants. `frontend/src/components/home/static-data.ts` holds real copy shared between sections (`featuredProjects`, `faqs`); `frontend/src/components/home/placeholder-content.ts` holds invented placeholder copy (clients, testimonials, case-study metrics, journal posts) and is the file to replace when real content arrives.
+Frontend content is all hardcoded, across two shared files plus per-section constants. `frontend/src/components/home/static-data.ts` holds real copy shared between sections (`featuredProjects`, `faqs`, and `reviewProfile`, the hero's review badge, which renders nothing until it holds a real public profile and must never hold an invented rating); `frontend/src/components/home/placeholder-content.ts` holds invented placeholder copy (client testimonials, journal posts, the open roles on `/careers`, and the benefits list) and is the file to replace when real content arrives. The testimonials name people and companies that do not exist, so they must be replaced with real, permitted quotes before launch, together with the `testimonial` document in `site_content.py` that mirrors them.
 
-Content used by exactly one section stays in that section instead: `capabilityCards` in `Capabilities.tsx`, `phases` in `Process.tsx`, `trackRecord` in `Hero.tsx`, `navLinks` in `Nav.tsx`, `footerLinks` in `Footer.tsx`, `techIcons` in `TechStack.tsx`. Grep for the copy you want to change rather than assuming the two shared files hold all of it. Contact and newsletter forms submit through Web3Forms.
+Content used by exactly one section stays in that section instead: `services` in `Services.tsx`, `engagementModels` and `phases` in `HowWeWork.tsx`, `stats` in `Hero.tsx`, `industries` in `Company.tsx`, `stack` in `Technology.tsx`, `navLinks` in `components/SiteNav.tsx`, `footerColumns` in `components/SiteFooter.tsx`, and the careers page copy (`facts`, `reasons`, `hiringSteps`) in `pages/Careers.tsx`. Grep for the copy you want to change rather than assuming the two shared files hold all of it. The contact, newsletter and job application forms all submit through Web3Forms. Applications ask for a CV link rather than an upload, because Web3Forms attachments need a paid plan.
+
+`SiteNav` and `SiteFooter` are shared by every route: `Landing.tsx` renders them for `/`, and `PageTransitionLayout.tsx` for every other page.
+
+The site has one dark theme, set by the colour tokens at the top of `src/index.css`; there is no light mode to keep in sync. The chat widget sets its own colours inline, so a palette change has to touch `chat-widget/index.tsx` too.
+
+The site shows no photos of people. Scenes of the work are built in markup (`components/scenes/ProductScenes.tsx`, `home/HeroComposition.tsx`, `home/EmbeddedTeamDiagram.tsx`, `components/globe/`), and the few remaining images under `assets/site/` are abstract or hardware shots. Real team photos can replace a scene later; generated people should not. The one exception is the placeholder testimonials, which show Unsplash stock portraits of models (`assets/testimonials/`, each named by its Unsplash photo id) by RadCrew's choice; they go when the quotes are replaced with real ones. Other proof, such as client logos and certificates, is only ever real material supplied by RadCrew. The technology logos in `public/tech/` are Simple Icons SVGs (CC0), named by their slug and used only to name technologies in the Technology section; add one by downloading `https://cdn.jsdelivr.net/npm/simple-icons/icons/<slug>.svg` there.
+
+The careers globe (`components/globe/`) is three.js, loaded on demand: `Globe.tsx` imports `globe-scene.ts` only when a globe nears the viewport, so three.js stays out of the main bundle. Do not import `three` anywhere else, or it lands in every page load. Its textures under `assets/globe/` are public-domain NASA Earth Observatory imagery (Blue Marble Next Generation, July 2004, and Black Marble 2016). The routes and their stage labels are illustrative, not office or client locations.
 
 Contentful was removed when the team section was dropped: it backed team member profiles only, and the section that rendered them is gone. There is no CMS in this project now.
 
@@ -93,7 +101,7 @@ Browser (chat-widget) -> POST /chat (SSE) -> chat.generate_chat_stream
   -> LangGraph: guardrail_input -> route -> feedback | rag -> END
 ```
 
-`GET /health` reports `{"ok", "chunks", "provider", "embeddings"}`. It is the fastest way to tell a deployed instance that cannot generate (`provider: "none"`) from one whose retrieval has quietly degraded (`embeddings: false`), both of which otherwise look identical from outside. It is public, so it must never gain a field carrying a credential, model id, or origin list.
+`GET /health` reports `{"ok", "chunks", "provider", "embeddings"}`. It is the fastest way to tell a deployed instance that cannot generate (`provider: "none"`) from one whose retrieval has quietly degraded (`embeddings: false`), both of which otherwise look identical from outside. It is public, so it must never gain a field carrying a credential, model id, or origin list. The home page's lab section (`home/sections/Lab.tsx`, through `fetchAssistantHealth` in `lib/chatbot-api.ts`) reads `ok`, `provider` and `chunks` from it to show the assistant's live status, so renaming one of those breaks that status silently. It calls `/health` only once the section scrolls into view, because on Vercel each call can wake a cold instance.
 
 `app/api/chat.py` wraps the generator in a `StreamingResponse` and emits `data: {"type":"chunk","content":...}` per token, then an optional `data: {"type":"hints","hints":[...]}`, then `data: {"type":"done"}`. Any exception raised while building the stream is caught and replaced with `MSG_AI_UNAVAILABLE`, so the endpoint never 500s. Request shape is `app/schemas.py`: `message` is 2 to 1500 chars, `history` is capped at 12 messages.
 
@@ -180,11 +188,15 @@ Both share `DETERMINISTIC_DECODING` (`temperature=0`, `top_p=1`, `seed=42`), so 
 
 ### Frontend chat widget
 
-`frontend/src/components/chat-widget/` owns the panel and the launcher. It coordinates with the mobile nav sheet through `src/lib/overlay-events.ts`, a window CustomEvent bus, because the two overlays live in separate React trees (`App.tsx` vs `home/Landing.tsx`) and cannot share props or context. The widget also holds refs to the panel and launcher to detect outside clicks; any test that mocks `framer-motion` must forward refs or every click reads as "outside" and closes the panel.
+`frontend/src/components/chat-widget/` owns the panel and the launcher. It coordinates with the mobile nav sheet through `src/lib/overlay-events.ts`, a window CustomEvent bus, because the two overlays live in separate React trees (`App.tsx` vs `home/Landing.tsx`) and cannot share props or context. The widget also holds refs to the panel and launcher to detect outside clicks; any test that mocks `framer-motion` must forward refs or every click reads as "outside" and closes the panel. The same bus carries `requestChat(question?)`, which opens the widget from anywhere on the page and asks the question straight away; the lab section's buttons use it.
 
 The newest answer's first hint is *armed* on the input: it becomes the placeholder, and Tab sends it. `activeHints` is derived once from the last message and feeds both the chips and the armed hint, so the placeholder can never disagree with the first chip. Tab is the key that moves focus out of an input, so the handler claims it only when nothing else could be meant (forward Tab, empty draft, hint present) and hands it back on Shift+Tab or the first typed character. The `kbd` badge and the `sr-only` `aria-describedby` text exist because a placeholder alone announces no key binding, and the placeholder is truncated at 38 characters since the panel is 360px wide.
 
 Query the input by its `aria-label` ("Ask radcrew a question"), not by placeholder text, which is now variable. Only backend hints arm it; the three starter `SUGGESTIONS` deliberately do not, so a freshly opened panel keeps the default placeholder.
+
+### Loading on demand
+
+Only the home page ships in the main bundle. `App.tsx` lazy-loads every other page, and `PageTransitionLayout` wraps the outlet in `Suspense` and keeps retrying a `#section` scroll for a few seconds, because a lazy page's sections do not exist on the first frame. The chat widget lazy-loads `chat-widget/AnswerMarkdown.tsx`, the Markdown renderer, and starts fetching it when the panel opens; until it arrives an answer renders as plain text. The careers globe's three.js chunk is loaded the same way (see the globe note under Frontend content). Importing any of these modules statically from home pulls them back into the main bundle.
 
 ### Frontend component files
 
@@ -194,7 +206,7 @@ Naming follows what the file exports, not the folder:
 
 | Kind | Case | Examples |
 |---|---|---|
-| A React component | PascalCase, named after the component | `home/AnimatedCounter.tsx`, `home/Landing.tsx`, `chat-widget/TypingDots.tsx` |
+| A React component | PascalCase, named after the component | `home/HeroComposition.tsx`, `home/Landing.tsx`, `chat-widget/TypingDots.tsx` |
 | Anything else (types, data, hooks, helpers) | lowercase kebab | `chat-widget/types.ts`, `home/static-data.ts`, `home/motion.ts`, `lib/overlay-events.ts` |
 
 `components/ui/` is vendored shadcn and stays kebab-case; do not rename it to match. A component file exports its component by name (`export const TypingDots`), not a default, so imports read the same everywhere and `react-refresh/only-export-components` stays quiet.

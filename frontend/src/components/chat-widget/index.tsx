@@ -1,12 +1,15 @@
-import { Fragment, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Fragment, Suspense, lazy, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Sparkles, Loader2 } from "lucide-react";
-import ReactMarkdown, { type Components } from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { streamChatMessage } from "@/lib/chatbot-api";
-import { announceOverlayOpened, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
+import { announceOverlayOpened, useChatRequests, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
 import { TypingDots } from "./TypingDots";
 import { WELCOME_MESSAGE, type ChatMessage } from "./types";
+import { EASE_OUT } from "@/lib/easing";
+
+/** Loaded on demand, and fetched as soon as the panel opens (see the effect below). */
+const loadAnswerMarkdown = () => import("./AnswerMarkdown");
+const AnswerMarkdown = lazy(() => loadAnswerMarkdown().then((module) => ({ default: module.AnswerMarkdown })));
 
 const SUGGESTIONS = [
   "What does radcrew specialize in?",
@@ -26,20 +29,6 @@ const SUGGESTIONS = [
  * noise is not worth it when hit-testing does not need a ref at all.
  */
 const OWN_SURFACE_ATTR = "data-chat-surface";
-
-/** Renders the assistant's Markdown (summary + bullet lists) as real HTML. */
-const MARKDOWN_COMPONENTS: Components = {
-  p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
-  ul: ({ children }) => <ul className="my-1.5 list-disc space-y-1 pl-4 last:mb-0">{children}</ul>,
-  ol: ({ children }) => <ol className="my-1.5 list-decimal space-y-1 pl-4 last:mb-0">{children}</ol>,
-  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
-  strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
-  // Backend strips links/URLs; render any stray anchor text without a navigable link.
-  a: ({ children }) => <span className="underline">{children}</span>,
-  h1: ({ children }) => <p className="mb-1 font-semibold">{children}</p>,
-  h2: ({ children }) => <p className="mb-1 font-semibold">{children}</p>,
-  h3: ({ children }) => <p className="mb-1 font-semibold">{children}</p>,
-};
 
 /**
  * Width cap shared by answer bubbles and the hint chips under them. Both are
@@ -65,9 +54,9 @@ const SuggestionChips = ({
         onClick={() => onPick(item)}
         className="rounded-xl px-3 py-2 text-left text-xs transition-all duration-200 hover:scale-[1.02]"
         style={{
-          background: "transparent",
-          border: "1px solid rgba(201,169,110,0.3)",
-          color: "#111111",
+          background: "rgba(255,255,255,0.03)",
+          border: "1px solid rgba(138,164,255,0.3)",
+          color: "#E4E6EA",
         }}
       >
         {item}
@@ -93,6 +82,11 @@ export const ChatWidget = () => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useCloseOnOtherOverlayOpen("chat", () => setOpen(false));
+
+  // Fetch the Markdown renderer as the panel opens, so it is ready before the first answer.
+  useEffect(() => {
+    if (open) void loadAnswerMarkdown();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -184,6 +178,14 @@ export const ChatWidget = () => {
     }
   };
 
+  // Another part of the page (the home page's lab section) asked to open the
+  // chat, maybe with a question to ask straight away.
+  useChatRequests((question) => {
+    setOpen(true);
+    announceOverlayOpened("chat");
+    if (question) void sendMessage(question);
+  });
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     void sendMessage(draft);
@@ -239,9 +241,9 @@ export const ChatWidget = () => {
         }
         aria-expanded={open}
         aria-controls="radcrew-chat-panel"
-        className="group pointer-events-auto fixed bottom-6 right-6 z-[60] flex items-center gap-2.5 rounded-full border-2 border-primary bg-foreground px-5 py-3.5 text-background shadow-2xl ring-1 ring-primary/30 transition-all duration-300 hover:bg-foreground/90 hover:ring-primary/50"
+        className="group pointer-events-auto fixed bottom-6 right-6 z-[60] flex items-center gap-2.5 rounded-full border-2 border-primary bg-[#111317] px-5 py-3.5 text-white shadow-2xl ring-1 ring-primary/30 transition-all duration-300 hover:bg-[#181B21] hover:ring-primary/50"
         style={{
-          boxShadow: "0 8px 32px rgba(17,17,17,0.18), 0 0 0 1px rgba(201,169,110,0.35)",
+          boxShadow: "0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(138,164,255,0.3)",
         }}
       >
         <Sparkles className="h-4 w-4 text-primary transition-transform duration-300 group-hover:rotate-12" />
@@ -260,30 +262,30 @@ export const ChatWidget = () => {
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
             className="pointer-events-auto fixed right-6 z-[55] flex w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl shadow-2xl"
             style={{
               bottom: `${panelBottomPx}px`,
               height: "520px",
-              background: "#FAFAF7",
-              border: "1px solid rgba(201,169,110,0.25)",
-              boxShadow: "0 24px 64px rgba(17,17,17,0.16), 0 0 0 1px rgba(201,169,110,0.1)",
+              background: "#111317",
+              border: "1px solid rgba(255,255,255,0.1)",
+              boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
             }}
           >
             <div
               className="flex items-center justify-between border-b px-5 py-4"
-              style={{ borderColor: "rgba(201,169,110,0.2)", background: "#111111" }}
+              style={{ borderColor: "rgba(255,255,255,0.08)", background: "#0C0D10" }}
             >
               <div className="flex items-center gap-3">
                 <div
                   className="flex h-8 w-8 items-center justify-center rounded-full"
-                  style={{ background: "rgba(201,169,110,0.15)", border: "1px solid rgba(201,169,110,0.3)" }}
+                  style={{ background: "rgba(138,164,255,0.15)", border: "1px solid rgba(138,164,255,0.3)" }}
                 >
-                  <Sparkles className="h-4 w-4" style={{ color: "#C9A96E" }} />
+                  <Sparkles className="h-4 w-4" style={{ color: "#8AA4FF" }} />
                 </div>
                 <div>
                   <div className="text-sm font-light uppercase tracking-widest text-white">radcrew</div>
-                  <div className="text-xs" style={{ color: "rgba(201,169,110,0.7)" }}>
+                  <div className="text-xs" style={{ color: "rgba(138,164,255,0.8)" }}>
                     AI Assistant
                   </div>
                 </div>
@@ -314,20 +316,21 @@ export const ChatWidget = () => {
                         }`}
                         style={
                           msg.role === "user"
-                            ? { background: "#111111", color: "#FAFAF7" }
+                            ? { background: "#2E5BFF", color: "#FFFFFF" }
                             : {
-                                background: "rgba(201,169,110,0.08)",
-                                color: "#111111",
-                                border: "1px solid rgba(201,169,110,0.15)",
+                                background: "rgba(255,255,255,0.05)",
+                                color: "#E4E6EA",
+                                border: "1px solid rgba(255,255,255,0.08)",
                               }
                         }
                       >
                         {msg.role === "assistant" ? (
                           msg.content ? (
                             <div className="break-words">
-                              <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
-                                {msg.content}
-                              </ReactMarkdown>
+                              {/* Until the renderer arrives, the answer shows as plain text, so no words go missing. */}
+                              <Suspense fallback={<p className="whitespace-pre-wrap">{msg.content}</p>}>
+                                <AnswerMarkdown>{msg.content}</AnswerMarkdown>
+                              </Suspense>
                             </div>
                           ) : pending && !streamStarted ? (
                             <TypingDots />
@@ -360,7 +363,7 @@ export const ChatWidget = () => {
               <div ref={bottomRef} />
             </div>
 
-            <div className="border-t px-4 pb-4 pt-3" style={{ borderColor: "rgba(201,169,110,0.15)" }}>
+            <div className="border-t px-4 pb-4 pt-3" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
               <form onSubmit={onSubmit} className="flex items-center gap-2">
                 <div className="relative flex-1">
                   <input
@@ -374,13 +377,13 @@ export const ChatWidget = () => {
                     aria-keyshortcuts={activeHint ? "Tab" : undefined}
                     aria-describedby={activeHint ? "radcrew-chat-hint-shortcut" : undefined}
                     disabled={pending}
-                    className={`w-full rounded-xl py-3 pl-4 text-sm outline-none transition-all disabled:opacity-50 ${
+                    className={`w-full rounded-xl py-3 pl-4 text-sm outline-none transition-all placeholder:text-white/40 disabled:opacity-50 ${
                       activeHint ? "pr-14" : "pr-4"
                     }`}
                     style={{
-                      background: "rgba(201,169,110,0.06)",
-                      border: "1px solid rgba(201,169,110,0.2)",
-                      color: "#111111",
+                      background: "rgba(255,255,255,0.05)",
+                      border: "1px solid rgba(255,255,255,0.12)",
+                      color: "#F2F3F5",
                     }}
                   />
                   {activeHint ? (
@@ -389,9 +392,9 @@ export const ChatWidget = () => {
                       <kbd
                         className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-1.5 py-0.5 text-[10px] uppercase tracking-wide"
                         style={{
-                          background: "rgba(201,169,110,0.1)",
-                          border: "1px solid rgba(201,169,110,0.35)",
-                          color: "rgba(17,17,17,0.55)",
+                          background: "rgba(138,164,255,0.12)",
+                          border: "1px solid rgba(138,164,255,0.35)",
+                          color: "rgba(255,255,255,0.6)",
                         }}
                       >
                         Tab
@@ -407,12 +410,12 @@ export const ChatWidget = () => {
                   type="submit"
                   disabled={!canSend}
                   className="flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 hover:scale-105 disabled:opacity-40"
-                  style={{ background: "#111111" }}
+                  style={{ background: "#2E5BFF" }}
                 >
                   {pending ? (
-                    <Loader2 className="h-4 w-4 animate-spin" style={{ color: "#C9A96E" }} />
+                    <Loader2 className="h-4 w-4 animate-spin" style={{ color: "#FFFFFF" }} />
                   ) : (
-                    <Send className="h-4 w-4" style={{ color: "#C9A96E" }} />
+                    <Send className="h-4 w-4" style={{ color: "#FFFFFF" }} />
                   )}
                 </button>
               </form>

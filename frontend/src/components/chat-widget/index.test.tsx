@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 // Mock the streaming API so no network happens; tests drive onChunk directly.
@@ -41,7 +41,8 @@ vi.mock("framer-motion", async () => {
                 for (const [k, v] of Object.entries(props)) {
                   if (!FRAMER_PROPS.includes(k)) rest[k] = v;
                 }
-                const Tag = tag as keyof JSX.IntrinsicElements;
+                // ElementType, not the union of every intrinsic tag, which TypeScript cannot resolve props for.
+                const Tag = tag as React.ElementType;
                 return (
                   <Tag ref={ref} {...rest}>
                     {children as React.ReactNode}
@@ -60,6 +61,7 @@ vi.mock("framer-motion", async () => {
 });
 
 import { ChatWidget } from "./index";
+import { requestChat } from "@/lib/overlay-events";
 
 async function openPanel(
   user: ReturnType<typeof userEvent.setup>,
@@ -116,6 +118,30 @@ describe("ChatWidget", () => {
     expect(
       within(panel).getByRole("button", { name: /how quickly can you start/i }),
     ).toBeInTheDocument();
+  });
+
+  it("opens and asks a question requested from elsewhere on the page", async () => {
+    answerWith([]);
+    render(<ChatWidget />);
+
+    act(() => requestChat("How quickly can you start?"));
+
+    const panel = await screen.findByRole("dialog", { name: /radcrew chat/i });
+    await waitFor(() => expect(streamChatMessage).toHaveBeenCalledOnce());
+    expect(streamChatMessage.mock.calls[0][0]).toBe("How quickly can you start?");
+    // Query afresh on each check: the plain-text answer is swapped for the
+    // Markdown-rendered one once that renderer loads, so a node found once can
+    // already be detached by the time it is asserted on.
+    await waitFor(() => expect(within(panel).getByText("answer to How quickly can you start?")).toBeInTheDocument());
+  });
+
+  it("opens without asking anything when no question is given", async () => {
+    render(<ChatWidget />);
+
+    act(() => requestChat());
+
+    expect(await screen.findByRole("dialog", { name: /radcrew chat/i })).toBeInTheDocument();
+    expect(streamChatMessage).not.toHaveBeenCalled();
   });
 
   it("keeps send disabled until the draft has at least 2 chars", async () => {

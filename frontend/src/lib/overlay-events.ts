@@ -20,3 +20,23 @@ export function useCloseOnOtherOverlayOpen(id: OverlayId, close: () => void) {
     return () => window.removeEventListener(OVERLAY_OPENED_EVENT, handler);
   }, [id, close]);
 }
+
+const CHAT_REQUEST_EVENT = "radcrew:chat-request";
+
+/**
+ * Opens the chat widget from anywhere on the page, and asks `question` straight
+ * away when one is given. The widget lives in a separate React tree, so this
+ * goes over the same window event bus as the overlay coordination above.
+ */
+export function requestChat(question?: string) {
+  window.dispatchEvent(new CustomEvent<string | undefined>(CHAT_REQUEST_EVENT, { detail: question }));
+}
+
+/** The chat widget's side of `requestChat`. */
+export function useChatRequests(onRequest: (question?: string) => void) {
+  useEffect(() => {
+    const handler = (event: Event) => onRequest((event as CustomEvent<string | undefined>).detail);
+    window.addEventListener(CHAT_REQUEST_EVENT, handler);
+    return () => window.removeEventListener(CHAT_REQUEST_EVENT, handler);
+  }, [onRequest]);
+}

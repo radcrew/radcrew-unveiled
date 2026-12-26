@@ -23,7 +23,7 @@ Copy [`.env.example`](.env.example) to `.env` in this directory and set values a
 These are embedded in the browser bundle at build time. Do not put secrets you must hide from users in `VITE_*` variables.
 
 - `VITE_CHATBOT_API_BASE_URL`: base URL for the chat API (default `http://localhost:8787`)
-- `VITE_WEB3FORMS_ACCESS_KEY`: [Web3Forms](https://web3forms.com) key for the contact and newsletter forms
+- `VITE_WEB3FORMS_ACCESS_KEY`: [Web3Forms](https://web3forms.com) key for the contact, newsletter and job application forms
 
 The Contentful integration was removed along with the team section. Copy shared between sections
 lives in `src/components/home/static-data.ts` and `src/components/home/placeholder-content.ts`;
