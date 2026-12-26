@@ -16,7 +16,7 @@ const contactSchema = z.object({
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email address"),
   company: z.string().optional(),
-  projectType: z.enum(["ai", "web3", "product", "security", "team"], {
+  projectType: z.enum(["ai", "web", "mobile", "web3", "audit", "rescue", "mentoring", "team"], {
     required_error: "Please select a project type",
   }),
   message: z.string().min(10, "Please provide more details about your project"),
@@ -25,10 +25,13 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 const projectTypes = [
-  { value: "ai", label: "AI product engineering" },
-  { value: "web3", label: "Web3 and smart contracts" },
-  { value: "product", label: "Product development" },
-  { value: "security", label: "Security review" },
+  { value: "ai", label: "AI product or agentic system" },
+  { value: "web", label: "Web platform" },
+  { value: "mobile", label: "iOS or Android app" },
+  { value: "web3", label: "Blockchain and smart contracts" },
+  { value: "audit", label: "Code or architecture audit" },
+  { value: "rescue", label: "Rescue a stalled project" },
+  { value: "mentoring", label: "Mentoring or technical leadership" },
   { value: "team", label: "Dedicated team" },
 ] as const;
 

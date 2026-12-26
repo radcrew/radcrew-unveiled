@@ -24,11 +24,12 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "AI product engineering", section: "services" },
-      { label: "Web3 and smart contracts", section: "services" },
-      { label: "Product development", section: "services" },
-      { label: "Security reviews", section: "services" },
-      { label: "Dedicated teams", section: "services" },
+      { label: "AI and agentic systems", section: "services" },
+      { label: "Web platforms", section: "services" },
+      { label: "iOS and Android apps", section: "services" },
+      { label: "Blockchain", section: "services" },
+      { label: "Audits and project rescue", section: "services" },
+      { label: "Mentoring", section: "services" },
     ],
   },
   {
@@ -130,7 +131,7 @@ export const SiteFooter = () => {
             RadCrew
           </Link>
           <p className="max-w-[34ch] text-[0.9375rem] text-white/60">
-            Product engineering for AI and Web3. Senior teams, from prototype to production.
+            Veteran engineers for AI, web, mobile and blockchain products. We build, rescue and mentor.
           </p>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="max-w-[380px]">

@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 
 const LEAD =
-  "RadCrew is a product engineering company. Every team is made of senior engineers, so the people you meet on the first call are the people who build your product.";
-const TAIL = "We work in your repository and your process, and we stay after launch.";
+  "RadCrew is a team of veteran engineers: lead and staff engineers, four of them from Toptal. The people you meet on the first call are the people who build your product.";
+const TAIL = "We ship new products, rescue the ones that stalled, and mentor your team through the edge cases.";
 
 const words = [
   ...LEAD.split(" ").map((text) => ({ text, dim: false })),

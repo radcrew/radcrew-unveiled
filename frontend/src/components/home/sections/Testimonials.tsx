@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import { placeholderTestimonials } from "../placeholder-content";
+import { clientTestimonials } from "../static-data";
+import type { Testimonial } from "../placeholder-content";
 import { EASE_OUT } from "@/lib/easing";
 
 const ROTATE_MS = 8000;
@@ -15,12 +16,19 @@ const roundButton =
   "grid h-11 w-11 place-items-center rounded-full border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 /**
+ * Renders nothing until `clientTestimonials` holds real, permitted quotes, so
+ * the page never shows an invented client.
+ */
+export const Testimonials = () =>
+  clientTestimonials.length > 0 ? <TestimonialCarousel testimonials={clientTestimonials} /> : null;
+
+/**
  * One large quote at a time, chosen by company name. It advances on its own,
  * but stops while the visitor hovers or focuses it, while it is off screen,
  * when they press pause, and always under reduced motion. Screen readers hear
  * a change only when the visitor caused it, never an automatic one.
  */
-export const Testimonials = () => {
+const TestimonialCarousel = ({ testimonials }: { testimonials: Testimonial[] }) => {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { amount: 0.35 });
@@ -28,8 +36,8 @@ export const Testimonials = () => {
   const [hovering, setHovering] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
 
-  const count = placeholderTestimonials.length;
-  const quote = placeholderTestimonials[active];
+  const count = testimonials.length;
+  const quote = testimonials[active];
   const rotating = !reduced && !userPaused && !hovering && inView;
 
   useEffect(() => {
@@ -146,7 +154,7 @@ export const Testimonials = () => {
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
-          {placeholderTestimonials.map((item, index) => {
+          {testimonials.map((item, index) => {
             const isActive = index === active;
             return (
               <button

@@ -63,10 +63,10 @@ export const Landing = () => {
         <Services />
         <Work />
         <Testimonials />
-        <Lab />
         <HowWeWork />
         <Company />
         <Technology />
+        <Lab />
         <Insights />
         <CareersTeaser />
         <Faq />

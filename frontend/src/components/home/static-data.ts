@@ -23,6 +23,7 @@ import forImg5 from "@/assets/portfolio/forgeng/Screenshot_5.webp";
 import forImg6 from "@/assets/portfolio/forgeng/Screenshot_6.webp";
 import forImg7 from "@/assets/portfolio/forgeng/Screenshot_7.webp";
 import forImg8 from "@/assets/portfolio/forgeng/Screenshot_8.webp";
+import type { Testimonial } from "./placeholder-content";
 
 export type FeaturedProject = {
   title: string;
@@ -132,3 +133,19 @@ export type ReviewProfile = {
  * no badge at all.
  */
 export const reviewProfile: ReviewProfile | null = null;
+
+export type ProofStat = { value: string; label: string };
+
+/**
+ * Track record under the hero headline. Only numbers the team can back up on a
+ * call belong here, for example "60+" products shipped or "15+" years per lead
+ * engineer. The band is hidden while this is empty.
+ */
+export const proofStats: ProofStat[] = [];
+
+/**
+ * Real, permitted client quotes. The testimonials section is hidden while this
+ * is empty. Never fill it from `placeholderTestimonials`: those people and
+ * companies do not exist.
+ */
+export const clientTestimonials: Testimonial[] = [];
