@@ -111,7 +111,13 @@ export const Testimonials = () => {
               <figcaption className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <span className="flex items-center gap-4">
                   {quote.photo ? (
-                    <img src={quote.photo} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />
+                    <img
+                      src={quote.photo}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="h-14 w-14 shrink-0 rounded-full bg-white/5 object-cover ring-1 ring-white/15"
+                    />
                   ) : (
                     <span
                       aria-hidden="true"

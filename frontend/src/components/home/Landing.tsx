@@ -8,7 +8,6 @@ import { Services } from "./sections/Services";
 import { Work } from "./sections/Work";
 import { Testimonials } from "./sections/Testimonials";
 import { Lab } from "./sections/Lab";
-import { Inside } from "./sections/Inside";
 import { HowWeWork } from "./sections/HowWeWork";
 import { Company } from "./sections/Company";
 import { Technology } from "./sections/Technology";
@@ -65,7 +64,6 @@ export const Landing = () => {
         <Work />
         <Testimonials />
         <Lab />
-        <Inside />
         <HowWeWork />
         <Company />
         <Technology />
