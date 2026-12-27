@@ -1,4 +1,4 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@components/ui/accordion";
+import { FaqList } from "@components/FaqList";
 import { Reveal } from "@components/motion/Reveal";
 import { faqs } from "@/content/faqs";
 
@@ -12,18 +12,7 @@ export const Faq = () => (
         </h2>
       </div>
       <Reveal className="min-w-0 flex-[2_1_640px]">
-        <Accordion type="single" collapsible className="w-full border-b border-border">
-          {faqs.map((faq, index) => (
-            <AccordionItem key={faq.question} value={`item-${index}`} className="border-border">
-              <AccordionTrigger className="py-5 text-left text-lg font-medium hover:text-primary hover:no-underline">
-                {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <FaqList faqs={faqs} />
       </Reveal>
     </div>
   </section>

@@ -61,3 +61,6 @@ export const tickerItems: Tech[] = [
   { name: "Solana", logo: "solana" },
   { name: "Ethereum", logo: "ethereum" },
 ];
+
+/** Every technology with a logo, by name, for pages that list a subset of the stack. */
+export const techByName = new Map([...stack.flatMap((group) => group.items), ...tickerItems].map((tech) => [tech.name, tech]));

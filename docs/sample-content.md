@@ -18,6 +18,19 @@ notes.
 - **Crew and agents copy**: "Our crew sets the course. AI agents fly it.", the four steps, and
   "Ship the first version fast. Keep it climbing."
 
+### Service pages (`content/service-pages.ts`)
+
+Drafted "What you get" lists and questions, one set per service. The stack and the linked
+projects on each page are taken from real project data and are not sample.
+
+- **AI products and agentic systems page**
+- **Web platforms page**
+- **iOS and Android apps page**
+- **Blockchain and smart contracts page**
+- **Code and architecture audits page**
+- **Stalled project recovery page**
+- **Mentoring and technical leadership page**
+
 ### Projects (`content/projects.ts`)
 
 - **Meridian**: copy drafted from the fleet-ops-platform repository. Needs confirmed wording,

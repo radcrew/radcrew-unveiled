@@ -3,6 +3,8 @@ import { benefits, openRoles } from "./careers";
 import { crewCopy, heroCopy } from "./company";
 import { journalPosts } from "./journal";
 import { PROJECT_KIND_LABELS, projects } from "./projects";
+import { servicePages } from "./service-pages";
+import { services } from "./services";
 import { clientTestimonials, proofStats, reviewProfile } from "./proof";
 import type { Sample } from "./sample";
 import { sampleTestimonials } from "./testimonials";
@@ -13,6 +15,7 @@ import tracker from "../../../docs/sample-content.md?raw";
 const named: { list: string; name: string; item: Sample }[] = [
   { list: "company", name: "Hero copy", item: heroCopy },
   { list: "company", name: "Crew and agents copy", item: crewCopy },
+  ...services.map((service) => ({ list: "servicePages", name: `${service.title} page`, item: servicePages[service.slug] })),
   ...projects.map((item) => ({ list: "projects", name: item.title, item })),
   ...journalPosts.map((item) => ({ list: "journalPosts", name: item.title, item })),
   ...openRoles.map((item) => ({ list: "openRoles", name: item.title, item })),
