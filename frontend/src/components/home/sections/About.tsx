@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 
 const LEAD =
-  "RadCrew is a team of veteran engineers: lead and staff engineers, four of them from Toptal. The people you meet on the first call are the people who build your product.";
+  "RadCrew is a team of veteran lead and staff engineers. The people you meet on the first call are the people who build your product.";
 const TAIL = "We ship new products, rescue the ones that stalled, and mentor your team through the edge cases.";
 
 const words = [

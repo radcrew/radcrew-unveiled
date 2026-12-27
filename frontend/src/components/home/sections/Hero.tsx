@@ -53,7 +53,7 @@ export const Hero = () => {
         <motion.div variants={staggerContainer} initial={initial} animate="visible" className="relative z-10 flex flex-col gap-7">
           <motion.p variants={fadeIn} className="flex items-center gap-2.5 text-[0.9375rem] font-medium text-white/85">
             <BadgeCheck aria-hidden="true" className="h-5 w-5 text-primary-on-dark" />
-            Lead and staff engineers, four of them from Toptal
+            Lead and staff engineers on every project
           </motion.p>
           <motion.h1
             variants={fadeIn}
