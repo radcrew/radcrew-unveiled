@@ -1,14 +1,13 @@
 import { useId, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { Reveal } from "@components/motion/Reveal";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { EASE_OUT } from "@/lib/easing";
 import { cn } from "@/lib/utils";
-import { serviceGroups } from "@/content/services";
-
-/** Every service in one numbered list, each remembering its group. */
-const services = serviceGroups.flatMap((group) => group.services.map((service) => ({ ...service, group: group.label })));
+import { serviceGroups, services } from "@/content/services";
+import { paths } from "@/content/site-map";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -140,17 +139,29 @@ export const Services = () => {
                                   </li>
                                 ))}
                               </ul>
-                              <button
-                                type="button"
-                                onClick={() => scrollSectionIntoView("contact")}
-                                className={cn(
-                                  "inline-flex items-center gap-2 self-start border-b border-white/40 pb-1 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white",
-                                  focusRing,
-                                )}
-                              >
-                                Talk to an engineer
-                                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                              </button>
+                              <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+                                <Link
+                                  to={paths.service(service.slug)}
+                                  className={cn(
+                                    "inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-primary-on-dark transition-colors hover:text-white",
+                                    focusRing,
+                                  )}
+                                >
+                                  More about this service
+                                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={() => scrollSectionIntoView("contact")}
+                                  className={cn(
+                                    "inline-flex items-center gap-2 border-b border-white/40 pb-1 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white",
+                                    focusRing,
+                                  )}
+                                >
+                                  Talk to an engineer
+                                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                                </button>
+                              </div>
                             </div>
                           </motion.div>
                         )}

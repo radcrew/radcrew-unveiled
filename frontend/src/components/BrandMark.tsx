@@ -1,4 +1,4 @@
-import logo from "@/assets/brand/radcrew-logo.png";
+import logo from "@/assets/brand/radcrew-logo.svg";
 
 /**
  * The RadCrew logo on a white round badge. The logo's navy strokes disappear on

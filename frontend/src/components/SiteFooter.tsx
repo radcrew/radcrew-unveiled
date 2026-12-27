@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { getWeb3FormsAccessKey, submitWeb3Form } from "@/lib/web3forms-submit";
-import { scrollSectionIntoView } from "@/lib/scroll-to-section";
+import { footerColumns, type FooterLink } from "@/content/site-map";
 
 const newsletterSchema = z.object({
   email: z.string().email("Enter a valid email address"),
@@ -18,49 +18,12 @@ const newsletterSchema = z.object({
 
 type NewsletterFormValues = z.infer<typeof newsletterSchema>;
 
-type FooterLink = { label: string; section?: string; to?: string; href?: string };
-
-const footerColumns: { title: string; links: FooterLink[] }[] = [
-  {
-    title: "Services",
-    links: [
-      { label: "AI and agentic systems", section: "services" },
-      { label: "Web platforms", section: "services" },
-      { label: "iOS and Android apps", section: "services" },
-      { label: "Blockchain", section: "services" },
-      { label: "Audits and project rescue", section: "services" },
-      { label: "Mentoring", section: "services" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", section: "company" },
-      { label: "Work", section: "work" },
-      { label: "Careers", to: "/careers" },
-      { label: "Insights", to: "/journal" },
-      { label: "Contact", section: "contact" },
-    ],
-  },
-  {
-    title: "Follow",
-    links: [
-      { label: "GitHub", href: "https://github.com/radcrew" },
-      { label: "Email", href: "mailto:code@radcrew.org" },
-    ],
-  },
-];
-
 const linkClassName =
   "text-[#E4E6EA] transition-colors hover:text-primary-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-on-dark";
 
-/**
- * Site-wide footer. On the home page section links scroll in place; elsewhere
- * they navigate to `/#section`, which the layout scrolls to on arrival.
- */
+/** Site-wide footer. Its link columns come from the site map, like the nav's menus. */
 export const SiteFooter = () => {
   const { toast } = useToast();
-  const { pathname } = useLocation();
   const [pending, setPending] = useState(false);
 
   const form = useForm<NewsletterFormValues>({
@@ -93,30 +56,16 @@ export const SiteFooter = () => {
     }
   }
 
-  const onSectionClick = (section: string) => (event: MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === "/") {
-      event.preventDefault();
-      scrollSectionIntoView(section);
-    }
-  };
-
   const renderLink = (link: FooterLink) => {
-    if (link.href) {
+    if ("href" in link) {
       return (
         <a href={link.href} className={linkClassName} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {link.label}
         </a>
       );
     }
-    if (link.to) {
-      return (
-        <Link to={link.to} className={linkClassName}>
-          {link.label}
-        </Link>
-      );
-    }
     return (
-      <Link to={`/#${link.section}`} onClick={onSectionClick(link.section!)} className={linkClassName}>
+      <Link to={link.to} className={linkClassName}>
         {link.label}
       </Link>
     );

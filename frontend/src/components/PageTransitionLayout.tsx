@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { SiteNav } from "@components/SiteNav";
+import { SiteNav } from "@components/site-nav";
 import { SiteFooter } from "@components/SiteFooter";
 import { scrollBehaviorForViewport, scrollSectionIntoView } from "@/lib/scroll-to-section";
 

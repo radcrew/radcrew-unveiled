@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
-import { SiteNav } from "@components/SiteNav";
+import { SiteNav } from "@components/site-nav";
 import { SiteFooter } from "@components/SiteFooter";
 import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
@@ -16,11 +16,8 @@ import { CareersTeaser } from "./sections/CareersTeaser";
 import { Faq } from "./sections/Faq";
 import { ContactSection } from "./sections/ContactSection";
 
-const NAV_SECTION_IDS = ["services", "work", "company", "insights"];
-
 export const Landing = () => {
   const [isNavHidden, setIsNavHidden] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const { scrollY } = useScroll();
   const lastScrollY = useRef(0);
 
@@ -36,27 +33,9 @@ export const Landing = () => {
     else if (previous - latest > 4) setIsNavHidden(false);
   });
 
-  useEffect(() => {
-    const elements = NAV_SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
-    );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="min-h-[100dvh] bg-background text-foreground selection:bg-primary/20">
-      <SiteNav isHidden={isNavHidden} activeSection={activeSection} />
+      <SiteNav isHidden={isNavHidden} />
       <main>
         <Hero />
         <About />

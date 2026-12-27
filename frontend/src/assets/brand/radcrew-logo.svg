@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="RadCrew">
+  <defs>
+    <linearGradient id="rc-body" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A2C5A"/>
+      <stop offset="0.55" stop-color="#0E3F7C"/>
+      <stop offset="1" stop-color="#145A9E"/>
+    </linearGradient>
+    <linearGradient id="rc-leg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E3F7C"/>
+      <stop offset="1" stop-color="#0A2C5A"/>
+    </linearGradient>
+    <linearGradient id="rc-trail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F08A24"/>
+      <stop offset="1" stop-color="#FFC15A"/>
+    </linearGradient>
+    <linearGradient id="rc-beam" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E8BE0"/>
+      <stop offset="1" stop-color="#7DF0E8"/>
+    </linearGradient>
+    <radialGradient id="rc-glow" cx="770" cy="22" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF4D6"/>
+      <stop offset="0.25" stop-color="#FFB347" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="rc-arrow"><path d="M775 18 722 432 598 318 358 560 358 642 290 745 95 745 45 632 470 212 345 130Z"/></clipPath>
+  </defs>
+
+  <!-- The network: the crew, top left. -->
+  <g fill="none" stroke="#14508F" stroke-width="11" stroke-linejoin="round">
+    <path d="M165 210 305 180 400 230 265 265 165 210 90 290 155 340 265 265 290 335 400 230 M305 180 265 265 M90 290 65 385 155 340 205 415 65 385 100 505 205 415 155 340 290 335 205 415"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#14508F" stroke-width="11">
+    <circle cx="165" cy="210" r="17"/><circle cx="305" cy="180" r="17"/><circle cx="400" cy="230" r="17"/>
+    <circle cx="265" cy="265" r="17"/><circle cx="90" cy="290" r="17"/><circle cx="155" cy="340" r="17"/>
+    <circle cx="290" cy="335" r="17"/><circle cx="65" cy="385" r="17"/><circle cx="205" cy="415" r="17"/>
+    <circle cx="100" cy="505" r="17"/>
+  </g>
+
+  <!-- The arrow, whose shaft is the stem of the R. -->
+  <path fill="url(#rc-body)" d="M775 18 722 432 598 318 358 560 358 642 290 745 95 745 45 632 470 212 345 130Z"/>
+  <!-- The R's leg. -->
+  <path fill="url(#rc-leg)" d="M580 335 655 418 612 540 742 748 568 748 372 540 470 470Z"/>
+
+  <!-- Circuit traces along the shaft. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="url(#rc-trail)" stroke-width="10" d="M55 668 150 575 205 575 330 450 330 405 575 160"/>
+    <path stroke="url(#rc-beam)" stroke-width="10" d="M110 735 200 645 265 645 265 590 345 510 345 445 740 50"/>
+    <path stroke="#3FA9F5" stroke-width="7" d="M430 120 575 95 650 165 M610 230 690 185 705 280 M610 230 660 300 705 280"/>
+    <path stroke="#3FA9F5" stroke-width="8" d="M560 410 585 380 625 400 625 445 585 470 545 450Z M440 520 480 495 520 515 520 560 480 585 440 565Z M545 585 585 560 625 580 625 625 585 650 545 630Z M600 700 650 700 690 720"/>
+  </g>
+  <g fill="#0A2C5A" stroke-width="8">
+    <circle cx="205" cy="515" r="13" stroke="#F5A23A"/><circle cx="455" cy="270" r="13" stroke="#F5A23A"/>
+    <circle cx="570" cy="155" r="13" stroke="#F5A23A"/><circle cx="200" cy="625" r="13" stroke="#3FA9F5"/>
+    <circle cx="520" cy="320" r="13" stroke="#7DF0E8"/><circle cx="580" cy="95" r="12" stroke="#7DF0E8"/>
+    <circle cx="670" cy="220" r="12" stroke="#7DF0E8"/><circle cx="705" cy="292" r="12" stroke="#7DF0E8"/>
+    <circle cx="570" cy="712" r="13" stroke="#3FA9F5"/><circle cx="690" cy="720" r="12" stroke="#3FA9F5"/>
+  </g>
+
+  <!-- Light at the tip. -->
+  <circle cx="770" cy="22" r="150" fill="url(#rc-glow)" clip-path="url(#rc-arrow)"/>
+</svg>
