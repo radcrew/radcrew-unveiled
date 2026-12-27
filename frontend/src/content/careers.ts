@@ -156,3 +156,37 @@ export const benefits: Benefit[] = asSample<Benefit>("Sample benefit; not a comm
   { title: "Conference travel", detail: "Go to the events that matter in your field." },
   { title: "Long-term engagements", detail: "Stay with a product long enough to see it grow." },
 ]);
+
+/** The four facts at the top of the careers page. The role count follows `openRoles`. */
+export const careerFacts: { title: string; detail: string }[] = [
+  { title: "Fully remote", detail: "Work from where you do your best work." },
+  { title: "Senior peers only", detail: "Everyone here has shipped to production." },
+  { title: "Product work", detail: "Real products for real clients, not ticket queues." },
+  { title: `${openRoles.length} open roles`, detail: "Across Web3, AI, product and infrastructure." },
+];
+
+export const reasons: { title: string; detail: string }[] = [
+  {
+    title: "Ownership from day one",
+    detail: "You lead the technical decisions on your project and talk directly with the client.",
+  },
+  { title: "Colleagues you learn from", detail: "Every engineer is senior. Code review is a conversation between peers." },
+  { title: "Products that ship", detail: "AI products, smart contracts and platforms that go to production and stay there." },
+  { title: "Work you can talk about", detail: "Write about what you build, speak at conferences and contribute to open source." },
+];
+
+/** Which illustration a life-at-RadCrew card shows; the page maps each to its scene component. */
+export type LifeScene = "pairing" | "focus" | "review";
+
+export const life: { scene: LifeScene; title: string; detail: string }[] = [
+  { scene: "pairing", title: "Pairing on the hard parts", detail: "Two senior heads on the problems that matter." },
+  { scene: "focus", title: "Time for deep work", detail: "Most of the week is focused, uninterrupted work." },
+  { scene: "review", title: "Reviews between peers", detail: "Code review is a conversation, not a gate." },
+];
+
+export const hiringSteps: { title: string; detail: string }[] = [
+  { title: "Application", detail: "Send a link to your CV and to work you are proud of." },
+  { title: "Intro call", detail: "A conversation with an engineer about your experience and what you want next." },
+  { title: "Technical session", detail: "We pair on a realistic problem from our work. No whiteboard puzzles." },
+  { title: "Meet the team", detail: "Meet the people you would work with, then we make an offer." },
+];

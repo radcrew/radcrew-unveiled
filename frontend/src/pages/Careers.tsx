@@ -1,43 +1,26 @@
+import type { ComponentType } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@components/motion/Reveal";
 import { OpenRoles } from "@components/careers/OpenRoles";
 import { SamplePill } from "@components/SamplePill";
-import { benefits, openRoles } from "@/content/careers";
+import { benefits, careerFacts, hiringSteps, life, openRoles, reasons, type LifeScene } from "@/content/careers";
 import { fadeIn, staggerContainer } from "@components/home/motion";
 import { Globe } from "@components/globe/Globe";
 import { FocusWeekScene, PairingScene, ReviewScene } from "@components/scenes/ProductScenes";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 
-const facts = [
-  { title: "Fully remote", detail: "Work from where you do your best work." },
-  { title: "Senior peers only", detail: "Everyone here has shipped to production." },
-  { title: "Product work", detail: "Real products for real clients, not ticket queues." },
-  { title: `${openRoles.length} open roles`, detail: "Across Web3, AI, product and infrastructure." },
-];
+/** Each life-at-RadCrew card's illustration, by the scene named in its content. */
+const lifeScenes: Record<LifeScene, ComponentType> = {
+  pairing: PairingScene,
+  focus: FocusWeekScene,
+  review: ReviewScene,
+};
 
-const reasons = [
-  {
-    title: "Ownership from day one",
-    detail: "You lead the technical decisions on your project and talk directly with the client.",
-  },
-  { title: "Colleagues you learn from", detail: "Every engineer is senior. Code review is a conversation between peers." },
-  { title: "Products that ship", detail: "AI products, smart contracts and platforms that go to production and stay there." },
-  { title: "Work you can talk about", detail: "Write about what you build, speak at conferences and contribute to open source." },
-];
-
-const life = [
-  { Scene: PairingScene, title: "Pairing on the hard parts", detail: "Two senior heads on the problems that matter." },
-  { Scene: FocusWeekScene, title: "Time for deep work", detail: "Most of the week is focused, uninterrupted work." },
-  { Scene: ReviewScene, title: "Reviews between peers", detail: "Code review is a conversation, not a gate." },
-];
-
-const hiringSteps = [
-  { title: "Application", detail: "Send a link to your CV and to work you are proud of." },
-  { title: "Intro call", detail: "A conversation with an engineer about your experience and what you want next." },
-  { title: "Technical session", detail: "We pair on a realistic problem from our work. No whiteboard puzzles." },
-  { title: "Meet the team", detail: "Meet the people you would work with, then we make an offer." },
-];
+const LifeIllustration = ({ scene }: { scene: LifeScene }) => {
+  const Scene = lifeScenes[scene];
+  return <Scene />;
+};
 
 export const Careers = () => {
   const reduced = useReducedMotion();
@@ -126,7 +109,7 @@ export const Careers = () => {
 
       <div className="container-site">
         <dl className="grid border-y border-border sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((fact, index) => (
+          {careerFacts.map((fact, index) => (
             <div
               key={fact.title}
               className={`flex flex-col gap-1.5 py-7 sm:px-6 ${index === 0 ? "sm:pl-0" : ""} ${index > 0 ? "lg:border-l lg:border-border" : ""}`}
@@ -170,7 +153,7 @@ export const Careers = () => {
         <Reveal className="grid gap-4 md:grid-cols-3">
           {life.map((item) => (
             <figure key={item.title} className="group relative m-0 overflow-hidden rounded-[18px] bg-graphite">
-              <item.Scene />
+              <LifeIllustration scene={item.scene} />
               <figcaption className="glass-dark absolute inset-x-4 bottom-4 flex flex-col gap-0.5 rounded-[14px] px-4 py-3.5">
                 <span className="font-medium">{item.title}</span>
                 <span className="text-sm text-white/80">{item.detail}</span>

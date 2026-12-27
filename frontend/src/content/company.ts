@@ -50,6 +50,24 @@ export const crewCopy: Sample & {
   },
 };
 
+export type Value = { title: string; detail: string };
+
+/** The About page's opening: what the name means, and what the crew holds to. */
+export const aboutStory: Sample & { headline: Headline; story: string[]; values: Value[] } = {
+  sample: "Draft About copy built on the Radical Crew name; replace with wording RadCrew has approved.",
+  headline: { lead: "RadCrew is short for", accent: "Radical Crew." },
+  story: [
+    "Radical, because we question the default way software gets built: large teams, long hand-offs, and juniors learning on your product.",
+    "Crew, because nobody ships alone. A small group of senior engineers works as one team, with AI agents taking the repetitive miles so the people can make the calls that matter.",
+  ],
+  values: [
+    { title: "Seniors on every project", detail: "The engineers you meet on the first call are the ones who build your product." },
+    { title: "People set the course", detail: "Engineers own the plan and the architecture. Agents handle the repetitive work in between, and every change is reviewed." },
+    { title: "Ship, then keep climbing", detail: "A working first version early, then steady releases that make it better." },
+    { title: "Everything is yours", detail: "The code, the documentation and the infrastructure belong to you, and you can stop at any sprint boundary." },
+  ],
+};
+
 export const aboutCopy = {
   lead: "RadCrew is a team of veteran lead and staff engineers. The people you meet on the first call are the people who build your product.",
   /** Shown dimmer after the lead. */

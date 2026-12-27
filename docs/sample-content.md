@@ -18,6 +18,17 @@ notes.
 - **Crew and agents copy**: "Our crew sets the course. AI agents fly it.", the four steps, and
   "Ship the first version fast. Keep it climbing."
 
+### About page (`content/company.ts`, `content/crew.ts`)
+
+The Radical Crew story and values are drafted around the name. Each crew profile is drafted from
+what RadCrew shared and the member's public GitHub; every member confirms their own wording.
+Other engineers are added only once they agree to be listed.
+
+- **About story**: the headline, the two story paragraphs and the four values.
+- **Rad Code profile**
+- **javsper profile**
+- **mobuild4u profile**
+
 ### Service pages (`content/service-pages.ts`)
 
 Drafted "What you get" lists and questions, one set per service. The stack and the linked

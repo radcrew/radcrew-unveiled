@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { benefits, openRoles } from "./careers";
 import { caseStudies } from "./case-studies";
-import { crewCopy, heroCopy } from "./company";
+import { aboutStory, crewCopy, heroCopy } from "./company";
+import { crew } from "./crew";
 import { journalPosts } from "./journal";
 import { PROJECT_KIND_LABELS, projects } from "./projects";
 import { servicePages } from "./service-pages";
@@ -16,6 +17,8 @@ import tracker from "../../../docs/sample-content.md?raw";
 const named: { list: string; name: string; item: Sample }[] = [
   { list: "company", name: "Hero copy", item: heroCopy },
   { list: "company", name: "Crew and agents copy", item: crewCopy },
+  { list: "company", name: "About story", item: aboutStory },
+  ...crew.map((member) => ({ list: "crew", name: `${member.name} profile`, item: member })),
   ...services.map((service) => ({ list: "servicePages", name: `${service.title} page`, item: servicePages[service.slug] })),
   ...projects.map((item) => ({ list: "projects", name: item.title, item })),
   ...projects.map((project) => ({ list: "caseStudies", name: `${project.title} case study`, item: caseStudies[project.slug] })),
