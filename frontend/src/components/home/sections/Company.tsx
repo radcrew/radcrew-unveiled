@@ -20,9 +20,9 @@ export const Company = () => (
       <EmbeddedTeamDiagram />
     </Reveal>
     <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-6">
-      <p className="section-label">Company</p>
+      <p className="eyebrow">Company</p>
       <h2 id="company-heading" className="text-[clamp(2.125rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.035em]">
-        One senior team, from architecture to launch
+        One senior team, <span className="accent-serif">from architecture to launch.</span>
       </h2>
       <p className="text-muted-foreground">
         We keep teams small and experienced. No hand-offs to juniors and no subcontracting, so decisions stay with the

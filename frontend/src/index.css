@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@1&family=Geist+Mono:wght@400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -7,42 +7,42 @@
 @layer base {
   :root {
     /*
-     * A dark site: near-black ground, light ink and one cobalt accent, lifted
-     * so it still reads on black. Contrast on the background: foreground about
-     * 17:1, muted-foreground 7.3:1, primary 6.2:1.
+     * A dark site on a deep navy-black ground, light ink and one cobalt accent,
+     * lifted so it still reads on black. Contrast on the background: foreground
+     * about 18:1, muted-foreground 8:1, primary 6.6:1.
      */
-    --background: 220 13% 4.5%;
-    --foreground: 220 14% 95%;
+    --background: 231 50% 5%;
+    --foreground: 228 60% 98%;
 
-    --card: 220 13% 7.5%;
-    --card-foreground: 220 14% 95%;
+    --card: 231 36% 8%;
+    --card-foreground: 228 60% 98%;
 
-    --popover: 220 13% 8.5%;
-    --popover-foreground: 220 14% 95%;
+    --popover: 231 36% 9%;
+    --popover-foreground: 228 60% 98%;
 
     --primary: 226 100% 70%;
-    --primary-foreground: 220 13% 4.5%;
+    --primary-foreground: 231 50% 5%;
     /* The lighter cobalt, for small marks over photos and glass. */
     --primary-on-dark: 226 100% 77%;
 
-    --secondary: 220 12% 11%;
-    --secondary-foreground: 220 14% 95%;
+    --secondary: 231 28% 11%;
+    --secondary-foreground: 228 60% 98%;
 
-    --muted: 220 13% 7%;
-    --muted-foreground: 220 8% 63%;
+    --muted: 231 36% 7.5%;
+    --muted-foreground: 230 16% 70%;
 
-    --accent: 220 12% 14%;
-    --accent-foreground: 220 14% 95%;
+    --accent: 231 26% 14%;
+    --accent-foreground: 228 60% 98%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 10% 15%;
-    --input: 220 10% 21%;
+    --border: 231 22% 15%;
+    --input: 231 20% 21%;
     --ring: 226 100% 70%;
 
     /* Raised bands, one step above the background. */
-    --graphite: 220 14% 6.5%;
+    --graphite: 231 40% 6.5%;
 
     --radius: 0.75rem;
 
@@ -56,11 +56,11 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /*
-     * The floating nav's occupied height plus breathing room. `scroll-padding-top`
+     * The nav bar's height plus breathing room. `scroll-padding-top`
      * reads this, so an anchored section lands with a visible gap under the bar
      * instead of flush beneath it.
      */
-    --site-header-height: 6rem;
+    --site-header-height: 5.5rem;
   }
 }
 
@@ -77,6 +77,14 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Headings set in Inter Tight; body copy stays in Inter. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
   }
 
   h1,
@@ -97,12 +105,54 @@
     @apply mx-auto w-full max-w-[100rem] px-5 md:px-8 xl:px-12;
   }
 
-  .section-label {
-    @apply text-[0.9375rem] font-medium text-muted-foreground;
+  /* A short cobalt rule before a section's name, above its title. */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.9375rem] font-medium text-primary-on-dark;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-current;
   }
 
   .section-title {
-    @apply text-4xl font-medium leading-[1.04] tracking-[-0.035em] md:text-5xl lg:text-[3.5rem];
+    @apply font-display text-[clamp(2.5rem,5.4vw,5rem)] font-medium leading-[0.98] tracking-[-0.045em];
+  }
+
+  /*
+   * The italic serif word or two inside a sans headline. The gradient runs from
+   * pale cobalt to violet, so it stays in the one accent family.
+   */
+  .accent-serif {
+    @apply font-serif font-normal italic tracking-[-0.02em];
+    padding-right: 0.08em;
+    background-image: linear-gradient(105deg, #b4c4ff 3%, #7c95ff 48%, #9a7dff 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* The main call to action: a lit cobalt pill. */
+  .btn-primary {
+    @apply inline-flex min-h-[3.5rem] items-center justify-center gap-3 rounded-full px-7 font-semibold text-primary-foreground transition-[filter,transform] duration-300;
+    background-image: linear-gradient(115deg, #a3b6ff 3%, #6b88ff 92%);
+    box-shadow:
+      inset 0 2px 1px rgb(226 232 255 / 0.55),
+      inset 0 -1px 5px rgb(60 86 230 / 0.6),
+      0 14px 40px -12px rgb(107 136 255 / 0.65);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  /* The quieter pill beside it, and in the nav. */
+  .btn-ghost {
+    @apply inline-flex min-h-[3.5rem] items-center justify-center gap-3 rounded-full border border-white/25 px-7 font-semibold text-white transition-colors duration-300 hover:border-white/50 hover:bg-white/[0.06];
   }
 
   /*

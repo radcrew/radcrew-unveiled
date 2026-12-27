@@ -13,7 +13,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Geist", "Helvetica Neue", "Arial", "sans-serif"],
+        sans: ["Inter", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["Inter Tight", "Inter", "Helvetica Neue", "Arial", "sans-serif"],
+        serif: ["Instrument Serif", "Georgia", "serif"],
         mono: ["Geist Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {

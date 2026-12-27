@@ -1,6 +1,6 @@
-import { useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { BrandMark } from "@components/BrandMark";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@components/ui/sheet";
 import { placeholderRoles } from "@components/home/placeholder-content";
@@ -46,11 +46,20 @@ const useSectionLink = () => {
 
 export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigatingRef = useRef(false);
   const { pathname } = useLocation();
   const onSectionClick = useSectionLink();
 
   useCloseOnOtherOverlayOpen("nav", () => setMobileOpen(false));
+
+  // Clear over the hero, then a solid blurred bar once the page moves under it.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   const handleMobileOpenChange = (next: boolean) => {
     setMobileOpen(next);
@@ -69,7 +78,7 @@ export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) 
     cn(
       "relative py-2.5 transition-colors",
       focusRing,
-      isActive(link) ? "text-white" : "text-white/70 hover:text-white",
+      isActive(link) ? "text-primary-on-dark" : "text-white/85 hover:text-white",
     );
 
   const renderLink = (link: NavLinkSpec, mobile = false) => {
@@ -81,12 +90,6 @@ export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) 
           <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white/15 px-1.5 text-xs font-medium">
             {placeholderRoles.length}
           </span>
-        )}
-        {!mobile && isActive(link) && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-primary"
-          />
         )}
       </>
     );
@@ -118,37 +121,39 @@ export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) 
     <nav
       aria-label="Main"
       className={cn(
-        "fixed inset-x-0 top-4 z-50 transition-transform duration-500 focus-within:translate-y-0",
-        isHidden && !mobileOpen ? "-translate-y-[calc(100%+2rem)]" : "translate-y-0",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-500 focus-within:translate-y-0",
+        scrolled || mobileOpen
+          ? "border-white/10 bg-background/80 backdrop-blur-xl backdrop-saturate-150"
+          : "border-transparent",
+        isHidden && !mobileOpen ? "-translate-y-full" : "translate-y-0",
       )}
     >
       <div className="container-site">
-        <div
-          className="glass flex items-center justify-between gap-6 rounded-full !bg-[rgb(14_16_20/0.62)] py-2 pl-2 pr-2 text-white"
-        >
+        <div className="flex h-[76px] items-center justify-between gap-6 text-white">
           <Link
             to="/"
-            className={cn("flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-[1.3rem] font-semibold tracking-[-0.03em]", focusRing)}
+            className={cn("flex min-h-11 items-center gap-2.5 rounded-full pr-2 font-display text-[1.3rem] font-semibold tracking-[-0.03em]", focusRing)}
             data-testid="nav-logo"
           >
             <BrandMark />
             RadCrew
           </Link>
 
-          <div className="hidden items-center gap-8 text-[0.9375rem] lg:flex">{navLinks.map((link) => renderLink(link))}</div>
+          <div className="hidden items-center gap-9 text-[0.9375rem] font-medium lg:flex">{navLinks.map((link) => renderLink(link))}</div>
 
           <div className="flex items-center gap-3">
             <Link
               to="/#contact"
               onClick={onSectionClick("contact")}
               className={cn(
-                "hidden min-h-11 items-center rounded-full px-5 text-[0.9375rem] font-medium transition-colors sm:inline-flex",
-                "bg-foreground text-background hover:bg-foreground/90",
+                "hidden min-h-12 items-center gap-2.5 rounded-full border border-white/30 px-6 text-[0.9375rem] font-semibold transition-colors sm:inline-flex",
+                "hover:border-white/60 hover:bg-white/[0.06]",
                 focusRing,
               )}
               data-testid="nav-contact"
             >
-              Start a project
+              Book a free call
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
 
             <Sheet open={mobileOpen} onOpenChange={handleMobileOpenChange}>
@@ -180,12 +185,13 @@ export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) 
                     to="/#contact"
                     onClick={onSectionClick("contact", closeForNavigation)}
                     className={cn(
-                      "mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-6 font-medium text-background",
+                      "btn-primary mt-4",
                       focusRing,
                     )}
                     data-testid="nav-mobile-contact"
                   >
-                    Start a project
+                    Book a free call
+                    <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
                   </Link>
                 </div>
               </SheetContent>

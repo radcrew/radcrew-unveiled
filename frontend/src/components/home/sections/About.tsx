@@ -25,7 +25,7 @@ export const About = () => {
 
   return (
     <section aria-labelledby="about-heading" className="container-site flex flex-wrap gap-x-12 gap-y-6 pb-28 pt-28 md:pt-36">
-      <h2 id="about-heading" className="section-label shrink-0 basis-[260px] pt-2.5">
+      <h2 id="about-heading" className="eyebrow shrink-0 basis-[260px] self-start pt-2.5">
         Who we are
       </h2>
       <div className="flex min-w-0 flex-[1_1_640px] flex-col gap-8">

@@ -241,7 +241,7 @@ export const ChatWidget = () => {
         }
         aria-expanded={open}
         aria-controls="radcrew-chat-panel"
-        className="group pointer-events-auto fixed bottom-6 right-6 z-[60] flex items-center gap-2.5 rounded-full border-2 border-primary bg-[#111317] px-5 py-3.5 text-white shadow-2xl ring-1 ring-primary/30 transition-all duration-300 hover:bg-[#181B21] hover:ring-primary/50"
+        className="group pointer-events-auto fixed bottom-6 right-6 z-[60] flex items-center gap-2.5 rounded-full border-2 border-primary bg-[#0C1022] px-5 py-3.5 text-white shadow-2xl ring-1 ring-primary/30 transition-all duration-300 hover:bg-[#141A33] hover:ring-primary/50"
         style={{
           boxShadow: "0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(138,164,255,0.3)",
         }}
@@ -267,7 +267,7 @@ export const ChatWidget = () => {
             style={{
               bottom: `${panelBottomPx}px`,
               height: "520px",
-              background: "#111317",
+              background: "#0C1022",
               border: "1px solid rgba(255,255,255,0.1)",
               boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
             }}

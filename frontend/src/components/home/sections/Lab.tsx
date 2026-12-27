@@ -56,9 +56,9 @@ export const Lab = () => {
       <div className="container-site relative flex flex-col gap-12 py-28 md:py-32">
         <div className="flex flex-wrap items-center gap-12">
           <Reveal className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-            <p className="section-label">Built here</p>
+            <p className="eyebrow">Built here</p>
             <h2 id="lab-heading" className="section-title">
-              The assistant on this site is one of our AI products
+              The assistant on this site is <span className="accent-serif">one of our AI products.</span>
             </h2>
             <p className="max-w-[560px] text-lg text-muted-foreground">
               It answers from our own knowledge base, checks every question and every answer, and streams its reply as
@@ -78,14 +78,14 @@ export const Lab = () => {
               <button
                 type="button"
                 onClick={() => requestChat()}
-                className="inline-flex min-h-[52px] items-center gap-2.5 rounded-lg bg-foreground px-6 font-medium text-background transition-colors hover:bg-foreground/90"
+                className="btn-primary"
               >
                 <Sparkles aria-hidden="true" className="h-4 w-4" />
                 Ask the assistant
               </button>
               <Link
                 to="/journal/retrieval-is-not-a-vector-database"
-                className="inline-flex min-h-[52px] items-center rounded-lg border border-white/30 px-6 font-medium transition-colors hover:bg-white/10"
+                className="btn-ghost"
               >
                 How retrieval goes wrong
               </Link>

@@ -7,9 +7,9 @@ export const Insights = () => (
   <section id="insights" aria-labelledby="insights-heading" className="container-site flex flex-col gap-10 py-28 md:py-32">
     <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
       <div className="flex flex-col gap-3.5">
-        <p className="section-label">Insights</p>
+        <p className="eyebrow">Insights</p>
         <h2 id="insights-heading" className="section-title">
-          Notes from the work
+          Notes <span className="accent-serif">from the work.</span>
         </h2>
       </div>
       <Link to="/journal" className="inline-flex items-center gap-2 py-2.5 font-medium transition-colors hover:text-primary">

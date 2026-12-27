@@ -88,13 +88,21 @@ export const ContactSection = () => {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-[#0A0B0D] text-white">
-      <div className="container-site flex flex-wrap items-start gap-x-16 gap-y-12 py-28 md:py-32">
+    <section id="contact" aria-labelledby="contact-heading" className="relative overflow-hidden border-t border-white/10 bg-background text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(60% 70% at 85% 30%, rgb(74 99 255 / 0.2) 0%, rgb(74 99 255 / 0) 70%), radial-gradient(40% 50% at 0% 100%, rgb(154 125 255 / 0.12) 0%, rgb(154 125 255 / 0) 70%)",
+        }}
+      />
+      <div className="container-site relative flex flex-wrap items-start gap-x-16 gap-y-12 py-28 md:py-36">
         <Reveal className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
-          <h2 id="contact-heading" className="text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.042em]">
-            Have a product to build?
+          <h2 id="contact-heading" className="text-[clamp(3rem,6.4vw,6rem)] font-medium leading-[0.96] tracking-[-0.045em]">
+            Have a product <span className="accent-serif">to build?</span>
           </h2>
-          <p className="max-w-[46ch] text-lg text-[#B4B8C0] md:text-[1.1875rem]">
+          <p className="max-w-[46ch] text-lg text-muted-foreground md:text-[1.1875rem]">
             Tell us what you are working on. You will talk to the engineer who would lead it, and we can typically start
             within two weeks of signing.
           </p>
@@ -199,7 +207,7 @@ export const ContactSection = () => {
                 />
                 <Button
                   type="submit"
-                  className="h-12 rounded-lg bg-foreground font-medium text-background hover:bg-foreground/90 md:col-span-2"
+                  className="btn-primary h-auto rounded-full px-7 text-base hover:bg-transparent md:col-span-2"
                   disabled={pending}
                   data-testid="contact-submit"
                 >

@@ -72,9 +72,9 @@ export const Technology = () => (
   <section aria-labelledby="tech-heading" className="overflow-hidden bg-muted">
     <div className="container-site flex flex-wrap gap-x-12 gap-y-10 pt-28">
       <div className="flex flex-[1_1_300px] flex-col gap-3.5">
-        <p className="section-label">Technology</p>
+        <p className="eyebrow">Technology</p>
         <h2 id="tech-heading" className="text-[clamp(1.875rem,2.8vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em]">
-          The stack we run in production
+          The stack we run <span className="accent-serif">in production.</span>
         </h2>
       </div>
       <Reveal className="grid min-w-0 flex-[3_1_720px] grid-cols-2 gap-8 md:grid-cols-4">

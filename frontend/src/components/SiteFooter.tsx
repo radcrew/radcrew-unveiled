@@ -123,7 +123,7 @@ export const SiteFooter = () => {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-[#0A0B0D] text-white">
+    <footer className="border-t border-white/10 bg-background text-white">
       <div className="container-site flex flex-wrap gap-12 pb-10 pt-[72px]">
         <div className="flex min-w-0 flex-[1.4_1_320px] flex-col gap-5">
           <Link to="/" className="flex items-center gap-2.5 self-start text-[1.3rem] font-semibold tracking-[-0.03em]">
@@ -147,13 +147,13 @@ export const SiteFooter = () => {
                           type="email"
                           placeholder="you@company.com"
                           {...field}
-                          className="h-11 flex-1 rounded-lg border-white/15 bg-white/[0.06] text-white placeholder:text-white/40 focus-visible:ring-primary-on-dark focus-visible:ring-offset-0"
+                          className="h-11 flex-1 rounded-full border-white/15 px-4 bg-white/[0.06] text-white placeholder:text-white/40 focus-visible:ring-primary-on-dark focus-visible:ring-offset-0"
                           data-testid="newsletter-email"
                         />
                       </FormControl>
                       <Button
                         type="submit"
-                        className="h-11 rounded-lg bg-foreground px-4 font-medium text-background hover:bg-foreground/90"
+                        className="h-11 rounded-full bg-foreground px-5 font-semibold text-background hover:bg-foreground/90"
                         disabled={pending}
                         data-testid="newsletter-submit"
                       >

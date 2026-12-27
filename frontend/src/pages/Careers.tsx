@@ -55,7 +55,7 @@ export const Careers = () => {
           className="flex flex-wrap items-end gap-x-[72px] gap-y-8"
         >
           <motion.div variants={fadeIn} className="flex min-w-0 flex-[1.3_1_560px] flex-col gap-5">
-            <p className="section-label">Careers at RadCrew</p>
+            <p className="eyebrow">Careers at RadCrew</p>
             <h1
               id="careers-title"
               className="text-[clamp(2.875rem,5.4vw,4.875rem)] font-medium leading-none tracking-[-0.042em]"
@@ -72,14 +72,14 @@ export const Careers = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("roles")}
-                className="inline-flex min-h-[52px] items-center rounded-lg bg-foreground px-6 font-medium text-background transition-colors hover:bg-foreground/90"
+                className="btn-primary"
               >
                 See open roles
               </button>
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("hiring")}
-                className="inline-flex min-h-[52px] items-center rounded-lg border border-white/20 px-6 font-medium transition-colors hover:bg-white/5"
+                className="btn-ghost"
               >
                 How we hire
               </button>
@@ -114,7 +114,7 @@ export const Careers = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("roles")}
-                className="inline-flex min-h-11 items-center rounded-lg bg-foreground px-4 text-[0.9375rem] font-medium text-background"
+                className="inline-flex min-h-11 items-center rounded-full bg-foreground px-5 text-[0.9375rem] font-semibold text-background"
               >
                 See open roles
               </button>
@@ -139,7 +139,7 @@ export const Careers = () => {
 
       <section aria-labelledby="why-title" className="container-site flex flex-wrap gap-x-[72px] gap-y-10 py-28 md:py-32">
         <div className="flex flex-[1_1_340px] flex-col gap-3.5">
-          <p className="section-label">Why RadCrew</p>
+          <p className="eyebrow">Why RadCrew</p>
           <h2 id="why-title" className="section-title">
             Why engineers join us
           </h2>
@@ -157,7 +157,7 @@ export const Careers = () => {
       <section aria-labelledby="life-title" className="container-site flex flex-col gap-10 pb-28 md:pb-32">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
           <div className="flex flex-col gap-3.5">
-            <p className="section-label">Life at RadCrew</p>
+            <p className="eyebrow">Life at RadCrew</p>
             <h2 id="life-title" className="section-title">
               How we work together
             </h2>
@@ -183,7 +183,7 @@ export const Careers = () => {
         <div className="container-site flex flex-col gap-8 py-28 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
             <div className="flex flex-col gap-3.5">
-              <p className="section-label">Open roles</p>
+              <p className="eyebrow">Open roles</p>
               <h2 id="roles-title" className="section-title">
                 {placeholderRoles.length} open positions
               </h2>
@@ -204,7 +204,7 @@ export const Careers = () => {
       <section id="hiring" aria-labelledby="hiring-title" className="container-site flex flex-col gap-12 py-28 md:py-32">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
           <div className="flex flex-col gap-3.5">
-            <p className="section-label">Hiring process</p>
+            <p className="eyebrow">Hiring process</p>
             <h2 id="hiring-title" className="section-title">
               How we hire
             </h2>
@@ -234,7 +234,7 @@ export const Careers = () => {
         />
         <div className="container-site relative flex flex-wrap gap-x-[72px] gap-y-12 py-28 md:py-32">
           <div className="flex flex-[1_1_340px] flex-col gap-3.5">
-            <p className="section-label text-white/60">Benefits</p>
+            <p className="eyebrow">Benefits</p>
             <h2 id="benefits-title" className="section-title">
               What we offer
             </h2>
@@ -243,26 +243,26 @@ export const Careers = () => {
             {placeholderBenefits.map((benefit) => (
               <div key={benefit.title} className="glass flex flex-col gap-1.5 rounded-[14px] p-6 transition-transform duration-500 hover:-translate-y-1">
                 <span className="text-[1.1875rem] font-medium">{benefit.title}</span>
-                <span className="text-[0.9375rem] text-[#B4B8C0]">{benefit.detail}</span>
+                <span className="text-[0.9375rem] text-muted-foreground">{benefit.detail}</span>
               </div>
             ))}
           </Reveal>
         </div>
       </section>
 
-      <section id="open-application" aria-labelledby="open-title" className="bg-[#0A0B0D] text-white">
+      <section id="open-application" aria-labelledby="open-title" className="bg-background text-white">
         <div className="container-site flex flex-wrap items-end justify-between gap-x-12 gap-y-8 py-28">
           <div className="flex max-w-[720px] flex-col gap-4">
             <h2 id="open-title" className="text-[clamp(2.5rem,4.6vw,4.125rem)] font-medium leading-[1.02] tracking-[-0.04em]">
               Don&apos;t see the right role?
             </h2>
-            <p className="max-w-[50ch] text-lg text-[#B4B8C0]">
+            <p className="max-w-[50ch] text-lg text-muted-foreground">
               We always want to hear from senior engineers. Tell us what you build and what you want to work on next.
             </p>
           </div>
           <a
             href="mailto:code@radcrew.org?subject=Open%20application"
-            className="inline-flex min-h-14 items-center gap-2.5 rounded-lg bg-foreground px-7 font-medium text-background transition-colors hover:bg-foreground/90"
+            className="btn-primary"
           >
             Send an open application
             <ArrowRight aria-hidden="true" className="h-4 w-4" />

@@ -1,5 +1,4 @@
 import { Reveal } from "@components/motion/Reveal";
-import dataCenter from "@/assets/site/data-center.webp";
 
 const engagementModels = [
   {
@@ -27,50 +26,52 @@ const phases = [
 ] as const;
 
 export const HowWeWork = () => (
-  <section aria-labelledby="how-heading" className="relative overflow-hidden bg-graphite text-white">
-    <img src={dataCenter} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60" />
+  <section aria-labelledby="how-heading" className="relative overflow-hidden border-t border-white/10 text-white">
     <div
       aria-hidden="true"
-      className="absolute inset-0"
+      className="pointer-events-none absolute inset-0"
       style={{
         background:
-          "linear-gradient(180deg, rgb(17 19 23 / 0.55) 0%, rgb(17 19 23 / 0.78) 55%, rgb(17 19 23 / 0.95) 100%)",
+          "radial-gradient(50% 60% at 15% 0%, rgb(74 99 255 / 0.16) 0%, rgb(74 99 255 / 0) 70%)",
       }}
     />
-    <div className="container-site relative flex flex-col gap-16 py-28 md:gap-[72px] md:py-32">
-      <div className="flex flex-wrap gap-x-12 gap-y-6">
-        <div className="flex flex-[1_1_420px] flex-col gap-3.5">
-          <p className="section-label text-white/60">How we work</p>
+    <div className="container-site relative flex flex-col gap-16 py-28 md:gap-20 md:py-36">
+      <div className="flex flex-wrap items-end gap-x-12 gap-y-6">
+        <div className="flex flex-[1.4_1_480px] flex-col gap-5">
+          <p className="eyebrow">How we work</p>
           <h2 id="how-heading" className="section-title">
-            Three ways to work with us
+            Three ways to <span className="accent-serif">work with us.</span>
           </h2>
         </div>
-        <p className="flex-[1_1_420px] self-end text-[#B4B8C0]">
+        <p className="flex-[1_1_360px] text-lg leading-relaxed text-muted-foreground">
           We recommend fixed price or time and materials based on how certain the scope is. You can stop at any sprint
           boundary, and everything we build is yours.
         </p>
       </div>
 
-      <Reveal className="grid gap-4 md:grid-cols-3">
-        {engagementModels.map((model) => (
+      <Reveal className="grid border-y border-white/10 md:grid-cols-3">
+        {engagementModels.map((model, index) => (
           <div
             key={model.title}
-            className="glass spotlight flex flex-col gap-3.5 rounded-2xl p-8 transition-transform duration-500 hover:-translate-y-1 md:p-9"
+            className="spotlight flex flex-col gap-4 py-10 md:px-10 md:first:pl-0 md:last:pr-0 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-white/10 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-t-0"
           >
-            <h3 className="text-2xl font-medium tracking-[-0.02em]">{model.title}</h3>
-            <p className="text-[#B4B8C0]">{model.description}</p>
-            <p className="text-sm text-white/60">{model.detail}</p>
+            <span className="font-mono text-[13px] text-primary-on-dark">{String(index + 1).padStart(2, "0")}</span>
+            <h3 className="text-[1.875rem] font-medium leading-tight tracking-[-0.03em]">{model.title}</h3>
+            <p className="text-[1.0625rem] leading-relaxed text-white/75">{model.description}</p>
+            <p className="mt-auto pt-2 text-sm text-muted-foreground">{model.detail}</p>
           </div>
         ))}
       </Reveal>
 
       <Reveal>
-        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {phases.map((phase, index) => (
-            <li key={phase.title} className="flex flex-col gap-2.5 border-t border-white/20 pt-5">
-              <span className="font-mono text-[13px] text-primary-on-dark">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="text-xl font-medium">{phase.title}</h3>
-              <p className="text-[0.9375rem] text-[#B4B8C0]">{phase.description}</p>
+            <li key={phase.title} className="relative flex flex-col gap-3 pt-7">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/15" />
+              <span aria-hidden="true" className="absolute left-0 top-[-4px] h-2 w-2 rounded-full bg-primary-on-dark shadow-[0_0_12px_rgb(157_178_255/0.9)]" />
+              <span className="text-sm font-medium text-white/60">Step {index + 1}</span>
+              <h3 className="text-2xl font-medium tracking-[-0.02em]">{phase.title}</h3>
+              <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">{phase.description}</p>
             </li>
           ))}
         </ol>

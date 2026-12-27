@@ -40,7 +40,7 @@ export const JobOpening = () => {
 
   return (
     <main>
-      <section aria-labelledby="role-title" className="relative overflow-hidden bg-[#0A0B0D] text-white">
+      <section aria-labelledby="role-title" className="relative overflow-hidden bg-background text-white">
         <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <div
           aria-hidden="true"
@@ -84,14 +84,14 @@ export const JobOpening = () => {
               <button
                 type="button"
                 onClick={() => scrollSectionIntoView("apply")}
-                className="inline-flex min-h-[52px] items-center rounded-lg bg-foreground px-6 font-medium text-background transition-colors hover:bg-foreground/90"
+                className="btn-primary"
               >
                 Apply for this role
               </button>
               <button
                 type="button"
                 onClick={shareRole}
-                className="inline-flex min-h-[52px] items-center gap-2 rounded-lg border border-white/30 bg-white/[0.08] px-5 font-medium transition-colors hover:bg-white/15"
+                className="btn-ghost"
               >
                 <Share2 aria-hidden="true" className="h-4 w-4" />
                 Share role
@@ -154,7 +154,7 @@ export const JobOpening = () => {
             <button
               type="button"
               onClick={() => scrollSectionIntoView("apply")}
-              className="inline-flex min-h-[52px] items-center justify-center rounded-lg bg-foreground font-medium text-background transition-colors hover:bg-foreground/90"
+              className="btn-primary"
             >
               Apply for this role
             </button>

@@ -7,9 +7,9 @@ export const CareersTeaser = () => (
   <section aria-labelledby="careers-heading" className="container-site pb-28 md:pb-32">
     <Reveal className="flex flex-wrap overflow-hidden rounded-2xl bg-muted">
       <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5 p-7 md:p-14">
-        <p className="section-label">Careers</p>
+        <p className="eyebrow">Careers</p>
         <h2 id="careers-heading" className="text-[clamp(2rem,3.2vw,2.875rem)] font-medium leading-[1.06] tracking-[-0.035em]">
-          Build real products with senior engineers
+          Build real products <span className="accent-serif">with senior engineers.</span>
         </h2>
         <p className="text-muted-foreground">
           We are hiring engineers who want ownership, interesting problems and colleagues they learn from.
@@ -26,7 +26,7 @@ export const CareersTeaser = () => (
         </ul>
         <Link
           to="/careers"
-          className="inline-flex min-h-12 items-center self-start rounded-lg bg-foreground px-5 font-medium text-background transition-colors hover:bg-foreground/90"
+          className="btn-primary self-start"
         >
           View all {placeholderRoles.length} open roles
         </Link>

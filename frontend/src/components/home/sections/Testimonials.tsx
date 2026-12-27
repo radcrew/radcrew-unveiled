@@ -67,9 +67,9 @@ const TestimonialCarousel = ({ testimonials }: { testimonials: Testimonial[] }) 
       <div className="container-site relative flex flex-col gap-12 py-28 md:py-32">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <div className="flex flex-col gap-3.5">
-            <p className="section-label">Clients</p>
+            <p className="eyebrow">Clients</p>
             <h2 id="testimonials-heading" className="section-title">
-              What clients say
+              What clients <span className="accent-serif">say.</span>
             </h2>
           </div>
           <div className="flex items-center gap-3">

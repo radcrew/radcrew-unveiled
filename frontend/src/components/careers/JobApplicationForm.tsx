@@ -179,7 +179,7 @@ export const JobApplicationForm = ({ roleTitle }: { roleTitle: string }) => {
           )}
         />
         <div className="md:col-span-2">
-          <Button type="submit" disabled={pending} className="h-12 rounded-lg bg-foreground px-7 font-medium text-background hover:bg-foreground/90">
+          <Button type="submit" disabled={pending} className="btn-primary h-auto rounded-full px-7 text-base hover:bg-transparent">
             {pending ? (
               <span className="inline-flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin" />
