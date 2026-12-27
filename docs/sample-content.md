@@ -9,6 +9,15 @@ this list, or a line here for an item that is no longer sample.
 
 ## Sample items
 
+### Home page copy (`content/company.ts`)
+
+Draft wording from the hero prototype. Replace with copy RadCrew has approved, then delete the
+notes.
+
+- **Hero copy**: "Software at rocket speed." and the lines around it.
+- **Crew and agents copy**: "Our crew sets the course. AI agents fly it.", the four steps, and
+  "Ship the first version fast. Keep it climbing."
+
 ### Projects (`content/projects.ts`)
 
 - **Meridian**: copy drafted from the fleet-ops-platform repository. Needs confirmed wording,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { benefits, openRoles } from "./careers";
+import { crewCopy, heroCopy } from "./company";
 import { journalPosts } from "./journal";
 import { PROJECT_KIND_LABELS, projects } from "./projects";
 import { clientTestimonials, proofStats, reviewProfile } from "./proof";
@@ -10,6 +11,8 @@ import tracker from "../../../docs/sample-content.md?raw";
 
 /** Every list that can hold sample items, each item named as the tracker names it. */
 const named: { list: string; name: string; item: Sample }[] = [
+  { list: "company", name: "Hero copy", item: heroCopy },
+  { list: "company", name: "Crew and agents copy", item: crewCopy },
   ...projects.map((item) => ({ list: "projects", name: item.title, item })),
   ...journalPosts.map((item) => ({ list: "journalPosts", name: item.title, item })),
   ...openRoles.map((item) => ({ list: "openRoles", name: item.title, item })),

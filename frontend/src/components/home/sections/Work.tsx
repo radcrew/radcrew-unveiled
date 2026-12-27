@@ -78,7 +78,7 @@ const ProjectPanel = ({ project, index }: { project: Project; index: number }) =
           </div>
         </Reveal>
         <Reveal from="left" delay={0.1} className="min-w-0">
-          <ScreenViewer project={project} />
+          <ScreenViewer project={project} frame="laptop" />
         </Reveal>
       </div>
     </article>
@@ -94,8 +94,9 @@ export const Work = () => (
     <div className="container-site flex flex-col gap-5 pb-16 pt-8">
       <p className="eyebrow">Selected work</p>
       <h2 id="work-heading" className="section-title">
-        Products we <span className="accent-serif">built and shipped.</span>
+        Launched by <span className="accent-serif">the crew.</span>
       </h2>
+      <p className="max-w-[52ch] text-lg text-muted-foreground">Our own products and client builds, each taken from first idea to live product.</p>
     </div>
     {shownProjects.map((project, index) => (
       <ProjectPanel key={project.slug} project={project} index={index} />

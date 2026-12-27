@@ -3,14 +3,12 @@ import { useScroll, useMotionValueEvent } from "framer-motion";
 import { SiteNav } from "@components/site-nav";
 import { SiteFooter } from "@components/SiteFooter";
 import { Hero } from "./sections/Hero";
-import { About } from "./sections/About";
+import { Crew } from "./sections/Crew";
 import { Services } from "./sections/Services";
 import { Work } from "./sections/Work";
 import { Testimonials } from "./sections/Testimonials";
 import { Lab } from "./sections/Lab";
 import { HowWeWork } from "./sections/HowWeWork";
-import { Company } from "./sections/Company";
-import { Technology } from "./sections/Technology";
 import { Insights } from "./sections/Insights";
 import { CareersTeaser } from "./sections/CareersTeaser";
 import { Faq } from "./sections/Faq";
@@ -38,13 +36,11 @@ export const Landing = () => {
       <SiteNav isHidden={isNavHidden} />
       <main>
         <Hero />
-        <About />
+        <Crew />
         <Services />
         <Work />
         <Testimonials />
         <HowWeWork />
-        <Company />
-        <Technology />
         <Lab />
         <Insights />
         <CareersTeaser />
