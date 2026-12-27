@@ -56,18 +56,18 @@ export const projects: Project[] = [
     category: "Real estate · AI product",
     headline: "An AI advisor for commercial property search",
     description:
-      "Client-facing discovery and advisory experience: property search, market context, and guided consultation flows with a polished, trustworthy UI.",
+      "Intake by form or chat, listing ingestion, fit-based ranking, saved searches and watchlists, and draft broker outreach that a person always sends.",
     images: [reImg1, reImg2, reImg3, reImg4, reImg5, reImg6, reImg7],
-    tags: ["React", "Next.js", "Product UI", "LLM", "Fastapi", "PostgreSQL", "Prisma", "MicroService", "Github-Actions"],
+    tags: ["Next.js", "FastAPI", "Supabase", "PostgreSQL", "AWS Cognito", "LLM", "MCP", "Vercel"],
   },
   {
     slug: "cryptopets",
     title: "CryptoPets",
     kind: "product",
     category: "Gaming · Web3",
-    headline: "A collectible pet game on Solana and Ethereum",
+    headline: "An NFT pet-battling game on Ethereum and Solana",
     description:
-      "Collectible pet experience on-chain: minting, trading, and profile flows with a bright, approachable UI built for mainstream Web3 onboarding.",
+      "Breed, train and battle NFT pets whose art is generated from their on-chain DNA, with every battle published as a signed receipt anyone can replay.",
     images: [
       cryptoPetsImg1,
       cryptoPetsImg2,
@@ -80,18 +80,18 @@ export const projects: Project[] = [
       cryptoPetsImg9,
       cryptoPetsImg10,
     ],
-    tags: ["React", "Web3", "NFTs", "GraphQL", "Helius", "Agentic-AI", "grpc", "React-Native", "SubGraph", "Ethereum", "Solana", "HuggingFace", "Zod", "GoLang", "Redis", "PostgreSQL"],
+    tags: ["React", "TypeScript", "Solidity", "Rust", "Anchor", "Go", "gRPC", "GraphQL", "PostgreSQL", "React Native", "Cloudflare Workers AI"],
   },
   {
     slug: "forgeng",
     title: "Forgeng",
     kind: "product",
-    category: "Developer tools · Platform",
-    headline: "A platform for training and shipping engineers",
+    category: "Education · Platform",
+    headline: "An apprenticeship platform that forges engineers",
     description:
-      "Internal platform for developer productivity: CI/CD orchestration, service templates, and observability tooling to accelerate delivery.",
+      "An apprenticeship-based program that turns beginners into job-ready developers through cohorts, mentorship and real projects.",
     images: [forImg1, forImg2, forImg3, forImg4, forImg5, forImg6, forImg7, forImg8],
-    tags: ["TypeScript", "Node.js", "Kubernetes", "CI/CD", "Observability", "NestJS", "Passport", "PostgreSQL", "Shadcn-UI", "tailwindcss", "vitest", "NextJS", "Prisma"],
+    tags: ["TypeScript", "Next.js", "React", "NestJS", "Prisma", "PostgreSQL", "Tailwind CSS", "Turborepo"],
   },
   {
     slug: "meridian",
@@ -100,9 +100,9 @@ export const projects: Project[] = [
     category: "Logistics · Cloud platform",
     headline: "Real-time fleet dispatch on serverless AWS",
     description:
-      "Dispatch and tracking for a logistics fleet: live vehicle positions, job assignment and status updates, running on AWS serverless services.",
+      "Telematics ingest from eight vendor formats, deterministic exception detection, a live dispatch board and an AI assistant that shows its working.",
     images: [],
-    tags: ["TypeScript", "AWS serverless", "Terraform", "Python"],
+    tags: ["TypeScript", "AWS Lambda", "Kinesis", "DynamoDB", "EventBridge", "AppSync", "Aurora PostGIS", "Cognito"],
     sample:
       "Copy drafted from the fleet-ops-platform repository. Needs confirmed wording, screenshots, and the client's permission to be named.",
   },

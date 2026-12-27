@@ -110,14 +110,16 @@ def get_static_site_documents() -> list[KnowledgeDocument]:
             # No literal "/work" path here: "work" is a common query token, and
             # the lexical fallback scored this document for unrelated questions.
             text=(
-                "What RadCrew has built before: the products they have already shipped for clients. "
-                "Featured projects, each shown with screenshots in the Selected Work section. "
-                "Real Estate Consultant: a discovery and advisory experience with property "
-                "search, market context, and guided consultation flows in a polished, trustworthy UI. "
-                "CryptoPets: a collectible pet experience on-chain with minting, trading, and profile flows, "
-                "built with a bright, approachable UI for mainstream Web3 onboarding. "
-                "Forgeng: an internal platform for developer productivity covering CI/CD orchestration, "
-                "service templates, and observability tooling to accelerate delivery."
+                "What RadCrew has built before: its own products and projects built for clients. "
+                "Featured projects, each with screenshots and a case study on the site. "
+                "Real Estate Consultant, a client project: AI-assisted commercial real estate search, "
+                "with intake by form or chat, listing ingestion, fit-based ranking, saved searches and "
+                "watchlists, and draft broker outreach that a person always sends. "
+                "CryptoPets, RadCrew's own product: an NFT pet-battling game on Ethereum and Solana where "
+                "players breed, train and battle pets whose art comes from their on-chain DNA, and every "
+                "battle is published as a signed receipt anyone can replay. "
+                "Forgeng, RadCrew's own product: an apprenticeship platform that turns beginners into "
+                "job-ready developers through cohorts, mentorship and real projects."
             ),
         ),
         KnowledgeDocument(

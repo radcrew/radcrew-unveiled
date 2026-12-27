@@ -37,6 +37,17 @@ projects on each page are taken from real project data and are not sample.
   screenshots, and the client's permission to be named. Not shown on the Work wall until it has
   screenshots.
 
+### Case studies (`content/case-studies.ts`)
+
+Written from each project's repository README, so the facts are real, but the wording is ours
+and needs RadCrew's review. No figure appears that the project has not measured; Meridian's
+fleet size is the design target stated in its README.
+
+- **Real Estate Consultant case study**
+- **CryptoPets case study**
+- **Forgeng case study**
+- **Meridian case study**
+
 ### Journal posts (`content/journal.ts`)
 
 Drafts written to show the layout. Replace with posts RadCrew publishes, or remove.
