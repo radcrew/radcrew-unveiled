@@ -1,6 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@components/ui/accordion";
 import { Reveal } from "@components/motion/Reveal";
-import { faqs } from "../static-data";
+import { faqs } from "@/content/faqs";
 
 export const Faq = () => (
   <section id="faq" aria-labelledby="faq-heading" className="border-t border-border">

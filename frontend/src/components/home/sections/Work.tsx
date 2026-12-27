@@ -5,7 +5,10 @@ import { Reveal } from "@components/motion/Reveal";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { EASE_OUT } from "@/lib/easing";
 import { cn } from "@/lib/utils";
-import { featuredProjects, type FeaturedProject } from "../static-data";
+import { PROJECT_KIND_LABELS, projects, type Project, type ProjectKind } from "@/content/projects";
+
+/** The wall shows projects with real screens; the rest wait for their case study pages. */
+const shownProjects = projects.filter((project) => project.images.length > 0);
 
 /** The light behind each project, one per project in order. */
 const panelGlows = ["74 99 255", "154 125 255", "79 190 220"];
@@ -15,9 +18,21 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-on-dark focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
+const kindStyles: Record<ProjectKind, string> = {
+  product: "border-primary-on-dark/40 bg-primary-on-dark/15 text-white",
+  client: "border-violet-300/40 bg-violet-300/10 text-violet-100",
+};
+
+/** Whether the project is our own product or built for a client. */
+const KindLabel = ({ kind }: { kind: ProjectKind }) => (
+  <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide", kindStyles[kind])}>
+    {PROJECT_KIND_LABELS[kind]}
+  </span>
+);
+
 /** A browser frame that steps through the project's real screenshots. */
-const ScreenViewer = ({ project }: { project: FeaturedProject }) => {
-  const shots = project.images ?? (project.image ? [project.image] : []);
+const ScreenViewer = ({ project }: { project: Project }) => {
+  const shots = project.images;
   const [shown, setShown] = useState(0);
   const reduced = useReducedMotion();
   if (shots.length === 0) return null;
@@ -74,8 +89,8 @@ const ScreenViewer = ({ project }: { project: FeaturedProject }) => {
   );
 };
 
-const ProjectPanel = ({ project, index }: { project: FeaturedProject; index: number }) => {
-  const total = featuredProjects.length;
+const ProjectPanel = ({ project, index }: { project: Project; index: number }) => {
+  const total = shownProjects.length;
   const glow = panelGlows[index % panelGlows.length];
   return (
     <article aria-labelledby={`work-${index}`} className="relative overflow-hidden border-t border-white/10">
@@ -97,6 +112,7 @@ const ProjectPanel = ({ project, index }: { project: FeaturedProject; index: num
               />
             </span>
             <span className="text-white/60 tabular-nums">{pad(total)}</span>
+            <KindLabel kind={project.kind} />
             <span className="text-white/70">{project.category}</span>
           </div>
           <h3
@@ -145,8 +161,8 @@ export const Work = () => (
         Products we <span className="accent-serif">built and shipped.</span>
       </h2>
     </div>
-    {featuredProjects.map((project, index) => (
-      <ProjectPanel key={project.title} project={project} index={index} />
+    {shownProjects.map((project, index) => (
+      <ProjectPanel key={project.slug} project={project} index={index} />
     ))}
   </section>
 );

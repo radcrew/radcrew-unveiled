@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "@components/motion/Reveal";
-import { placeholderJournal } from "@components/home/placeholder-content";
+import { SamplePill } from "@components/SamplePill";
+import { journalPosts } from "@/content/journal";
 import { formatPostDate } from "@/lib/format-date";
 import { NotFound } from "./NotFound";
 
@@ -12,7 +13,7 @@ import { NotFound } from "./NotFound";
  */
 export const JournalPost = () => {
   const { slug } = useParams<{ slug: string }>();
-  const post = placeholderJournal.find((p) => p.slug === slug);
+  const post = journalPosts.find((p) => p.slug === slug);
 
   if (!post) return <NotFound />;
 
@@ -37,6 +38,7 @@ export const JournalPost = () => {
               {formatPostDate(post.date)}
             </time>
             <span className="text-muted-foreground">{post.readingTime}</span>
+            <SamplePill note={post.sample} />
           </div>
           <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground md:text-6xl lg:text-7xl">
             {post.title}

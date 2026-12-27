@@ -23,23 +23,36 @@ import forImg5 from "@/assets/portfolio/forgeng/Screenshot_5.webp";
 import forImg6 from "@/assets/portfolio/forgeng/Screenshot_6.webp";
 import forImg7 from "@/assets/portfolio/forgeng/Screenshot_7.webp";
 import forImg8 from "@/assets/portfolio/forgeng/Screenshot_8.webp";
-import type { Testimonial } from "./placeholder-content";
+import type { Sample } from "./sample";
 
-export type FeaturedProject = {
+/** Our own products, or work built for a client. Shown as a label on every project. */
+export type ProjectKind = "product" | "client";
+
+export const PROJECT_KIND_LABELS: Record<ProjectKind, string> = {
+  product: "Our product",
+  client: "Client project",
+};
+
+export type Project = Sample & {
+  /** Used in the project's future case study URL, `/work/:slug`. */
+  slug: string;
   title: string;
+  kind: ProjectKind;
   /** Industry and kind of product, shown above the headline on the Work cards. */
   category: string;
   /** One-line outcome the Work card leads with; `title` is the product's name. */
   headline: string;
   description: string;
   tags: string[];
-  image?: string;
-  images?: string[];
+  /** Real screenshots, in the order they are shown. A project without any stays off the Work wall. */
+  images: string[];
 };
 
-export const featuredProjects: FeaturedProject[] = [
+export const projects: Project[] = [
   {
+    slug: "real-estate-consultant",
     title: "Real Estate Consultant",
+    kind: "client",
     category: "Real estate · AI product",
     headline: "An AI advisor for commercial property search",
     description:
@@ -48,7 +61,9 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ["React", "Next.js", "Product UI", "LLM", "Fastapi", "PostgreSQL", "Prisma", "MicroService", "Github-Actions"],
   },
   {
+    slug: "cryptopets",
     title: "CryptoPets",
+    kind: "product",
     category: "Gaming · Web3",
     headline: "A collectible pet game on Solana and Ethereum",
     description:
@@ -68,84 +83,27 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ["React", "Web3", "NFTs", "GraphQL", "Helius", "Agentic-AI", "grpc", "React-Native", "SubGraph", "Ethereum", "Solana", "HuggingFace", "Zod", "GoLang", "Redis", "PostgreSQL"],
   },
   {
+    slug: "forgeng",
     title: "Forgeng",
+    kind: "product",
     category: "Developer tools · Platform",
     headline: "A platform for training and shipping engineers",
     description:
       "Internal platform for developer productivity: CI/CD orchestration, service templates, and observability tooling to accelerate delivery.",
     images: [forImg1, forImg2, forImg3, forImg4, forImg5, forImg6, forImg7, forImg8],
     tags: ["TypeScript", "Node.js", "Kubernetes", "CI/CD", "Observability", "NestJS", "Passport", "PostgreSQL", "Shadcn-UI", "tailwindcss", "vitest", "NextJS", "Prisma"],
-  }
-];
-
-export const faqs = [
-  {
-    question: "What size projects do you take on?",
-    answer:
-      "We partner with startups and scale-ups on projects from 3-month MVPs to multi-year embedded engagements. Quality over quantity.",
   },
   {
-    question: "Do you work on fixed-price or time-and-materials contracts?",
-    answer: "Both. We'll recommend the right model based on your project's scope and certainty.",
-  },
-  {
-    question: "How quickly can you start?",
-    answer: "Typically within 2 weeks of signing. We keep capacity deliberately limited to ensure exceptional execution.",
-  },
-  {
-    question: "Do you offer post-launch support?",
-    answer:
-      "Yes. Our Partner phase is an ongoing embedded relationship, not just a maintenance contract. We stay and scale with you.",
-  },
-  {
-    question: "What makes radcrew different?",
-    answer: "Senior talent only. No handoffs to juniors. The people you meet are the people who build. Meticulous execution.",
-  },
-  {
-    question: "Who actually writes the code?",
-    answer:
-      "The engineers you meet in the first call. We do not staff a pitch with seniors and deliver with juniors, and we do not subcontract work out.",
-  },
-  {
-    question: "Can you work inside our existing codebase and process?",
-    answer:
-      "Yes. Most engagements start in a repo someone else wrote. We join your standups, your review process, and your branching model rather than asking you to adopt ours.",
-  },
-  {
-    question: "What happens if we need to pause or stop?",
-    answer:
-      "You can stop at a sprint boundary. There is no lock-in clause, and everything we have built plus the documentation for it is yours on the way out.",
+    slug: "meridian",
+    title: "Meridian",
+    kind: "client",
+    category: "Logistics · Cloud platform",
+    headline: "Real-time fleet dispatch on serverless AWS",
+    description:
+      "Dispatch and tracking for a logistics fleet: live vehicle positions, job assignment and status updates, running on AWS serverless services.",
+    images: [],
+    tags: ["TypeScript", "AWS serverless", "Terraform", "Python"],
+    sample:
+      "Copy drafted from the fleet-ops-platform repository. Needs confirmed wording, screenshots, and the client's permission to be named.",
   },
 ];
-
-/** A public review profile, such as Clutch, G2 or GoodFirms. */
-export type ReviewProfile = {
-  platform: string;
-  /** Average rating out of 5, exactly as the platform shows it. */
-  rating: number;
-  reviewCount: number;
-  url: string;
-};
-
-/**
- * The review badge under the hero buttons. It only renders when this is set,
- * and it must be copied from a real profile: an invented rating is worse than
- * no badge at all.
- */
-export const reviewProfile: ReviewProfile | null = null;
-
-export type ProofStat = { value: string; label: string };
-
-/**
- * Track record under the hero headline. Only numbers the team can back up on a
- * call belong here, for example "60+" products shipped or "15+" years per lead
- * engineer. The band is hidden while this is empty.
- */
-export const proofStats: ProofStat[] = [];
-
-/**
- * Real, permitted client quotes. The testimonials section is hidden while this
- * is empty. Never fill it from `placeholderTestimonials`: those people and
- * companies do not exist.
- */
-export const clientTestimonials: Testimonial[] = [];

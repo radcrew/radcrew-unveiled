@@ -1,13 +1,13 @@
 """Static marketing copy used for RAG.
 
-Mirrors the content rendered on the public site (frontend/src/components/home),
-chiefly ``home/static-data.ts`` and the section components (Hero, Clients,
+Mirrors the content rendered on the public site, chiefly the typed modules in
+``frontend/src/content/`` and the section components (Hero, Clients,
 Stats, ProofBand, Capabilities, Spotlight, Process, Portfolio, TechStack, Team,
 Testimonial, Journal, Faq, Contact). Keep this in sync when the site copy
 changes.
 
-Documents whose ids are listed in ``PLACEHOLDER_DOCUMENT_IDS`` mirror
-``home/placeholder-content.ts``, where every client, quote, metric and post is
+Documents whose ids are listed in ``PLACEHOLDER_DOCUMENT_IDS`` mirror the
+sample items in ``frontend/src/content/``, where every client, quote, metric and post is
 invented. They are indexed so the bot does not contradict the page it is
 embedded in, but they make the bot assert those inventions in conversation.
 Replace both files together.

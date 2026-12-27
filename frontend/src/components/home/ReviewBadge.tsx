@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import { reviewProfile } from "./static-data";
+import { reviewProfile } from "@/content/proof";
 
 /**
  * The public review rating under the hero buttons, linking to the profile it
@@ -10,7 +10,7 @@ export const ReviewBadge = () => {
   if (!reviewProfile) {
     return import.meta.env.DEV ? (
       <p className="m-0 self-start rounded-lg border border-dashed border-white/25 px-3.5 py-2 text-sm text-white/60">
-        Review badge: add a real profile as <code className="font-mono text-[13px]">reviewProfile</code> in static-data.ts
+        Review badge: add a real profile as <code className="font-mono text-[13px]">reviewProfile</code> in content/proof.ts
       </p>
     ) : null;
   }

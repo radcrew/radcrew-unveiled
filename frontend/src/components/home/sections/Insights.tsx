@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@components/motion/Reveal";
-import { placeholderJournal } from "../placeholder-content";
+import { SamplePill } from "@components/SamplePill";
+import { journalPosts } from "@/content/journal";
 
 export const Insights = () => (
   <section id="insights" aria-labelledby="insights-heading" className="container-site flex flex-col gap-10 py-28 md:py-32">
@@ -19,7 +20,7 @@ export const Insights = () => (
     </div>
 
     <Reveal className="grid gap-8 md:grid-cols-3">
-      {placeholderJournal.map((post) => (
+      {journalPosts.map((post) => (
         <article key={post.slug} className="group relative flex flex-col gap-4">
           <div className="overflow-hidden rounded-xl bg-graphite">
             <img
@@ -29,8 +30,9 @@ export const Insights = () => (
               className="block aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="flex items-center gap-3 text-sm text-muted-foreground">
             {post.tag} · {post.readingTime} read
+            <SamplePill note={post.sample} />
           </p>
           <h3 className="text-[1.375rem] font-medium leading-[1.3] tracking-[-0.02em]">
             <Link

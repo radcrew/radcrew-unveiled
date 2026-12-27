@@ -25,9 +25,9 @@ These are embedded in the browser bundle at build time. Do not put secrets you m
 - `VITE_CHATBOT_API_BASE_URL`: base URL for the chat API (default `http://localhost:8787`)
 - `VITE_WEB3FORMS_ACCESS_KEY`: [Web3Forms](https://web3forms.com) key for the contact, newsletter and job application forms
 
-The Contentful integration was removed along with the team section. Copy shared between sections
-lives in `src/components/home/static-data.ts` and `src/components/home/placeholder-content.ts`;
-copy used by a single section is declared in that section's own file.
+The Contentful integration was removed along with the team section. Site copy lives in typed
+modules under `src/content/`. Anything not real yet carries a `sample` note, shows the Sample pill,
+and is listed in `../docs/sample-content.md`.
 
 ## Development
 

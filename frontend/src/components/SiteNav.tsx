@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { BrandMark } from "@components/BrandMark";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@components/ui/sheet";
-import { placeholderRoles } from "@components/home/placeholder-content";
+import { openRoles } from "@/content/careers";
 import { announceOverlayOpened, useCloseOnOtherOverlayOpen } from "@/lib/overlay-events";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { cn } from "@/lib/utils";
@@ -88,7 +88,7 @@ export const SiteNav = ({ isHidden = false, activeSection = "" }: SiteNavProps) 
         {link.label}
         {link.to === "/careers" && (
           <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white/15 px-1.5 text-xs font-medium">
-            {placeholderRoles.length}
+            {openRoles.length}
           </span>
         )}
       </>

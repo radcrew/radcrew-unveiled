@@ -29,7 +29,7 @@ def test_static_documents_match_expected_ids_and_titles():
 
 def test_static_documents_cover_site_content():
     text = " ".join(d.text for d in get_static_site_documents()).lower()
-    # Content that previously lived only on the frontend (static-data.ts).
+    # Content that previously lived only on the frontend (content/projects.ts).
     assert "cryptopets" in text  # portfolio
     assert "forgeng" in text  # portfolio
     assert "2 weeks" in text  # FAQ: how quickly can you start

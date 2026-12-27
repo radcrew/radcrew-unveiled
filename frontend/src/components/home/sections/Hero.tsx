@@ -7,7 +7,8 @@ import { stackLayers, type StackLayerKey } from "@components/stack-scene/stack-l
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
 import { cn } from "@/lib/utils";
 import { ReviewBadge } from "../ReviewBadge";
-import { proofStats } from "../static-data";
+import { heroCopy } from "@/content/company";
+import { proofStats } from "@/content/proof";
 import { fadeIn, staggerContainer } from "../motion";
 import { EASE_OUT } from "@/lib/easing";
 
@@ -53,17 +54,16 @@ export const Hero = () => {
         <motion.div variants={staggerContainer} initial={initial} animate="visible" className="relative z-10 flex flex-col gap-7">
           <motion.p variants={fadeIn} className="flex items-center gap-2.5 text-[0.9375rem] font-medium text-white/85">
             <BadgeCheck aria-hidden="true" className="h-5 w-5 text-primary-on-dark" />
-            Lead and staff engineers on every project
+            {heroCopy.eyebrow}
           </motion.p>
           <motion.h1
             variants={fadeIn}
             className="text-[clamp(3rem,6.3vw,6rem)] font-medium leading-[0.96] tracking-[-0.045em]"
           >
-            Veteran engineers who build, fix and <span className="accent-serif">scale your software.</span>
+            {heroCopy.headline.lead} <span className="accent-serif">{heroCopy.headline.accent}</span>
           </motion.h1>
           <motion.p variants={fadeIn} className="max-w-[46ch] text-lg leading-relaxed text-white/80 md:text-xl">
-            AI products and agentic systems, web and mobile apps, and blockchain. We ship new products, rescue the ones
-            that stalled and mentor the team that owns them.
+            {heroCopy.lede}
           </motion.p>
           <motion.div variants={fadeIn} className="flex flex-wrap gap-3 pt-1">
             <button

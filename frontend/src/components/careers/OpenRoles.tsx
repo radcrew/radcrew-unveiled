@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Search } from "lucide-react";
-import { ROLE_TEAMS, ROLE_TYPES, type JobRole } from "@components/home/placeholder-content";
+import { ROLE_TEAMS, ROLE_TYPES, type JobRole } from "@/content/careers";
+import { SamplePill } from "@components/SamplePill";
 import { EMPTY_ROLE_FILTERS, filterRoles, type RoleFilters } from "./filter-roles";
 
 const controlClassName =
@@ -89,9 +90,12 @@ export const OpenRoles = ({ roles }: { roles: JobRole[] }) => {
               {visible.map((role) => (
                 <tr key={role.slug} className="group border-t border-border transition-colors hover:bg-white/[0.03]">
                   <th scope="row" className="px-6 py-5 text-[1.1875rem] font-medium tracking-[-0.01em]">
-                    <Link to={`/careers/${role.slug}`} className="transition-colors hover:text-primary">
-                      {role.title}
-                    </Link>
+                    <span className="flex flex-wrap items-center gap-3">
+                      <Link to={`/careers/${role.slug}`} className="transition-colors hover:text-primary">
+                        {role.title}
+                      </Link>
+                      <SamplePill note={role.sample} />
+                    </span>
                   </th>
                   <td className="px-6 py-5 text-muted-foreground">{role.team}</td>
                   <td className="px-6 py-5 text-muted-foreground">{role.location}</td>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { Send, Sparkles } from "lucide-react";
 import { requestChat } from "@/lib/overlay-events";
-import { faqs } from "./static-data";
+import { faqs } from "@/content/faqs";
 
 const findFaq = (question: string) => faqs.find((faq) => faq.question === question) ?? faqs[0];
 

@@ -1,4 +1,4 @@
-import type { JobRole, RoleTeam, RoleType } from "@components/home/placeholder-content";
+import type { JobRole, RoleTeam, RoleType } from "@/content/careers";
 
 export type RoleFilters = {
   query: string;

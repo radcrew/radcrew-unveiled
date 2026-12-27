@@ -2,7 +2,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@components/motion/Reveal";
 import { OpenRoles } from "@components/careers/OpenRoles";
-import { placeholderBenefits, placeholderRoles } from "@components/home/placeholder-content";
+import { SamplePill } from "@components/SamplePill";
+import { benefits, openRoles } from "@/content/careers";
 import { fadeIn, staggerContainer } from "@components/home/motion";
 import { Globe } from "@components/globe/Globe";
 import { FocusWeekScene, PairingScene, ReviewScene } from "@components/scenes/ProductScenes";
@@ -12,7 +13,7 @@ const facts = [
   { title: "Fully remote", detail: "Work from where you do your best work." },
   { title: "Senior peers only", detail: "Everyone here has shipped to production." },
   { title: "Product work", detail: "Real products for real clients, not ticket queues." },
-  { title: `${placeholderRoles.length} open roles`, detail: "Across Web3, AI, product and infrastructure." },
+  { title: `${openRoles.length} open roles`, detail: "Across Web3, AI, product and infrastructure." },
 ];
 
 const reasons = [
@@ -108,7 +109,7 @@ export const Careers = () => {
               <span className="flex flex-col gap-0.5">
                 <span className="text-sm text-white/80">Hiring now</span>
                 <span className="text-[1.375rem] font-medium tracking-[-0.02em]">
-                  {placeholderRoles.length} open roles, all remote
+                  {openRoles.length} open roles, all remote
                 </span>
               </span>
               <button
@@ -185,12 +186,12 @@ export const Careers = () => {
             <div className="flex flex-col gap-3.5">
               <p className="eyebrow">Open roles</p>
               <h2 id="roles-title" className="section-title">
-                {placeholderRoles.length} open positions
+                {openRoles.length} open positions
               </h2>
             </div>
             <p className="text-[0.9375rem] text-muted-foreground">All roles are remote.</p>
           </div>
-          <OpenRoles roles={placeholderRoles} />
+          <OpenRoles roles={openRoles} />
           <p className="text-muted-foreground">
             Don&apos;t see the right role?{" "}
             <a href="#open-application" className="font-medium text-foreground underline underline-offset-4">
@@ -240,9 +241,12 @@ export const Careers = () => {
             </h2>
           </div>
           <Reveal className="grid min-w-0 flex-[2_1_640px] gap-4 sm:grid-cols-2">
-            {placeholderBenefits.map((benefit) => (
+            {benefits.map((benefit) => (
               <div key={benefit.title} className="glass flex flex-col gap-1.5 rounded-[14px] p-6 transition-transform duration-500 hover:-translate-y-1">
-                <span className="text-[1.1875rem] font-medium">{benefit.title}</span>
+                <span className="flex items-center justify-between gap-3 text-[1.1875rem] font-medium">
+                  {benefit.title}
+                  <SamplePill note={benefit.sample} />
+                </span>
                 <span className="text-[0.9375rem] text-muted-foreground">{benefit.detail}</span>
               </div>
             ))}

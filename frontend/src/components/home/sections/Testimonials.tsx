@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
-import { clientTestimonials } from "../static-data";
-import type { Testimonial } from "../placeholder-content";
+import { clientTestimonials } from "@/content/proof";
+import type { Testimonial } from "@/content/testimonials";
 import { EASE_OUT } from "@/lib/easing";
 
 const ROTATE_MS = 8000;

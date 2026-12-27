@@ -1,0 +1,73 @@
+# Sample content
+
+Everything on the site that is not real yet. Each item here carries a `sample` note in
+`frontend/src/content/` and shows the Sample pill wherever it appears. Replace an item by
+deleting its note and its line below, in the same commit.
+
+`frontend/src/content/content.test.ts` fails when the two disagree: a sample item missing from
+this list, or a line here for an item that is no longer sample.
+
+## Sample items
+
+### Projects (`content/projects.ts`)
+
+- **Meridian**: copy drafted from the fleet-ops-platform repository. Needs confirmed wording,
+  screenshots, and the client's permission to be named. Not shown on the Work wall until it has
+  screenshots.
+
+### Journal posts (`content/journal.ts`)
+
+Drafts written to show the layout. Replace with posts RadCrew publishes, or remove.
+
+- **Retrieval is not a vector database problem**
+- **What a contract audit actually catches**
+- **The cost of a cold start**
+
+### Open roles (`content/careers.ts`)
+
+Sample roles, pay and requirements. Replace with real openings, or show "no open roles".
+
+- **Senior Smart Contract Engineer (Solidity)**
+- **Solana Engineer (Rust)**
+- **AI Engineer, LLM Systems**
+- **Senior Full-Stack Engineer (TypeScript)**
+- **Platform Engineer (Kubernetes)**
+
+### Benefits (`content/careers.ts`)
+
+Not commitments RadCrew has made. Replace with the real list.
+
+- **Remote work, flexible hours**
+- **Hardware budget**
+- **Learning budget**
+- **Paid time off**
+- **Conference travel**
+- **Long-term engagements**
+
+### Testimonials (`content/testimonials.ts`)
+
+Invented quotes from companies that do not exist, with stock photos. Never rendered: the
+Testimonials section shows only `clientTestimonials` in `content/proof.ts`. Delete them, their
+photos in `assets/testimonials/`, and the chatbot's `testimonial` document in
+`backend/app/chatbot/knowledge/site_content.py` once real quotes arrive.
+
+- **Dana Whitfield**
+- **Amos Reyes**
+- **Priya Raman**
+- **Tomas Lindqvist**
+- **Grace Okonjo**
+- **Ben Kovak**
+
+## Real only, never sample
+
+These stay empty rather than hold invented content: `reviewProfile`, `proofStats` and
+`clientTestimonials` in `content/proof.ts`. The test rejects a sample note on any of them.
+
+## Waiting on RadCrew
+
+Inputs that are not content items yet:
+
+- The logo as SVG (only a 100 px PNG exists).
+- The booking link for "Book a free call" (Cal.com or Calendly).
+- Links for the Healthcare, Data Management and Cybersecurity projects.
+- Which engineers besides the core crew may be listed, and with what details.

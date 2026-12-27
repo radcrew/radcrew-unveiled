@@ -1,14 +1,6 @@
 import { Reveal } from "@components/motion/Reveal";
+import { industries } from "@/content/industries";
 import { EmbeddedTeamDiagram } from "../EmbeddedTeamDiagram";
-
-const industries = [
-  "Fintech and DeFi",
-  "Real estate",
-  "Gaming and consumer Web3",
-  "Developer tools",
-  "Data and AI products",
-  "Education",
-] as const;
 
 export const Company = () => (
   <section

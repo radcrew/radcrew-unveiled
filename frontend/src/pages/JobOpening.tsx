@@ -2,7 +2,8 @@ import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Share2 } from "lucide-react";
 import { JobApplicationForm } from "@components/careers/JobApplicationForm";
-import { placeholderRoles } from "@components/home/placeholder-content";
+import { SamplePill } from "@components/SamplePill";
+import { openRoles } from "@/content/careers";
 import { fadeIn } from "@components/home/motion";
 import { useToast } from "@/hooks/use-toast";
 import { scrollSectionIntoView } from "@/lib/scroll-to-section";
@@ -23,11 +24,11 @@ export const JobOpening = () => {
   const { slug } = useParams<{ slug: string }>();
   const reduced = useReducedMotion();
   const { toast } = useToast();
-  const role = placeholderRoles.find((candidate) => candidate.slug === slug);
+  const role = openRoles.find((candidate) => candidate.slug === slug);
 
   if (!role) return <NotFound />;
 
-  const otherRoles = placeholderRoles.filter((candidate) => candidate.slug !== role.slug).slice(0, 3);
+  const otherRoles = openRoles.filter((candidate) => candidate.slug !== role.slug).slice(0, 3);
 
   const shareRole = async () => {
     try {
@@ -73,8 +74,9 @@ export const JobOpening = () => {
             className="glass flex flex-wrap items-end justify-between gap-x-12 gap-y-7 rounded-[18px] p-6 md:p-10"
           >
             <div className="flex min-w-0 flex-[1_1_640px] flex-col gap-4">
-              <p className="text-[0.9375rem] text-white/75">
+              <p className="flex flex-wrap items-center gap-3 text-[0.9375rem] text-white/75">
                 {role.team} · {role.type} · {role.location}
+                <SamplePill note={role.sample} />
               </p>
               <h1 id="role-title" className="text-[clamp(2.5rem,4.4vw,4rem)] font-medium leading-[1.04] tracking-[-0.04em]">
                 {role.title}

@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@components/motion/Reveal";
 import { SplitText } from "@components/motion/SplitText";
-import { placeholderJournal, type JournalPost } from "@components/home/placeholder-content";
+import { SamplePill } from "@components/SamplePill";
+import { journalPosts, type JournalPost } from "@/content/journal";
 import { formatPostDate } from "@/lib/format-date";
 
 const PostMeta = ({ post }: { post: JournalPost }) => (
@@ -12,6 +13,7 @@ const PostMeta = ({ post }: { post: JournalPost }) => (
       {formatPostDate(post.date)}
     </time>
     <span className="text-muted-foreground">{post.readingTime}</span>
+    <SamplePill note={post.sample} />
   </div>
 );
 
@@ -26,7 +28,7 @@ const cardLink =
   "group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background";
 
 export const JournalIndex = () => {
-  const [featured, ...rest] = placeholderJournal;
+  const [featured, ...rest] = journalPosts;
 
   return (
     <main className="min-h-[100dvh] bg-background pb-32 pt-[calc(var(--site-header-height)+4rem)]">
