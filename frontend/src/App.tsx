@@ -14,6 +14,7 @@ const ServiceDetail = lazy(() => import("./pages/ServiceDetail.tsx").then((m) =>
 const WorkIndex = lazy(() => import("./pages/WorkIndex.tsx").then((m) => ({ default: m.WorkIndex })));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail.tsx").then((m) => ({ default: m.ProjectDetail })));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((m) => ({ default: m.AboutPage })));
+const EstimatePage = lazy(() => import("./pages/EstimatePage.tsx").then((m) => ({ default: m.EstimatePage })));
 const ContactPage = lazy(() => import("./pages/ContactPage.tsx").then((m) => ({ default: m.ContactPage })));
 const JournalIndex = lazy(() => import("./pages/JournalIndex.tsx").then((m) => ({ default: m.JournalIndex })));
 const JournalPost = lazy(() => import("./pages/JournalPost.tsx").then((m) => ({ default: m.JournalPost })));
@@ -35,6 +36,7 @@ export const App = () => (
           <Route path="/work/:slug" element={<ProjectDetail />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/estimate" element={<EstimatePage />} />
           <Route path="/journal" element={<JournalIndex />} />
           <Route path="/journal/:slug" element={<JournalPost />} />
           <Route path="/careers" element={<Careers />} />

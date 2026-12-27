@@ -3,6 +3,7 @@ import { benefits, openRoles } from "./careers";
 import { caseStudies } from "./case-studies";
 import { aboutStory, crewCopy, heroCopy } from "./company";
 import { crew } from "./crew";
+import { estimateNextSteps } from "./estimator";
 import { journalPosts } from "./journal";
 import { PROJECT_KIND_LABELS, projects } from "./projects";
 import { servicePages } from "./service-pages";
@@ -18,6 +19,7 @@ const named: { list: string; name: string; item: Sample }[] = [
   { list: "company", name: "Hero copy", item: heroCopy },
   { list: "company", name: "Crew and agents copy", item: crewCopy },
   { list: "company", name: "About story", item: aboutStory },
+  { list: "estimator", name: "Estimate next steps", item: estimateNextSteps },
   ...crew.map((member) => ({ list: "crew", name: `${member.name} profile`, item: member })),
   ...services.map((service) => ({ list: "servicePages", name: `${service.title} page`, item: servicePages[service.slug] })),
   ...projects.map((item) => ({ list: "projects", name: item.title, item })),

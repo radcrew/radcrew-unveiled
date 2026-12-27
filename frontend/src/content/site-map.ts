@@ -16,6 +16,7 @@ export const paths = {
   careers: "/careers",
   journal: "/journal",
   contact: "/contact",
+  estimate: "/estimate",
 } as const;
 
 export type MenuLink = { label: string; to: string; description?: string };
@@ -47,6 +48,7 @@ const companyLinks: MenuLink[] = [
   { label: "About RadCrew", to: paths.about, description: "Who we are and how we work" },
   { label: "Careers", to: paths.careers, description: "Join the crew" },
   { label: "Insights", to: paths.journal, description: "Notes from the work" },
+  { label: "Get an estimate", to: paths.estimate, description: "Five questions, an engineer replies" },
   { label: "Contact", to: paths.contact, description: "Talk to an engineer" },
 ];
 

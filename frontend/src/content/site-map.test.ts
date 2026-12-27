@@ -14,6 +14,7 @@ const pages = new Set<string>([
   ...projects.map((p) => paths.project(p.slug)),
   paths.about,
   paths.contact,
+  paths.estimate,
   paths.careers,
   ...openRoles.map((r) => `${paths.careers}/${r.slug}`),
   paths.journal,

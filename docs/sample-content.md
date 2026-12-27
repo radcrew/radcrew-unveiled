@@ -29,6 +29,10 @@ Other engineers are added only once they agree to be listed.
 - **javsper profile**
 - **mobuild4u profile**
 
+### Estimator (`content/estimator.ts`)
+
+- **Estimate next steps**: what the estimator promises happens after a brief is sent.
+
 ### Service pages (`content/service-pages.ts`)
 
 Drafted "What you get" lists and questions, one set per service. The stack and the linked
@@ -111,7 +115,7 @@ These stay empty rather than hold invented content: `reviewProfile`, `proofStats
 
 Inputs that are not content items yet:
 
-- The logo as SVG (only a 100 px PNG exists).
-- The booking link for "Book a free call" (Cal.com or Calendly).
+- The booking link (Cal.com or Calendly). Set `bookingUrl` in `content/contact.ts` and the
+  contact page offers "Book a call" on its own.
 - Links for the Healthcare, Data Management and Cybersecurity projects.
 - Which engineers besides the core crew may be listed, and with what details.
